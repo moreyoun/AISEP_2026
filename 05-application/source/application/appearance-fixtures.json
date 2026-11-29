@@ -1,0 +1,834 @@
+{
+  "schema": "aisep-appearance-upstream-fixtures/2",
+  "batchId": "MOCK-IPH-BATCH-001",
+  "label": "Galaxy iOS appearance sample",
+  "origin": "authored-synthetic-upstream-inputs",
+  "limitations": [
+    "No physical-device measurements are claimed.",
+    "No photos or observed model judgments are fabricated.",
+    "Scenario setups are target expectations, not completed review or delivery records.",
+    "Standard figures may depict non-iOS devices and must not be relabeled as iPhone evidence.",
+    "Public model specifications are not per-unit diagnostic measurements.",
+    "No Phonecheck account, actual export or commercial API was accessed.",
+    "Functional observations are simulated canonical inputs; no direct Phonecheck-to-ecoATM mapping is claimed.",
+    "Upstream appearance grades and cosmetic judgments are excluded from the agent input and independent review basis."
+  ],
+  "devices": [
+    {
+      "device": {
+        "id": "MOCK-IPH-001",
+        "manufacturer": "Apple",
+        "deviceFamily": "iPhone",
+        "platform": "iOS",
+        "model": "iPhone 13",
+        "hardwareParameters": {
+          "cpu": {
+            "status": "provided",
+            "value": "6-core CPU (2 performance cores and 4 efficiency cores)",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "gpu": {
+            "status": "provided",
+            "value": "4-core GPU",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "storageGb": {
+            "status": "provided",
+            "value": 128,
+            "origin": "simulated-upstream",
+            "meaning": "Synthetic installed unit capacity, not free space or RAM."
+          },
+          "chip": {
+            "status": "provided",
+            "value": "A15 Bionic",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "iosVersion": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream"
+          }
+        },
+        "hardwareNote": "This is a synthetic iPhone 13 unit. CPU/GPU are sourced model specifications; installed storage and functional observations are simulated unit inputs.",
+        "modelProfileId": "apple-iphone-13",
+        "modelOrigin": "synthetic-unit-assignment"
+      },
+      "upstream": {
+        "recordId": "UPSTREAM-MOCK-IPH-001",
+        "revision": "u1",
+        "acquisitionSessionId": "SESSION-MOCK-IPH-001",
+        "origin": "simulated-upstream",
+        "realMeasurement": false,
+        "functionalChecks": {
+          "chargerConnected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "vibration": {
+            "status": "known",
+            "value": "present",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "sound": {
+            "status": "known",
+            "value": "absent",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "lights": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field.",
+            "reason": "No specific light or observation procedure is defined for this iPhone fixture."
+          },
+          "displayIlluminates": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "computerDetected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "powersOn": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          }
+        },
+        "physicalCheckRecords": {
+          "simToolCanEnterSeam": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          },
+          "defectSizeRelativeToPinkyTool": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          }
+        },
+        "providerReference": "Phonecheck",
+        "providerRecordId": null,
+        "acquiredAt": null,
+        "sourceProvenance": {
+          "kind": "simulated-galaxy-normalized-feed",
+          "nativeProviderSchema": false,
+          "originalProviderPayload": null,
+          "testPlanVersion": null,
+          "applicationVersion": null,
+          "attribution": "Authored scenario fixture; no physical acquisition occurred."
+        }
+      }
+    },
+    {
+      "device": {
+        "id": "MOCK-IPH-002",
+        "manufacturer": "Apple",
+        "deviceFamily": "iPhone",
+        "platform": "iOS",
+        "model": "iPhone 13",
+        "hardwareParameters": {
+          "cpu": {
+            "status": "provided",
+            "value": "6-core CPU (2 performance cores and 4 efficiency cores)",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "gpu": {
+            "status": "provided",
+            "value": "4-core GPU",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "storageGb": {
+            "status": "provided",
+            "value": 256,
+            "origin": "simulated-upstream",
+            "meaning": "Synthetic installed unit capacity, not free space or RAM."
+          },
+          "chip": {
+            "status": "provided",
+            "value": "A15 Bionic",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "iosVersion": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream"
+          }
+        },
+        "hardwareNote": "This is a synthetic iPhone 13 unit. CPU/GPU are sourced model specifications; installed storage and functional observations are simulated unit inputs.",
+        "modelProfileId": "apple-iphone-13",
+        "modelOrigin": "synthetic-unit-assignment"
+      },
+      "upstream": {
+        "recordId": "UPSTREAM-MOCK-IPH-002",
+        "revision": "u1",
+        "acquisitionSessionId": "SESSION-MOCK-IPH-002",
+        "origin": "simulated-upstream",
+        "realMeasurement": false,
+        "functionalChecks": {
+          "chargerConnected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "vibration": {
+            "status": "known",
+            "value": "present",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "sound": {
+            "status": "known",
+            "value": "absent",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "lights": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field.",
+            "reason": "No specific light or observation procedure is defined for this iPhone fixture."
+          },
+          "displayIlluminates": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "computerDetected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "powersOn": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          }
+        },
+        "physicalCheckRecords": {
+          "simToolCanEnterSeam": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          },
+          "defectSizeRelativeToPinkyTool": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          }
+        },
+        "providerReference": "Phonecheck",
+        "providerRecordId": null,
+        "acquiredAt": null,
+        "sourceProvenance": {
+          "kind": "simulated-galaxy-normalized-feed",
+          "nativeProviderSchema": false,
+          "originalProviderPayload": null,
+          "testPlanVersion": null,
+          "applicationVersion": null,
+          "attribution": "Authored scenario fixture; no physical acquisition occurred."
+        }
+      }
+    },
+    {
+      "device": {
+        "id": "MOCK-IPH-003",
+        "manufacturer": "Apple",
+        "deviceFamily": "iPhone",
+        "platform": "iOS",
+        "model": "iPhone 13",
+        "hardwareParameters": {
+          "cpu": {
+            "status": "provided",
+            "value": "6-core CPU (2 performance cores and 4 efficiency cores)",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "gpu": {
+            "status": "provided",
+            "value": "4-core GPU",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "storageGb": {
+            "status": "provided",
+            "value": 128,
+            "origin": "simulated-upstream",
+            "meaning": "Synthetic installed unit capacity, not free space or RAM."
+          },
+          "chip": {
+            "status": "provided",
+            "value": "A15 Bionic",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "iosVersion": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream"
+          }
+        },
+        "hardwareNote": "This is a synthetic iPhone 13 unit. CPU/GPU are sourced model specifications; installed storage and functional observations are simulated unit inputs.",
+        "modelProfileId": "apple-iphone-13",
+        "modelOrigin": "synthetic-unit-assignment"
+      },
+      "upstream": {
+        "recordId": "UPSTREAM-MOCK-IPH-003",
+        "revision": "u1",
+        "acquisitionSessionId": "SESSION-MOCK-IPH-003",
+        "origin": "simulated-upstream",
+        "realMeasurement": false,
+        "functionalChecks": {
+          "chargerConnected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "vibration": {
+            "status": "known",
+            "value": "present",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "sound": {
+            "status": "known",
+            "value": "absent",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "lights": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field.",
+            "reason": "No specific light or observation procedure is defined for this iPhone fixture."
+          },
+          "displayIlluminates": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "computerDetected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "powersOn": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          }
+        },
+        "physicalCheckRecords": {
+          "simToolCanEnterSeam": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          },
+          "defectSizeRelativeToPinkyTool": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          }
+        },
+        "providerReference": "Phonecheck",
+        "providerRecordId": null,
+        "acquiredAt": null,
+        "sourceProvenance": {
+          "kind": "simulated-galaxy-normalized-feed",
+          "nativeProviderSchema": false,
+          "originalProviderPayload": null,
+          "testPlanVersion": null,
+          "applicationVersion": null,
+          "attribution": "Authored scenario fixture; no physical acquisition occurred."
+        }
+      }
+    },
+    {
+      "device": {
+        "id": "MOCK-IPH-004",
+        "manufacturer": "Apple",
+        "deviceFamily": "iPhone",
+        "platform": "iOS",
+        "model": "iPhone 13",
+        "hardwareParameters": {
+          "cpu": {
+            "status": "provided",
+            "value": "6-core CPU (2 performance cores and 4 efficiency cores)",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "gpu": {
+            "status": "provided",
+            "value": "4-core GPU",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "storageGb": {
+            "status": "provided",
+            "value": 256,
+            "origin": "simulated-upstream",
+            "meaning": "Synthetic installed unit capacity, not free space or RAM."
+          },
+          "chip": {
+            "status": "provided",
+            "value": "A15 Bionic",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "iosVersion": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream"
+          }
+        },
+        "hardwareNote": "This is a synthetic iPhone 13 unit. CPU/GPU are sourced model specifications; installed storage and functional observations are simulated unit inputs.",
+        "modelProfileId": "apple-iphone-13",
+        "modelOrigin": "synthetic-unit-assignment"
+      },
+      "upstream": {
+        "recordId": "UPSTREAM-MOCK-IPH-004",
+        "revision": "u1",
+        "acquisitionSessionId": "SESSION-MOCK-IPH-004",
+        "origin": "simulated-upstream",
+        "realMeasurement": false,
+        "functionalChecks": {
+          "chargerConnected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "vibration": {
+            "status": "known",
+            "value": "present",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "sound": {
+            "status": "known",
+            "value": "absent",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "lights": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field.",
+            "reason": "No specific light or observation procedure is defined for this iPhone fixture."
+          },
+          "displayIlluminates": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "computerDetected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "powersOn": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          }
+        },
+        "physicalCheckRecords": {
+          "simToolCanEnterSeam": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          },
+          "defectSizeRelativeToPinkyTool": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          }
+        },
+        "providerReference": "Phonecheck",
+        "providerRecordId": null,
+        "acquiredAt": null,
+        "sourceProvenance": {
+          "kind": "simulated-galaxy-normalized-feed",
+          "nativeProviderSchema": false,
+          "originalProviderPayload": null,
+          "testPlanVersion": null,
+          "applicationVersion": null,
+          "attribution": "Authored scenario fixture; no physical acquisition occurred."
+        }
+      }
+    },
+    {
+      "device": {
+        "id": "MOCK-IPH-005",
+        "manufacturer": "Apple",
+        "deviceFamily": "iPhone",
+        "platform": "iOS",
+        "model": "iPhone 13",
+        "hardwareParameters": {
+          "cpu": {
+            "status": "provided",
+            "value": "6-core CPU (2 performance cores and 4 efficiency cores)",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "gpu": {
+            "status": "provided",
+            "value": "4-core GPU",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "storageGb": {
+            "status": "provided",
+            "value": 128,
+            "origin": "simulated-upstream",
+            "meaning": "Synthetic installed unit capacity, not free space or RAM."
+          },
+          "chip": {
+            "status": "provided",
+            "value": "A15 Bionic",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "iosVersion": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream"
+          }
+        },
+        "hardwareNote": "This is a synthetic iPhone 13 unit. CPU/GPU are sourced model specifications; installed storage and functional observations are simulated unit inputs.",
+        "modelProfileId": "apple-iphone-13",
+        "modelOrigin": "synthetic-unit-assignment"
+      },
+      "upstream": {
+        "recordId": "UPSTREAM-MOCK-IPH-005",
+        "revision": "u1",
+        "acquisitionSessionId": "SESSION-MOCK-IPH-005",
+        "origin": "simulated-upstream",
+        "realMeasurement": false,
+        "functionalChecks": {
+          "chargerConnected": {
+            "status": "unknown",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "Intentionally withheld in this fixture",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "vibration": {
+            "status": "unknown",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "Intentionally withheld in this fixture",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "sound": {
+            "status": "unknown",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "Intentionally withheld in this fixture",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "lights": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "No specific light or observation procedure is defined for this iPhone fixture.",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "displayIlluminates": {
+            "status": "unknown",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "Intentionally withheld in this fixture",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "computerDetected": {
+            "status": "unknown",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "Intentionally withheld in this fixture",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "powersOn": {
+            "status": "unknown",
+            "value": null,
+            "origin": "simulated-upstream",
+            "reason": "Intentionally withheld in this fixture",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          }
+        },
+        "physicalCheckRecords": {
+          "simToolCanEnterSeam": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          },
+          "defectSizeRelativeToPinkyTool": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          }
+        },
+        "providerReference": "Phonecheck",
+        "providerRecordId": null,
+        "acquiredAt": null,
+        "sourceProvenance": {
+          "kind": "simulated-galaxy-normalized-feed",
+          "nativeProviderSchema": false,
+          "originalProviderPayload": null,
+          "testPlanVersion": null,
+          "applicationVersion": null,
+          "attribution": "Authored scenario fixture; no physical acquisition occurred."
+        }
+      }
+    },
+    {
+      "device": {
+        "id": "MOCK-IPH-006",
+        "manufacturer": "Apple",
+        "deviceFamily": "iPhone",
+        "platform": "iOS",
+        "model": "iPhone 13",
+        "hardwareParameters": {
+          "cpu": {
+            "status": "provided",
+            "value": "6-core CPU (2 performance cores and 4 efficiency cores)",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "gpu": {
+            "status": "provided",
+            "value": "4-core GPU",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "storageGb": {
+            "status": "provided",
+            "value": 256,
+            "origin": "simulated-upstream",
+            "meaning": "Synthetic installed unit capacity, not free space or RAM."
+          },
+          "chip": {
+            "status": "provided",
+            "value": "A15 Bionic",
+            "origin": "published-model-specification",
+            "sourceId": "apple-iphone13-specs",
+            "unitMeasurement": false
+          },
+          "iosVersion": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream"
+          }
+        },
+        "hardwareNote": "This is a synthetic iPhone 13 unit. CPU/GPU are sourced model specifications; installed storage and functional observations are simulated unit inputs.",
+        "modelProfileId": "apple-iphone-13",
+        "modelOrigin": "synthetic-unit-assignment"
+      },
+      "upstream": {
+        "recordId": "UPSTREAM-MOCK-IPH-006",
+        "revision": "u1",
+        "acquisitionSessionId": "SESSION-MOCK-IPH-006",
+        "origin": "simulated-upstream",
+        "realMeasurement": false,
+        "functionalChecks": {
+          "chargerConnected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "vibration": {
+            "status": "known",
+            "value": "present",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "sound": {
+            "status": "known",
+            "value": "absent",
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "lights": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field.",
+            "reason": "No specific light or observation procedure is defined for this iPhone fixture."
+          },
+          "displayIlluminates": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "computerDetected": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          },
+          "powersOn": {
+            "status": "known",
+            "value": true,
+            "origin": "simulated-upstream",
+            "realMeasurement": false,
+            "derivedFromVendorPassLabel": false,
+            "procedureContext": "Authored observation within this synthetic acquisition session; not an observed test or verified provider export field."
+          }
+        },
+        "physicalCheckRecords": {
+          "simToolCanEnterSeam": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          },
+          "defectSizeRelativeToPinkyTool": {
+            "status": "not-provided",
+            "value": null,
+            "origin": "not-supplied"
+          }
+        },
+        "providerReference": "Phonecheck",
+        "providerRecordId": null,
+        "acquiredAt": null,
+        "sourceProvenance": {
+          "kind": "simulated-galaxy-normalized-feed",
+          "nativeProviderSchema": false,
+          "originalProviderPayload": null,
+          "testPlanVersion": null,
+          "applicationVersion": null,
+          "attribution": "Authored scenario fixture; no physical acquisition occurred."
+        }
+      }
+    }
+  ]
+}

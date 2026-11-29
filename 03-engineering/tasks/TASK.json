@@ -1,0 +1,1307 @@
+{
+  "schema": "aisep-storyboard-build-plan/1",
+  "snapshot": "S3",
+  "application": "Galaxy Inspection",
+  "provenance": {
+    "origin": "directly-authored-target-artifact",
+    "requirementSource": "batch-candidate-dsl-source.js",
+    "nativeWorkingIdentity": null,
+    "modelRun": null,
+    "harnessRun": null,
+    "generationReceipt": null,
+    "deliveryReceipt": null,
+    "statement": "A source-linked implementation plan for the authored S3 target. Task nodes are not necessarily separate Harness invocations. All outputs remain planned; this page has not executed code generation, checks or deployment."
+  },
+  "phases": [
+    {
+      "id": "foundation",
+      "title": "Foundation"
+    },
+    {
+      "id": "services",
+      "title": "Services"
+    },
+    {
+      "id": "interface",
+      "title": "Interface"
+    },
+    {
+      "id": "integration",
+      "title": "Assembly"
+    },
+    {
+      "id": "verification",
+      "title": "Checks"
+    },
+    {
+      "id": "delivery",
+      "title": "Local delivery"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "input.s3",
+      "title": "Current S3 requirement definition",
+      "kind": "requirement-source",
+      "producer": null,
+      "status": "source-reference"
+    },
+    {
+      "id": "input.ecoatm",
+      "title": "Attached ecoATM source and scoped interpretations",
+      "kind": "knowledge-source",
+      "producer": null,
+      "status": "source-reference"
+    },
+    {
+      "id": "input.upstream",
+      "title": "Supplied iPhone payload fixture",
+      "kind": "external-input",
+      "producer": null,
+      "status": "source-reference"
+    },
+    {
+      "id": "plan.project-profile",
+      "title": "S3 project characterization",
+      "kind": "authored-planning-input",
+      "producer": null,
+      "status": "source-reference"
+    },
+    {
+      "id": "plan.method",
+      "title": "Risk-based method selection and rationale",
+      "kind": "authored-planning-input",
+      "producer": null,
+      "status": "source-reference"
+    },
+    {
+      "id": "plan.lifecycle",
+      "title": "Lifecycle stages, inputs, outputs and review gates",
+      "kind": "authored-planning-input",
+      "producer": null,
+      "status": "source-reference"
+    },
+    {
+      "id": "contract.domain",
+      "title": "Typed domain and service contracts",
+      "kind": "contract",
+      "producer": "T01",
+      "status": "planned-output"
+    },
+    {
+      "id": "contract.acceptance",
+      "title": "Requirement-linked acceptance specification",
+      "kind": "contract",
+      "producer": "T01",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.database",
+      "title": "Persistent schema, migrations and repositories",
+      "kind": "database",
+      "producer": "T02",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.audit",
+      "title": "Append-only evidence and decision history",
+      "kind": "service",
+      "producer": "T02",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.identity",
+      "title": "Authenticated accounts and server access policy",
+      "kind": "service",
+      "producer": "T03",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.intake",
+      "title": "Upstream import and attributed phone context",
+      "kind": "service",
+      "producer": "T04",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.evidence",
+      "title": "Attributable photos and current-basis invalidation",
+      "kind": "service",
+      "producer": "T05",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.appearance",
+      "title": "Evidence-grounded appearance proposal service",
+      "kind": "service",
+      "producer": "T06",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.reviews",
+      "title": "Independent review service and restricted projections",
+      "kind": "service",
+      "producer": "T07",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.adjudication",
+      "title": "Eligible senior adjudication service",
+      "kind": "service",
+      "producer": "T08",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.approval",
+      "title": "Explicit current-basis human final approval",
+      "kind": "service",
+      "producer": "T09",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.reports",
+      "title": "Immutable approved report snapshots",
+      "kind": "service",
+      "producer": "T10",
+      "status": "planned-output"
+    },
+    {
+      "id": "impl.delivery",
+      "title": "Batch progress and per-phone delivery service",
+      "kind": "service",
+      "producer": "T11",
+      "status": "planned-output"
+    },
+    {
+      "id": "ui.inspection",
+      "title": "Phone, supplied context and appearance workspace",
+      "kind": "web-interface",
+      "producer": "T12",
+      "status": "planned-output"
+    },
+    {
+      "id": "ui.review-delivery",
+      "title": "Review, adjudication and delivery workspace",
+      "kind": "web-interface",
+      "producer": "T13",
+      "status": "planned-output"
+    },
+    {
+      "id": "app.package",
+      "title": "Assembled Web application and persistent data configuration",
+      "kind": "application-package",
+      "producer": "T14",
+      "status": "planned-output"
+    },
+    {
+      "id": "verification.results",
+      "title": "Actual acceptance results and unresolved failures",
+      "kind": "verification-output",
+      "producer": "T15",
+      "status": "planned-output"
+    },
+    {
+      "id": "local.launch-package",
+      "title": "Local start instructions, account setup and verified configuration",
+      "kind": "delivery-package",
+      "producer": "T16",
+      "status": "planned-output"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Data contracts",
+      "kind": "implementation-task",
+      "phase": "foundation",
+      "summary": "Pin the S3 field, operation, source and acceptance contracts before implementation.",
+      "requirements": [
+        "state.device",
+        "state.upstream-context",
+        "rule.device-association",
+        "rule.supplied-values",
+        "source.design-contract",
+        "source.cr-01",
+        "source.cr-02"
+      ],
+      "inputs": [
+        "input.s3",
+        "plan.project-profile",
+        "plan.method",
+        "plan.lifecycle"
+      ],
+      "outputs": [
+        "contract.domain",
+        "contract.acceptance"
+      ],
+      "acceptance": [
+        "acceptance.identity-association",
+        "acceptance.upstream-correction"
+      ],
+      "ownerHint": "Domain and acceptance contract design",
+      "processRef": "foundation",
+      "status": "planned"
+    },
+    {
+      "id": "T02",
+      "title": "Database and audit",
+      "kind": "implementation-task",
+      "phase": "foundation",
+      "summary": "Create persistent records, migrations, atomic writes and append-only history. Conceptual DSL records do not prescribe separate database tables.",
+      "requirements": [
+        "state.device",
+        "state.photo-evidence",
+        "state.review-decision",
+        "state.adjudication",
+        "state.final-approval",
+        "state.delivery-report",
+        "state.delivery",
+        "state.audit-history",
+        "rule.append-history",
+        "quality.history-retention"
+      ],
+      "inputs": [
+        "contract.domain"
+      ],
+      "outputs": [
+        "impl.database",
+        "impl.audit"
+      ],
+      "acceptance": [
+        "acceptance.immutable-report-history",
+        "acceptance.photo-replacement"
+      ],
+      "ownerHint": "Persistent data and audit implementation",
+      "processRef": "foundation",
+      "status": "planned"
+    },
+    {
+      "id": "T03",
+      "title": "Accounts and access",
+      "kind": "implementation-task",
+      "phase": "foundation",
+      "summary": "Authenticate separate people and enforce Inspector, Administrator, Senior Administrator and Senior reviewer authority on the server.",
+      "requirements": [
+        "role.phone-inspector",
+        "role.administrator",
+        "role.senior-administrator",
+        "role.senior-reviewer",
+        "rule.trusted-authority",
+        "quality.authorization"
+      ],
+      "inputs": [
+        "contract.domain",
+        "impl.database"
+      ],
+      "outputs": [
+        "impl.identity"
+      ],
+      "acceptance": [
+        "acceptance.inspector-refusal",
+        "acceptance.duplicate-reviewer",
+        "acceptance.adjudicator-identity"
+      ],
+      "ownerHint": "Authentication and access-control implementation",
+      "processRef": "foundation",
+      "status": "planned"
+    },
+    {
+      "id": "T04",
+      "title": "Upstream import",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Import supplied phone identity, hardware context and functional observations with provenance and unknown values. This app does not collect hardware or run functional tests.",
+      "requirements": [
+        "command.receive-upstream",
+        "query.device.board",
+        "query.device.context",
+        "state.upstream-context",
+        "state.supplied-observation",
+        "rule.appearance-boundary",
+        "rule.supplied-values",
+        "external.upstream-agent"
+      ],
+      "inputs": [
+        "contract.domain",
+        "impl.database",
+        "impl.audit",
+        "impl.identity",
+        "input.upstream"
+      ],
+      "outputs": [
+        "impl.intake"
+      ],
+      "acceptance": [
+        "acceptance.upstream-correction",
+        "acceptance.unknown-prerequisite",
+        "acceptance.identity-association"
+      ],
+      "ownerHint": "External input integration",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T05",
+      "title": "Evidence and basis",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Store original photos and attributable requests; require reasoned authorized reopening before approved-evidence correction, preserve history and invalidate only dependent current claims.",
+      "requirements": [
+        "command.upload-photos",
+        "command.request-photo",
+        "command.reopen-review",
+        "query.device.evidence",
+        "state.photo-evidence",
+        "state.evidence-gaps",
+        "state.proposal-binding",
+        "state.evidence-invalidation",
+        "state.review-reopen",
+        "rule.current-basis",
+        "rule.selective-invalidation",
+        "rule.request-is-not-evidence"
+      ],
+      "inputs": [
+        "contract.domain",
+        "impl.database",
+        "impl.audit",
+        "impl.intake",
+        "impl.identity"
+      ],
+      "outputs": [
+        "impl.evidence"
+      ],
+      "acceptance": [
+        "acceptance.no-photos",
+        "acceptance.request-not-upload",
+        "acceptance.photo-replacement",
+        "acceptance.governed-reopen",
+        "acceptance.selective-evidence-invalidation"
+      ],
+      "ownerHint": "Evidence storage and versioned workflow implementation",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T06",
+      "title": "Appearance analysis",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Produce source-linked appearance findings from attributable photos. Preserve unknowns, scoped supplier meaning and separate supplied test context.",
+      "requirements": [
+        "command.inspect-appearance",
+        "query.appearance.current",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "rule.evidence-supported",
+        "rule.source-scope",
+        "rule.appearance-boundary",
+        "quality.traceability"
+      ],
+      "inputs": [
+        "impl.evidence",
+        "impl.intake",
+        "input.ecoatm"
+      ],
+      "outputs": [
+        "impl.appearance"
+      ],
+      "acceptance": [
+        "acceptance.unknown-prerequisite",
+        "acceptance.no-photos",
+        "acceptance.result-purity"
+      ],
+      "ownerHint": "Grounded appearance-analysis integration",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T07",
+      "title": "Independent reviews",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Require two complete reviews from distinct Administrator accounts; restrict peer opinions across every query and validate any explicit own-component carry.",
+      "requirements": [
+        "command.review-candidate",
+        "command.carry-opinion",
+        "query.review.current",
+        "query.review.history",
+        "state.review-decision",
+        "state.review-progress",
+        "state.opinion-carry",
+        "rule.independent-reviews",
+        "rule.opinion-isolation",
+        "rule.review-complete",
+        "rule.carry-integrity"
+      ],
+      "inputs": [
+        "impl.appearance",
+        "impl.database",
+        "impl.audit",
+        "impl.identity"
+      ],
+      "outputs": [
+        "impl.reviews"
+      ],
+      "acceptance": [
+        "acceptance.first-review-pending",
+        "acceptance.duplicate-reviewer",
+        "acceptance.review-completeness",
+        "acceptance.opinion-isolation",
+        "acceptance.current-review-basis",
+        "acceptance.validated-component-carry",
+        "acceptance.invalid-component-carry"
+      ],
+      "ownerHint": "Independent-review service implementation",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T08",
+      "title": "Senior adjudication",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Resolve grounded component disagreements with a senior who is neither reviewer nor evidence author. Adjudication does not grant final approval.",
+      "requirements": [
+        "command.adjudicate-conflict",
+        "query.adjudication.worklist",
+        "state.adjudication",
+        "rule.third-person-adjudication",
+        "rule.source-consistent-resolution"
+      ],
+      "inputs": [
+        "impl.reviews",
+        "impl.identity"
+      ],
+      "outputs": [
+        "impl.adjudication"
+      ],
+      "acceptance": [
+        "acceptance.conflict-adjudication",
+        "acceptance.adjudicator-identity",
+        "acceptance.unknown-during-adjudication"
+      ],
+      "ownerHint": "Conflict adjudication implementation",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T09",
+      "title": "Human final approval",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Require a separate explicit Senior reviewer approval on complete current evidence, reviews and any conflict resolution; an active reopen suspends current approval eligibility.",
+      "requirements": [
+        "command.final-approve",
+        "command.reopen-review",
+        "state.review-reopen",
+        "state.final-approval",
+        "state.appearance-report",
+        "query.appearance.report",
+        "rule.current-basis",
+        "rule.review-complete"
+      ],
+      "inputs": [
+        "impl.adjudication",
+        "impl.reviews",
+        "impl.evidence",
+        "impl.identity"
+      ],
+      "outputs": [
+        "impl.approval"
+      ],
+      "acceptance": [
+        "acceptance.supported-approval",
+        "acceptance.stale-review",
+        "acceptance.inspector-refusal",
+        "acceptance.governed-reopen"
+      ],
+      "ownerHint": "Human approval and controlled reopening implementation",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T10",
+      "title": "Approved reports",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Create immutable current-approved snapshots whose summary derives from approved resolved findings, keeping original opinions and supplied upstream results separate; derive freshness without rewriting history.",
+      "requirements": [
+        "command.create-report",
+        "state.delivery-report",
+        "rule.immutable-report",
+        "rule.report-separation",
+        "query.delivery.current",
+        "source.cr-02"
+      ],
+      "inputs": [
+        "impl.approval",
+        "impl.intake",
+        "impl.database",
+        "impl.audit",
+        "impl.identity"
+      ],
+      "outputs": [
+        "impl.reports"
+      ],
+      "acceptance": [
+        "acceptance.immutable-report-history",
+        "acceptance.stale-report-delivery",
+        "acceptance.result-purity",
+        "acceptance.unauthorized-delivery"
+      ],
+      "ownerHint": "Immutable report implementation",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T11",
+      "title": "Batch delivery",
+      "kind": "implementation-task",
+      "phase": "services",
+      "summary": "Group registered phones, explicitly deliver an eligible phone report and derive batch progress while unresolved members remain pending.",
+      "requirements": [
+        "command.create-batch",
+        "command.add-batch-member",
+        "command.deliver-phone",
+        "query.batch.progress",
+        "query.delivery.current",
+        "state.batch",
+        "state.batch-member",
+        "state.delivery",
+        "rule.delivery-eligibility",
+        "rule.batch-aggregation",
+        "rule.opinion-isolation"
+      ],
+      "inputs": [
+        "impl.reports",
+        "impl.approval",
+        "impl.identity",
+        "impl.database",
+        "impl.audit"
+      ],
+      "outputs": [
+        "impl.delivery"
+      ],
+      "acceptance": [
+        "acceptance.partial-batch-delivery",
+        "acceptance.batch-zero-delivered",
+        "acceptance.batch-all-delivered",
+        "acceptance.unauthorized-delivery",
+        "acceptance.stale-report-delivery",
+        "acceptance.batch-opinion-isolation"
+      ],
+      "ownerHint": "Batch and delivery implementation",
+      "processRef": "services",
+      "status": "planned"
+    },
+    {
+      "id": "T12",
+      "title": "Inspection workspace",
+      "kind": "implementation-task",
+      "phase": "interface",
+      "summary": "Build the usable Galaxy phone list, read-only supplied context, photo upload, evidence gaps and appearance workspace.",
+      "requirements": [
+        "presentation.device-list",
+        "presentation.evidence-workspace",
+        "query.device.board",
+        "quality.keyboard-operation"
+      ],
+      "inputs": [
+        "impl.intake",
+        "impl.evidence",
+        "impl.appearance",
+        "impl.identity"
+      ],
+      "outputs": [
+        "ui.inspection"
+      ],
+      "acceptance": [
+        "acceptance.no-photos",
+        "acceptance.identity-association",
+        "acceptance.request-not-upload"
+      ],
+      "ownerHint": "Inspection Web interface implementation",
+      "processRef": "interface",
+      "status": "planned"
+    },
+    {
+      "id": "T13",
+      "title": "Review and delivery UI",
+      "kind": "implementation-task",
+      "phase": "interface",
+      "summary": "Build independent review forms, eligible senior worklists, explicit final approval, approved report preview and per-phone delivery controls.",
+      "requirements": [
+        "presentation.review-workspace",
+        "presentation.adjudication-workspace",
+        "presentation.batch-workspace",
+        "presentation.report-workspace",
+        "quality.keyboard-operation",
+        "rule.opinion-isolation"
+      ],
+      "inputs": [
+        "impl.reviews",
+        "impl.adjudication",
+        "impl.approval",
+        "impl.delivery",
+        "impl.identity"
+      ],
+      "outputs": [
+        "ui.review-delivery"
+      ],
+      "acceptance": [
+        "acceptance.opinion-isolation",
+        "acceptance.conflict-adjudication",
+        "acceptance.partial-batch-delivery"
+      ],
+      "ownerHint": "Review and delivery Web interface implementation",
+      "processRef": "interface",
+      "status": "planned"
+    },
+    {
+      "id": "T14",
+      "title": "Assemble application",
+      "kind": "implementation-task",
+      "phase": "integration",
+      "summary": "Connect both Web workspaces, server services, database migrations and runtime configuration into one usable application.",
+      "requirements": [
+        "source.design-contract",
+        "presentation.device-list",
+        "presentation.review-workspace",
+        "presentation.batch-workspace",
+        "quality.authorization",
+        "quality.history-retention"
+      ],
+      "inputs": [
+        "ui.inspection",
+        "ui.review-delivery",
+        "impl.database",
+        "impl.identity"
+      ],
+      "outputs": [
+        "app.package"
+      ],
+      "acceptance": [
+        "acceptance.result-purity",
+        "acceptance.supported-approval"
+      ],
+      "ownerHint": "Application assembly and configuration",
+      "processRef": "integration",
+      "status": "planned"
+    },
+    {
+      "id": "T15",
+      "title": "Acceptance checks",
+      "kind": "implementation-task",
+      "phase": "verification",
+      "summary": "Run the assembled system against source-linked scope, account, evidence, review, report, persistence and partial-delivery scenarios; record actual results and failures.",
+      "requirements": [
+        "rule.appearance-boundary",
+        "quality.traceability",
+        "quality.authorization",
+        "quality.history-retention",
+        "quality.keyboard-operation"
+      ],
+      "inputs": [
+        "app.package",
+        "contract.acceptance",
+        "input.ecoatm"
+      ],
+      "outputs": [
+        "verification.results"
+      ],
+      "acceptance": [
+        "acceptance.supported-approval",
+        "acceptance.no-photos",
+        "acceptance.request-not-upload",
+        "acceptance.photo-replacement",
+        "acceptance.unknown-prerequisite",
+        "acceptance.inspector-refusal",
+        "acceptance.review-completeness",
+        "acceptance.stale-review",
+        "acceptance.upstream-correction",
+        "acceptance.result-purity",
+        "acceptance.identity-association",
+        "acceptance.first-review-pending",
+        "acceptance.conflict-adjudication",
+        "acceptance.duplicate-reviewer",
+        "acceptance.adjudicator-identity",
+        "acceptance.opinion-isolation",
+        "acceptance.unknown-during-adjudication",
+        "acceptance.current-review-basis",
+        "acceptance.partial-batch-delivery",
+        "acceptance.batch-zero-delivered",
+        "acceptance.batch-all-delivered",
+        "acceptance.selective-evidence-invalidation",
+        "acceptance.immutable-report-history",
+        "acceptance.validated-component-carry",
+        "acceptance.invalid-component-carry",
+        "acceptance.unauthorized-delivery",
+        "acceptance.stale-report-delivery",
+        "acceptance.batch-opinion-isolation",
+        "acceptance.governed-reopen"
+      ],
+      "ownerHint": "Acceptance and regression verification",
+      "processRef": "verification",
+      "status": "planned"
+    },
+    {
+      "id": "T16",
+      "title": "Local launch package",
+      "kind": "implementation-task",
+      "phase": "delivery",
+      "summary": "Prepare reproducible local startup, persistent database initialization, separate account setup and a usage guide after required checks succeed.",
+      "requirements": [
+        "source.design-contract",
+        "quality.authorization",
+        "quality.history-retention",
+        "presentation.device-list"
+      ],
+      "inputs": [
+        "app.package",
+        "verification.results"
+      ],
+      "outputs": [
+        "local.launch-package"
+      ],
+      "acceptance": [
+        "acceptance.supported-approval",
+        "acceptance.partial-batch-delivery",
+        "acceptance.immutable-report-history"
+      ],
+      "ownerHint": "Local release and operating guidance",
+      "processRef": "delivery",
+      "status": "planned"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "T01",
+      "to": "T02",
+      "artifactIds": [
+        "contract.domain"
+      ],
+      "reason": "Persistent fields and keys implement the pinned typed domain."
+    },
+    {
+      "from": "T01",
+      "to": "T03",
+      "artifactIds": [
+        "contract.domain"
+      ],
+      "reason": "Server access checks implement the declared roles and identity rules."
+    },
+    {
+      "from": "T02",
+      "to": "T03",
+      "artifactIds": [
+        "impl.database"
+      ],
+      "reason": "Separate accounts and role assignments need persistent identity storage."
+    },
+    {
+      "from": "T01",
+      "to": "T04",
+      "artifactIds": [
+        "contract.domain"
+      ],
+      "reason": "Imported values retain their declared meaning and source identity."
+    },
+    {
+      "from": "T02",
+      "to": "T04",
+      "artifactIds": [
+        "impl.database",
+        "impl.audit"
+      ],
+      "reason": "Save supplied records and attributable correction history atomically."
+    },
+    {
+      "from": "T03",
+      "to": "T04",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Use the trusted caller identity for intake operations."
+    },
+    {
+      "from": "T01",
+      "to": "T05",
+      "artifactIds": [
+        "contract.domain"
+      ],
+      "reason": "Bind original evidence to the exact phone/session and component basis contract."
+    },
+    {
+      "from": "T02",
+      "to": "T05",
+      "artifactIds": [
+        "impl.database",
+        "impl.audit"
+      ],
+      "reason": "Store original evidence and immutable history without rewriting prior records."
+    },
+    {
+      "from": "T04",
+      "to": "T05",
+      "artifactIds": [
+        "impl.intake"
+      ],
+      "reason": "Every photo is associated with a registered phone and supplied context."
+    },
+    {
+      "from": "T03",
+      "to": "T05",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Controlled reopening and evidence correction require trusted current Senior reviewer and Inspector authority."
+    },
+    {
+      "from": "T05",
+      "to": "T06",
+      "artifactIds": [
+        "impl.evidence"
+      ],
+      "reason": "Appearance conclusions consume actual attributable photos and gap state."
+    },
+    {
+      "from": "T04",
+      "to": "T06",
+      "artifactIds": [
+        "impl.intake"
+      ],
+      "reason": "Respect supplied functional prerequisites without generating new test results."
+    },
+    {
+      "from": "T06",
+      "to": "T07",
+      "artifactIds": [
+        "impl.appearance"
+      ],
+      "reason": "Independent reviews use the exact current candidate and component basis."
+    },
+    {
+      "from": "T02",
+      "to": "T07",
+      "artifactIds": [
+        "impl.database",
+        "impl.audit"
+      ],
+      "reason": "Persist independent opinions and keep replaced reviews as history."
+    },
+    {
+      "from": "T03",
+      "to": "T07",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Distinct authenticated accounts and restricted projections preserve independence."
+    },
+    {
+      "from": "T07",
+      "to": "T08",
+      "artifactIds": [
+        "impl.reviews"
+      ],
+      "reason": "Only current conflicting components require grounded senior resolution."
+    },
+    {
+      "from": "T03",
+      "to": "T08",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Exclude both initial reviewers and the evidence author from adjudication."
+    },
+    {
+      "from": "T08",
+      "to": "T09",
+      "artifactIds": [
+        "impl.adjudication"
+      ],
+      "reason": "Required current conflicts must be resolved before separate final approval."
+    },
+    {
+      "from": "T07",
+      "to": "T09",
+      "artifactIds": [
+        "impl.reviews"
+      ],
+      "reason": "Final approval requires two distinct complete current reviews even on agreement."
+    },
+    {
+      "from": "T05",
+      "to": "T09",
+      "artifactIds": [
+        "impl.evidence"
+      ],
+      "reason": "Missing or replaced required evidence blocks current final approval."
+    },
+    {
+      "from": "T03",
+      "to": "T09",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Authenticate the distinct Senior reviewer authority for explicit final approval."
+    },
+    {
+      "from": "T09",
+      "to": "T10",
+      "artifactIds": [
+        "impl.approval"
+      ],
+      "reason": "Snapshot only a supported result with explicit current human approval."
+    },
+    {
+      "from": "T04",
+      "to": "T10",
+      "artifactIds": [
+        "impl.intake"
+      ],
+      "reason": "Freeze the supplied upstream summary separately from appearance decisions."
+    },
+    {
+      "from": "T02",
+      "to": "T10",
+      "artifactIds": [
+        "impl.database",
+        "impl.audit"
+      ],
+      "reason": "Preserve immutable reports and their exact historical source basis."
+    },
+    {
+      "from": "T03",
+      "to": "T10",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Enforce the authored Senior reviewer report-creation policy on the server."
+    },
+    {
+      "from": "T10",
+      "to": "T11",
+      "artifactIds": [
+        "impl.reports"
+      ],
+      "reason": "Per-phone delivery references an existing current approved report."
+    },
+    {
+      "from": "T09",
+      "to": "T11",
+      "artifactIds": [
+        "impl.approval"
+      ],
+      "reason": "Recompute current approval eligibility instead of trusting a historical report."
+    },
+    {
+      "from": "T03",
+      "to": "T11",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Only the authorized Senior reviewer can deliver the eligible phone."
+    },
+    {
+      "from": "T02",
+      "to": "T11",
+      "artifactIds": [
+        "impl.database",
+        "impl.audit"
+      ],
+      "reason": "Persist batch membership and per-device delivery receipts without erasing unresolved work."
+    },
+    {
+      "from": "T04",
+      "to": "T12",
+      "artifactIds": [
+        "impl.intake"
+      ],
+      "reason": "Render supplied phone context from attributed read-only data."
+    },
+    {
+      "from": "T05",
+      "to": "T12",
+      "artifactIds": [
+        "impl.evidence"
+      ],
+      "reason": "Upload and inspect actual photos and outstanding evidence requests."
+    },
+    {
+      "from": "T06",
+      "to": "T12",
+      "artifactIds": [
+        "impl.appearance"
+      ],
+      "reason": "Show source-linked supported findings and unresolved appearance gaps."
+    },
+    {
+      "from": "T03",
+      "to": "T12",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Use authenticated application sessions rather than prototype account selectors."
+    },
+    {
+      "from": "T07",
+      "to": "T13",
+      "artifactIds": [
+        "impl.reviews"
+      ],
+      "reason": "Review forms and progress must use opinion-safe server projections."
+    },
+    {
+      "from": "T08",
+      "to": "T13",
+      "artifactIds": [
+        "impl.adjudication"
+      ],
+      "reason": "Render only eligible current conflicts and grounded senior resolution forms."
+    },
+    {
+      "from": "T09",
+      "to": "T13",
+      "artifactIds": [
+        "impl.approval"
+      ],
+      "reason": "Keep explicit final approval distinct from senior adjudication."
+    },
+    {
+      "from": "T11",
+      "to": "T13",
+      "artifactIds": [
+        "impl.delivery"
+      ],
+      "reason": "Show batch membership, approved report handoff and independent phone delivery."
+    },
+    {
+      "from": "T03",
+      "to": "T13",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Apply the current authenticated identity and server-enforced authority."
+    },
+    {
+      "from": "T12",
+      "to": "T14",
+      "artifactIds": [
+        "ui.inspection"
+      ],
+      "reason": "Assemble the complete phone intake and appearance experience."
+    },
+    {
+      "from": "T13",
+      "to": "T14",
+      "artifactIds": [
+        "ui.review-delivery"
+      ],
+      "reason": "Assemble review, adjudication, explicit approval and delivery experiences."
+    },
+    {
+      "from": "T02",
+      "to": "T14",
+      "artifactIds": [
+        "impl.database"
+      ],
+      "reason": "Include migrations and persistent storage in the usable application package."
+    },
+    {
+      "from": "T03",
+      "to": "T14",
+      "artifactIds": [
+        "impl.identity"
+      ],
+      "reason": "Connect real account sessions and server authorization at application startup."
+    },
+    {
+      "from": "T14",
+      "to": "T15",
+      "artifactIds": [
+        "app.package"
+      ],
+      "reason": "Full-system acceptance checks operate the assembled application."
+    },
+    {
+      "from": "T01",
+      "to": "T15",
+      "artifactIds": [
+        "contract.acceptance"
+      ],
+      "reason": "Check outcomes against the pinned S3 acceptance specification."
+    },
+    {
+      "from": "T14",
+      "to": "T16",
+      "artifactIds": [
+        "app.package"
+      ],
+      "reason": "The launch package starts the same assembled application that was checked."
+    },
+    {
+      "from": "T15",
+      "to": "T16",
+      "artifactIds": [
+        "verification.results"
+      ],
+      "reason": "Required checks must actually succeed before local delivery is presented as verified."
+    }
+  ],
+  "gateDependencies": [
+    {
+      "gateId": "gate.foundation",
+      "successor": {
+        "kind": "task",
+        "id": "T04"
+      },
+      "requiredOutcome": "satisfied",
+      "status": "planned",
+      "observedResult": null
+    },
+    {
+      "gateId": "gate.services",
+      "successor": {
+        "kind": "task",
+        "id": "T14"
+      },
+      "requiredOutcome": "satisfied",
+      "status": "planned",
+      "observedResult": null
+    },
+    {
+      "gateId": "gate.interface",
+      "successor": {
+        "kind": "task",
+        "id": "T14"
+      },
+      "requiredOutcome": "satisfied",
+      "status": "planned",
+      "observedResult": null
+    },
+    {
+      "gateId": "gate.integration",
+      "successor": {
+        "kind": "task",
+        "id": "T15"
+      },
+      "requiredOutcome": "satisfied",
+      "status": "planned",
+      "observedResult": null
+    },
+    {
+      "gateId": "gate.verification",
+      "successor": {
+        "kind": "task",
+        "id": "T16"
+      },
+      "requiredOutcome": "satisfied",
+      "status": "planned",
+      "observedResult": null
+    },
+    {
+      "gateId": "gate.delivery",
+      "successor": {
+        "kind": "release",
+        "id": "release.local"
+      },
+      "requiredOutcome": "satisfied",
+      "status": "planned",
+      "observedResult": null
+    }
+  ],
+  "releases": [
+    {
+      "id": "release.local",
+      "title": "Usable local application release",
+      "artifactRefs": [
+        "local.launch-package",
+        "app.package",
+        "verification.results"
+      ],
+      "status": "planned",
+      "receipt": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "check.scope",
+      "title": "Appearance scope and source meaning",
+      "requirements": [
+        "rule.appearance-boundary",
+        "rule.supplied-values",
+        "rule.report-separation"
+      ],
+      "status": "not-run",
+      "receipt": null
+    },
+    {
+      "id": "check.access",
+      "title": "Independent accounts and authority",
+      "requirements": [
+        "rule.trusted-authority",
+        "rule.opinion-isolation",
+        "rule.third-person-adjudication"
+      ],
+      "status": "not-run",
+      "receipt": null
+    },
+    {
+      "id": "check.evidence",
+      "title": "Evidence basis and selective invalidation",
+      "requirements": [
+        "rule.current-basis",
+        "rule.selective-invalidation",
+        "rule.carry-integrity"
+      ],
+      "status": "not-run",
+      "receipt": null
+    },
+    {
+      "id": "check.delivery",
+      "title": "Explicit approval and partial delivery",
+      "requirements": [
+        "rule.delivery-eligibility",
+        "rule.batch-aggregation",
+        "rule.immutable-report"
+      ],
+      "status": "not-run",
+      "receipt": null
+    },
+    {
+      "id": "check.persistence",
+      "title": "Persistent records and history recovery",
+      "requirements": [
+        "quality.history-retention",
+        "rule.append-history"
+      ],
+      "status": "not-run",
+      "receipt": null
+    },
+    {
+      "id": "check.web",
+      "title": "Usable Web flow and keyboard controls",
+      "requirements": [
+        "quality.keyboard-operation",
+        "presentation.device-list",
+        "presentation.review-workspace"
+      ],
+      "status": "not-run",
+      "receipt": null
+    }
+  ],
+  "versions": [
+    {
+      "id": "S3",
+      "title": "S3 requirements",
+      "status": "current-authored-target",
+      "productionRelease": false
+    },
+    {
+      "id": "build-plan-s3",
+      "title": "S3 implementation plan",
+      "status": "planned",
+      "productionRelease": false
+    }
+  ]
+}

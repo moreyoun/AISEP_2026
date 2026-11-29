@@ -1,0 +1,595 @@
+{
+  "schema": "aisep-storyboard-process-plan/1",
+  "snapshot": "S3",
+  "application": "Galaxy Inspection",
+  "provenance": {
+    "origin": "directly-authored-target-artifact",
+    "modelRun": null,
+    "selectionReceipt": null,
+    "lifecycleRun": null
+  },
+  "templateBinding": {
+    "status": "separate-storyline",
+    "references": [],
+    "explanation": "Shared Knowledge selection, adaptation and evolution are documented in a separate storyline. No template-consumption receipt is asserted here."
+  },
+  "releaseTargets": [
+    {
+      "id": "release.local",
+      "title": "Usable local application release",
+      "artifactRefs": [
+        "local.launch-package",
+        "app.package",
+        "verification.results"
+      ]
+    }
+  ],
+  "profile": [
+    {
+      "id": "profile.product",
+      "label": "Product",
+      "value": "Internal Web application",
+      "evidence": "source.opening",
+      "consequence": "Deliver one usable application with persistent records and separate staff logins."
+    },
+    {
+      "id": "profile.integration",
+      "label": "Integration",
+      "value": "Existing upstream diagnostic agent",
+      "evidence": "external.upstream-agent",
+      "consequence": "Validate an attributable import contract; do not rebuild hardware collection or functional tests."
+    },
+    {
+      "id": "profile.review",
+      "label": "Decision risk",
+      "value": "Human-reviewed appearance decisions",
+      "evidence": "source.cr-01",
+      "consequence": "Check independent opinions, eligible adjudication and explicit final approval before any report or delivery."
+    },
+    {
+      "id": "profile.change",
+      "label": "Requirement uncertainty",
+      "value": "Two scoped requirement changes",
+      "evidence": "source.cr-02",
+      "consequence": "Freeze S3 for implementation and trace subsequent corrections to their affected evidence and checks."
+    },
+    {
+      "id": "profile.evidence",
+      "label": "Data and history",
+      "value": "Photos, supplied results and immutable decisions",
+      "evidence": "rule.current-basis",
+      "consequence": "Model exact source versions, controlled reopening and selective invalidation before building the interface."
+    },
+    {
+      "id": "profile.delivery",
+      "label": "Delivery unit",
+      "value": "One phone within a pending batch",
+      "evidence": "rule.batch-aggregation",
+      "consequence": "Validate device eligibility independently from aggregate batch progress."
+    }
+  ],
+  "selectedMethodId": "method.iterative-v",
+  "methods": [
+    {
+      "id": "method.iterative-v",
+      "name": "Iterative delivery with paired verification",
+      "selected": true,
+      "summary": "Work from a fixed requirement version, build coherent deliverables, and pair each behavior with an acceptance check.",
+      "strengths": "Short implementation steps with explicit evidence, access and delivery gates.",
+      "limitation": "Changes still need impact review; an iteration is not permission to rewrite unrelated requirements.",
+      "rationale": [
+        {
+          "profileRef": "profile.review",
+          "reason": "The independent-review and approval rules need explicit verification before release."
+        },
+        {
+          "profileRef": "profile.integration",
+          "reason": "The upstream boundary can be checked using synthetic records before a live connection is available."
+        },
+        {
+          "profileRef": "profile.change",
+          "reason": "Version-bound feedback already defines two controlled iterations; S3 can now serve as the implementation baseline."
+        },
+        {
+          "profileRef": "profile.evidence",
+          "reason": "Persistent evidence and current-basis behavior require tests at service and full-system levels."
+        }
+      ]
+    },
+    {
+      "id": "method.sequential",
+      "name": "Single sequential implementation",
+      "selected": false,
+      "summary": "Implement the entire fixed scope before a complete integrated review.",
+      "strengths": "Simple stage order and one stable baseline.",
+      "limitation": "Finds cross-cutting review, evidence and access mistakes late.",
+      "rationale": []
+    },
+    {
+      "id": "method.unconstrained",
+      "name": "Continuous unstructured changes",
+      "selected": false,
+      "summary": "Implement the next request without a fixed requirement or acceptance basis.",
+      "strengths": "Low initial planning overhead.",
+      "limitation": "Weakens reproducibility, change boundaries and report traceability.",
+      "rationale": []
+    }
+  ],
+  "lifecycle": [
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "taskIds": [
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "inputs": [
+        "input.s3",
+        "plan.project-profile",
+        "plan.method",
+        "plan.lifecycle"
+      ],
+      "outputs": [
+        "contract.domain",
+        "contract.acceptance",
+        "impl.database",
+        "impl.audit",
+        "impl.identity"
+      ],
+      "gate": {
+        "id": "gate.foundation",
+        "title": "Contracts and identity boundary",
+        "evidenceRefs": [
+          "contract.domain",
+          "contract.acceptance",
+          "impl.database",
+          "impl.audit",
+          "impl.identity"
+        ],
+        "criteria": [
+          "Typed fields and operation inputs agree with S3.",
+          "Every person has a trusted account and explicit role.",
+          "Database writes and retained history have a defined atomic boundary."
+        ],
+        "protectedSuccessors": [
+          {
+            "kind": "task",
+            "id": "T04"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "gate.foundation.conditions",
+            "predicate": "all-review-criteria-satisfied",
+            "evidenceRefs": [
+              "contract.domain",
+              "contract.acceptance",
+              "impl.database",
+              "impl.audit",
+              "impl.identity"
+            ],
+            "description": "Review the declared contracts, persistence boundary and trusted identity implementation before upstream intake integration proceeds."
+          }
+        ],
+        "releasePolicy": {
+          "conditionMode": "all",
+          "requiredOutcome": "satisfied",
+          "onMissingEvidence": "block",
+          "onUnsatisfiedCondition": "block"
+        },
+        "status": "planned",
+        "decision": null,
+        "observedResult": null
+      }
+    },
+    {
+      "id": "services",
+      "title": "Behavior services",
+      "taskIds": [
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "inputs": [
+        "contract.domain",
+        "contract.acceptance",
+        "impl.database",
+        "impl.audit",
+        "impl.identity",
+        "input.ecoatm",
+        "input.upstream"
+      ],
+      "outputs": [
+        "impl.intake",
+        "impl.evidence",
+        "impl.appearance",
+        "impl.reviews",
+        "impl.adjudication",
+        "impl.approval",
+        "impl.reports",
+        "impl.delivery"
+      ],
+      "gate": {
+        "id": "gate.services",
+        "title": "Service behavior",
+        "evidenceRefs": [
+          "contract.acceptance",
+          "impl.intake",
+          "impl.evidence",
+          "impl.appearance",
+          "impl.reviews",
+          "impl.adjudication",
+          "impl.approval",
+          "impl.reports",
+          "impl.delivery"
+        ],
+        "criteria": [
+          "Unknown evidence never becomes an approved fact.",
+          "Two independent reviews and any eligible adjudication precede final approval.",
+          "Approved evidence needs controlled reopen; reports and deliveries retain their exact history."
+        ],
+        "protectedSuccessors": [
+          {
+            "kind": "task",
+            "id": "T14"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "gate.services.conditions",
+            "predicate": "all-review-criteria-satisfied",
+            "evidenceRefs": [
+              "contract.acceptance",
+              "impl.intake",
+              "impl.evidence",
+              "impl.appearance",
+              "impl.reviews",
+              "impl.adjudication",
+              "impl.approval",
+              "impl.reports",
+              "impl.delivery"
+            ],
+            "description": "All declared service deliverables must satisfy the scoped behavior review before application assembly is accepted; interface work may proceed from its own available inputs."
+          }
+        ],
+        "releasePolicy": {
+          "conditionMode": "all",
+          "requiredOutcome": "satisfied",
+          "onMissingEvidence": "block",
+          "onUnsatisfiedCondition": "block"
+        },
+        "status": "planned",
+        "decision": null,
+        "observedResult": null
+      }
+    },
+    {
+      "id": "interface",
+      "title": "Web experience",
+      "taskIds": [
+        "T12",
+        "T13"
+      ],
+      "inputs": [
+        "impl.intake",
+        "impl.evidence",
+        "impl.appearance",
+        "impl.reviews",
+        "impl.adjudication",
+        "impl.approval",
+        "impl.reports",
+        "impl.delivery",
+        "impl.identity"
+      ],
+      "outputs": [
+        "ui.inspection",
+        "ui.review-delivery"
+      ],
+      "gate": {
+        "id": "gate.interface",
+        "title": "User journeys",
+        "evidenceRefs": [
+          "ui.inspection",
+          "ui.review-delivery"
+        ],
+        "criteria": [
+          "Inspection, review, approval and delivery expose the declared service outcomes.",
+          "Unfinished peer opinions stay hidden.",
+          "Keyboard use, field errors and recovery preserve current work."
+        ],
+        "protectedSuccessors": [
+          {
+            "kind": "task",
+            "id": "T14"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "gate.interface.conditions",
+            "predicate": "all-review-criteria-satisfied",
+            "evidenceRefs": [
+              "ui.inspection",
+              "ui.review-delivery"
+            ],
+            "description": "Review both Web interface deliverables against the declared journeys and information boundaries before application assembly is accepted."
+          }
+        ],
+        "releasePolicy": {
+          "conditionMode": "all",
+          "requiredOutcome": "satisfied",
+          "onMissingEvidence": "block",
+          "onUnsatisfiedCondition": "block"
+        },
+        "status": "planned",
+        "decision": null,
+        "observedResult": null
+      }
+    },
+    {
+      "id": "integration",
+      "title": "Assembly",
+      "taskIds": [
+        "T14"
+      ],
+      "inputs": [
+        "ui.inspection",
+        "ui.review-delivery",
+        "impl.database",
+        "impl.identity"
+      ],
+      "outputs": [
+        "app.package"
+      ],
+      "gate": {
+        "id": "gate.integration",
+        "title": "Runnable package",
+        "evidenceRefs": [
+          "app.package"
+        ],
+        "criteria": [
+          "The application starts with configured persistent storage.",
+          "Separate real sessions operate the same saved phone records.",
+          "Restart preserves original evidence and review history."
+        ],
+        "protectedSuccessors": [
+          {
+            "kind": "task",
+            "id": "T15"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "gate.integration.conditions",
+            "predicate": "all-review-criteria-satisfied",
+            "evidenceRefs": [
+              "app.package"
+            ],
+            "description": "The assembled application package must meet the runnable-package review criteria before full-system acceptance verification proceeds."
+          }
+        ],
+        "releasePolicy": {
+          "conditionMode": "all",
+          "requiredOutcome": "satisfied",
+          "onMissingEvidence": "block",
+          "onUnsatisfiedCondition": "block"
+        },
+        "status": "planned",
+        "decision": null,
+        "observedResult": null
+      }
+    },
+    {
+      "id": "verification",
+      "title": "Acceptance checks",
+      "taskIds": [
+        "T15"
+      ],
+      "inputs": [
+        "app.package",
+        "contract.acceptance",
+        "input.ecoatm"
+      ],
+      "outputs": [
+        "verification.results"
+      ],
+      "gate": {
+        "id": "gate.verification",
+        "title": "Recorded acceptance evidence",
+        "evidenceRefs": [
+          "verification.results",
+          "contract.acceptance",
+          "app.package"
+        ],
+        "criteria": [
+          "Run the S3 scenarios against the assembled application.",
+          "Compare expected and observed outcomes separately.",
+          "Required failures block verified delivery; retain actual results."
+        ],
+        "protectedSuccessors": [
+          {
+            "kind": "task",
+            "id": "T16"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "gate.verification.conditions",
+            "predicate": "all-required-checks-passed",
+            "evidenceRefs": [
+              "verification.results",
+              "contract.acceptance",
+              "app.package"
+            ],
+            "description": "Every required acceptance check must have an actual passing result for this application and the S3 acceptance basis; failed, missing, stale or not-run checks block local release preparation.",
+            "checkRefs": [
+              "check.scope",
+              "check.access",
+              "check.evidence",
+              "check.delivery",
+              "check.persistence",
+              "check.web"
+            ]
+          }
+        ],
+        "releasePolicy": {
+          "conditionMode": "all",
+          "requiredOutcome": "satisfied",
+          "onMissingEvidence": "block",
+          "onUnsatisfiedCondition": "block"
+        },
+        "status": "planned",
+        "decision": null,
+        "observedResult": null
+      }
+    },
+    {
+      "id": "delivery",
+      "title": "Local delivery",
+      "taskIds": [
+        "T16"
+      ],
+      "inputs": [
+        "app.package",
+        "verification.results"
+      ],
+      "outputs": [
+        "local.launch-package"
+      ],
+      "gate": {
+        "id": "gate.delivery",
+        "title": "Usable local release",
+        "evidenceRefs": [
+          "local.launch-package",
+          "app.package",
+          "verification.results"
+        ],
+        "criteria": [
+          "Start instructions, account setup and configuration match the checked application.",
+          "Required acceptance checks have actual successful evidence.",
+          "No pending batch member is declared delivered without its own current report."
+        ],
+        "protectedSuccessors": [
+          {
+            "kind": "release",
+            "id": "release.local"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "gate.delivery.conditions",
+            "predicate": "release-package-matches-verified-application",
+            "evidenceRefs": [
+              "local.launch-package",
+              "app.package",
+              "verification.results"
+            ],
+            "description": "Release only a launch package that matches the successfully checked application and preserves pending per-phone work."
+          }
+        ],
+        "releasePolicy": {
+          "conditionMode": "all",
+          "requiredOutcome": "satisfied",
+          "onMissingEvidence": "block",
+          "onUnsatisfiedCondition": "block"
+        },
+        "status": "planned",
+        "decision": null,
+        "observedResult": null
+      }
+    }
+  ],
+  "decomposition": {
+    "inputs": [
+      "input.s3",
+      "plan.project-profile",
+      "plan.method",
+      "plan.lifecycle"
+    ],
+    "granularity": "One coherent, reviewable deliverable with its own acceptance conditions. Implementation steps remain inside that task.",
+    "mapping": [
+      {
+        "concern": "State and persistence",
+        "requirementRefs": [
+          "state.device",
+          "state.audit-history"
+        ],
+        "tasks": [
+          "T01",
+          "T02"
+        ],
+        "outcome": "Typed data contract, migrations and retained history"
+      },
+      {
+        "concern": "Authority and opinion isolation",
+        "requirementRefs": [
+          "rule.trusted-authority",
+          "rule.opinion-isolation"
+        ],
+        "tasks": [
+          "T03",
+          "T07",
+          "T08",
+          "T09"
+        ],
+        "outcome": "Trusted accounts and independently reviewable decisions"
+      },
+      {
+        "concern": "Evidence and appearance",
+        "requirementRefs": [
+          "command.upload-photos",
+          "command.inspect-appearance"
+        ],
+        "tasks": [
+          "T04",
+          "T05",
+          "T06"
+        ],
+        "outcome": "Attributed intake, current evidence and supported proposals"
+      },
+      {
+        "concern": "Reports and partial delivery",
+        "requirementRefs": [
+          "command.create-report",
+          "command.deliver-phone"
+        ],
+        "tasks": [
+          "T10",
+          "T11"
+        ],
+        "outcome": "Immutable approved result and per-phone delivery"
+      },
+      {
+        "concern": "User operation",
+        "requirementRefs": [
+          "presentation.device-list",
+          "presentation.review-workspace"
+        ],
+        "tasks": [
+          "T12",
+          "T13"
+        ],
+        "outcome": "Inspection, review and delivery Web interfaces"
+      },
+      {
+        "concern": "Usable software and acceptance",
+        "requirementRefs": [
+          "quality.history-retention",
+          "quality.keyboard-operation"
+        ],
+        "tasks": [
+          "T14",
+          "T15",
+          "T16"
+        ],
+        "outcome": "Assembled application, observed checks and local launch package"
+      }
+    ],
+    "dependencyPolicy": "Deliverable inputs create dependency hints. The resolver matches each input to its declared producer, preserves every justified direct relation, and rejects missing producers, self-dependencies and cycles."
+  }
+}

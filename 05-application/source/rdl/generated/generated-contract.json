@@ -1,0 +1,1914 @@
+{
+  "schema": "aisep-rdl-generated-contract/1",
+  "packageIdentity": {
+    "packageSchema": "aisep-space-requirements-release/2",
+    "consumerViewSchema": "aisep-space-release-development-view/1",
+    "packageId": "baseline.requirements.1834c19db67f2c930c523900",
+    "revision": 16,
+    "stage": "confirmed",
+    "generatedAt": "2026-11-25T21:18:23.661Z",
+    "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+    "specIdentity": {
+      "schema": "aisep-rdl-identity/1",
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "modelSemanticHash": "d651438b9d7001f5d9b4c5aca4ffae19ef970ee16ed24f2900b8d020b458d882",
+      "queryModuleHash": "cbe74476c409ed7cf61d8864a2f832bf77517495d4efcabe1d0e412650aaf236",
+      "expressionVersion": "aisep-rdl-query-expressions/1",
+      "implementationHash": "16859e04a2ce50ced4f30c877d906724aad70549100c2e7aa3334c1624ba90ad"
+    },
+    "verifiedPins": {
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "implementationHash": "16859e04a2ce50ced4f30c877d906724aad70549100c2e7aa3334c1624ba90ad",
+      "releaseHash": "9a40542d6bf93b5ebd02962c7de1ed4274948bf8b66473039906feec2627df97",
+      "baselineId": "baseline.requirements.1834c19db67f2c930c523900",
+      "workingHash": "8ec13f93d353a07e76b334104907b7e685ae397673e3414164a93f2d0da2459f"
+    },
+    "verifiedPinsHash": "c33b3f7a25284a8f535431fa9710e1b910cc3f0ca0a16b580c4832e8f5e248c4",
+    "readiness": {
+      "valid": true,
+      "snapshotReady": true,
+      "currentReady": true,
+      "requirementsReady": true,
+      "ready": true
+    },
+    "handoff": {
+      "allowed": true,
+      "readOnly": true,
+      "implementationVerification": "pending",
+      "businessAcceptance": false
+    },
+    "implementationVerification": "pending",
+    "externalVerification": "pending_external",
+    "businessAcceptance": false,
+    "consumption": "readOnlyProjection",
+    "source": "confirmed-space-release",
+    "releaseHash": "9a40542d6bf93b5ebd02962c7de1ed4274948bf8b66473039906feec2627df97",
+    "baselineId": "baseline.requirements.1834c19db67f2c930c523900"
+  },
+  "source": {
+    "inputHash": "6b92c981c98f3fb1d586bc747fb8230a6939fae6c254d369c65d6dea65588464",
+    "developmentInputSha256": "60cfbeef87d57d72f327e7efec4709252749fa328f8e939c862c18fcc1abc068",
+    "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+    "releaseHash": "9a40542d6bf93b5ebd02962c7de1ed4274948bf8b66473039906feec2627df97",
+    "baselineId": "baseline.requirements.1834c19db67f2c930c523900",
+    "taskPlanHash": "909a468bfdc5bdb2fe0a4b9e7fc71ae39c43dadb85c311b537f859c21c9108a5",
+    "gptTaskAuthoringHash": "ed07542db523689e3388494788bb757c898472fb601af467a61de1c4e3fd8811"
+  },
+  "implementationProvider": {
+    "providerId": "deepseek-official",
+    "modelId": "deepseek-flash",
+    "reasoningEffort": "high"
+  },
+  "bindings": [
+    {
+      "id": "contract.action.action.inspection.register",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.register",
+      "objectHash": "ac4ce76736cf914a798b5fa850310a81d5c409ebd6f9aa10b19e5ba15cce288b",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.register",
+      "checkIds": [
+        "command:action.inspection.register"
+      ],
+      "contract": {
+        "name": "Register used phone"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.1",
+        "plan.galaxy.source.2",
+        "plan.galaxy.source.3"
+      ],
+      "obligationIds": [
+        "source-obligation.1",
+        "source-obligation.2",
+        "source-obligation.3"
+      ],
+      "bindingHash": "debdfee7cf9a0d4f6bc9f8a8429648d2201427a4df9f22cc29d6730c74aa2829",
+      "bindingId": "contract.action.action.inspection.register"
+    },
+    {
+      "id": "contract.action.action.inspection.recordImeiCheck",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.recordImeiCheck",
+      "objectHash": "43f3e9a50371ec91cdeff2ece365e1725d5a6e8a53a6c0d1cc2c428cdc7fa865",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.recordImeiCheck",
+      "checkIds": [
+        "command:action.inspection.recordImeiCheck"
+      ],
+      "contract": {
+        "name": "Record device identity check"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.3"
+      ],
+      "obligationIds": [
+        "source-obligation.3"
+      ],
+      "bindingHash": "03ca90faedbae229cace01b039819f938927654313428df12d7d69695c565b3c",
+      "bindingId": "contract.action.action.inspection.recordImeiCheck"
+    },
+    {
+      "id": "contract.action.action.inspection.recordTest",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.recordTest",
+      "objectHash": "04f4c29962cb80abd8ed60c8d3694fccd0160b5535f0d1e64690611a96ec94d1",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.recordTest",
+      "checkIds": [
+        "command:action.inspection.recordTest"
+      ],
+      "contract": {
+        "name": "Record a source-grounded component proposal"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.1",
+        "plan.galaxy.source.3",
+        "plan.galaxy.source.5",
+        "plan.galaxy.source.6",
+        "plan.galaxy.source.7",
+        "plan.galaxy.source.59",
+        "plan.galaxy.source.75",
+        "plan.galaxy.source.100",
+        "plan.galaxy.source.129",
+        "plan.galaxy.source.151",
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.1",
+        "source-obligation.3",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.0",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.1",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.2",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.54",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.55",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.56",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.57",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.58",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.59",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.60",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.61",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.62",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.63",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.64",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.65",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.66",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.67",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.68",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.69",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.70",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.71",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.79",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.80",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.81",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.82",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.83",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.84",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.85",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.86",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.89",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.90",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.91",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.92",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.93",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.94",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.95",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.98",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.99",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.100",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.101",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.102",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.103",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.105",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.106",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.107",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.109",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.118",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.119",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.120",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.121",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.122",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.124",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.125",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.126",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.127",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.128",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.129",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.131",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.132",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.134",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.136",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.137",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.139",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.140",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.142",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.143",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.144",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.146",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.147",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.150",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.151",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.152",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.153",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.154",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.155",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.156",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.157",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.158",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.160",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.161",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.163",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "3684557d3a008a75d6a968b16e104285ed86fad81ef6e114cd3471d877623679",
+      "bindingId": "contract.action.action.inspection.recordTest"
+    },
+    {
+      "id": "contract.action.action.inspection.submitReview",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.submitReview",
+      "objectHash": "83d2dd99e076ef97011a0ce909e9e38658261392a5838df4263275246e8192ba",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.submitReview",
+      "checkIds": [
+        "command:action.inspection.submitReview"
+      ],
+      "contract": {
+        "name": "Submit inspection for review"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.3"
+      ],
+      "obligationIds": [
+        "source-obligation.3"
+      ],
+      "bindingHash": "5eca861d2e731f7672dec6e57991e2f53f74001cf0678b4b886cbec12f839bfd",
+      "bindingId": "contract.action.action.inspection.submitReview"
+    },
+    {
+      "id": "contract.action.action.inspection.flagException",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.flagException",
+      "objectHash": "4ee1a7a99ba01fbda598760376632d7aa9d39aea15d31fecdd2791def5997297",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.flagException",
+      "checkIds": [
+        "command:action.inspection.flagException"
+      ],
+      "contract": {
+        "name": "Raise inspection exception"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.4"
+      ],
+      "obligationIds": [
+        "source-obligation.4"
+      ],
+      "bindingHash": "5d5fe1bd541ff859f930463317dd7a4224c4b5a128182cba8c29ccec1b9fb5bb",
+      "bindingId": "contract.action.action.inspection.flagException"
+    },
+    {
+      "id": "contract.action.action.inspection.resolveException",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.resolveException",
+      "objectHash": "8199de0e9a82bc7fbf392849d7e1edf65638f2cd0d016930f4146387d3de2d80",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.resolveException",
+      "checkIds": [
+        "command:action.inspection.resolveException"
+      ],
+      "contract": {
+        "name": "Resolve inspection exception"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.3",
+        "plan.galaxy.source.4"
+      ],
+      "obligationIds": [
+        "source-obligation.3",
+        "source-obligation.4"
+      ],
+      "bindingHash": "5788a1f6bb387a60d1d39b463b9719207512e068b2ea3c442f7aa95ca7c43e60",
+      "bindingId": "contract.action.action.inspection.resolveException"
+    },
+    {
+      "id": "contract.action.action.inspection.approve",
+      "kind": "action",
+      "requirementObjectId": "action.inspection.approve",
+      "objectHash": "420821f66d90ada13eea2e57523c6852fd4555e40db664326e3a3db1b966c9bc",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:action.inspection.approve",
+      "checkIds": [
+        "command:action.inspection.approve"
+      ],
+      "contract": {
+        "name": "Approve inspection"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.3",
+        "plan.galaxy.source.4",
+        "plan.galaxy.source.5",
+        "plan.galaxy.source.6",
+        "plan.galaxy.source.15",
+        "plan.galaxy.source.43",
+        "plan.galaxy.source.169",
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.3",
+        "source-obligation.4",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.0",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.1",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.10",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.11",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.18",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.21",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.22",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.25",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.26",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.28",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.29",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.30",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.32",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.33",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.34",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.35",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.36",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.37",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.38",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.39",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.40",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.41",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.42",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.43",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.44",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.45",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.46",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.47",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.48",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.49",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.0",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.1",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.2",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.3",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.4",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "974252ea02399ca747f10452be1858f281906d7e2d08ab04eb8d39b6aa4647ab",
+      "bindingId": "contract.action.action.inspection.approve"
+    },
+    {
+      "id": "contract.action.evolution.change-c2c8d8a8f9d3c8a3e7408efb.action.reviewComponent",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-c2c8d8a8f9d3c8a3e7408efb.action.reviewComponent",
+      "objectHash": "d8fadd8a24c8c64bf41cbb38238248abfbc69e67013b755c05f9647ee024d21f",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-c2c8d8a8f9d3c8a3e7408efb.action.reviewComponent",
+      "checkIds": [
+        "command:evolution.change-c2c8d8a8f9d3c8a3e7408efb.action.reviewComponent"
+      ],
+      "contract": {
+        "name": "Submit three blind phone component opinions"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.6",
+        "plan.galaxy.source.7",
+        "plan.galaxy.source.169",
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.1",
+        "source-obligation.evolution.change-c2c8d8a8f9d3c8a3e7408efb.2",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.0",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.1",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.2",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.3",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.4",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "7c3ce8a7ce7f61312fb3f7bbe218552e40c29a3069a7ea9f3c15a5c4f6713357",
+      "bindingId": "contract.action.evolution.change-c2c8d8a8f9d3c8a3e7408efb.action.reviewComponent"
+    },
+    {
+      "id": "contract.action.evolution.change-3307d5691b64eac93d2daddc.action.adjudicate",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-3307d5691b64eac93d2daddc.action.adjudicate",
+      "objectHash": "9d7fd201da238b400ce25fe87a75ef61ed351f40d33856e8cbf1d5f8e73143b7",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-3307d5691b64eac93d2daddc.action.adjudicate",
+      "checkIds": [
+        "command:evolution.change-3307d5691b64eac93d2daddc.action.adjudicate"
+      ],
+      "contract": {
+        "name": "Adjudicate one current component disagreement"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.169"
+      ],
+      "obligationIds": [
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.0",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.1",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.2",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.3",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.4",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.5"
+      ],
+      "bindingHash": "0fe48ceae4768b71ef13df302cf683cf49dc4117b779dd84499adbe07e09c40d",
+      "bindingId": "contract.action.evolution.change-3307d5691b64eac93d2daddc.action.adjudicate"
+    },
+    {
+      "id": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.carryOpinion",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-817c68aab7fba007864f2b7e.action.carryOpinion",
+      "objectHash": "ec78d52c91b41d029cd9ecdd0774f91cd8c21695df729ed2bf305b24d27c9792",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-817c68aab7fba007864f2b7e.action.carryOpinion",
+      "checkIds": [
+        "command:evolution.change-817c68aab7fba007864f2b7e.action.carryOpinion"
+      ],
+      "contract": {
+        "name": "Explicitly carry one unchanged own component opinion"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "39cd5d94b68e87ec6a51449cc1cd33cfeda2a4834c2c068bf4eff7f18042292b",
+      "bindingId": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.carryOpinion"
+    },
+    {
+      "id": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.createBatch",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-817c68aab7fba007864f2b7e.action.createBatch",
+      "objectHash": "a67d267aaffbd4e06d8014500f770b86a76e6b6a63997c7965354c7d2bd930c7",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-817c68aab7fba007864f2b7e.action.createBatch",
+      "checkIds": [
+        "command:evolution.change-817c68aab7fba007864f2b7e.action.createBatch"
+      ],
+      "contract": {
+        "name": "Create an identified phone batch"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [],
+      "obligationIds": [],
+      "bindingHash": "9bf7fde85628ebe9a889a59e49bffbe6c6663740d8c8053cadd4a15d7c9c5d44",
+      "bindingId": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.createBatch"
+    },
+    {
+      "id": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.addBatchMember",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-817c68aab7fba007864f2b7e.action.addBatchMember",
+      "objectHash": "7831c6e6ea38a389a9326201fbb8739a2060dbc761425b84bad898653d399a60",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-817c68aab7fba007864f2b7e.action.addBatchMember",
+      "checkIds": [
+        "command:evolution.change-817c68aab7fba007864f2b7e.action.addBatchMember"
+      ],
+      "contract": {
+        "name": "Attach one registered phone to a batch"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [],
+      "obligationIds": [],
+      "bindingHash": "8c3967d0dcaeb04b5a04b0b14bf7adda98acfb60dd4b3700b14a9f4ddefa44e1",
+      "bindingId": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.addBatchMember"
+    },
+    {
+      "id": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.createReport",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-817c68aab7fba007864f2b7e.action.createReport",
+      "objectHash": "ec48d76b911b41b5d4769f63657697bc9bc1240f1fe8fc4bb8a01d643fdc49bb",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-817c68aab7fba007864f2b7e.action.createReport",
+      "checkIds": [
+        "command:evolution.change-817c68aab7fba007864f2b7e.action.createReport"
+      ],
+      "contract": {
+        "name": "Create an immutable current phone report"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "fa5738a91c8d0fc7760b0cc3187798d8a523e12a11bbddfba15dd4790445d955",
+      "bindingId": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.createReport"
+    },
+    {
+      "id": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.deliverPhone",
+      "kind": "action",
+      "requirementObjectId": "evolution.change-817c68aab7fba007864f2b7e.action.deliverPhone",
+      "objectHash": "58083bcb977ee5687cca4725ca077e96508faaadf519e3a6592f0e451b2a17d5",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "command:evolution.change-817c68aab7fba007864f2b7e.action.deliverPhone",
+      "checkIds": [
+        "command:evolution.change-817c68aab7fba007864f2b7e.action.deliverPhone"
+      ],
+      "contract": {
+        "name": "Deliver one exact current eligible phone report"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "263eb749c125b24a5e011ea11c425a29083159a0f07cb17f3184d2f079e5ec6b",
+      "bindingId": "contract.action.evolution.change-817c68aab7fba007864f2b7e.action.deliverPhone"
+    },
+    {
+      "id": "contract.query.query.inspection.history",
+      "kind": "query",
+      "requirementObjectId": "query.inspection.history",
+      "objectHash": null,
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "query:query.inspection.history",
+      "checkIds": [
+        "query:query.inspection.history"
+      ],
+      "contract": {
+        "name": "Inspection history",
+        "sourceRefs": [
+          "source.user.1",
+          "source.user.intakeAnswers",
+          "knowledge.template.1",
+          "knowledge.intake.questions",
+          "source.evolution.change-3307d5691b64eac93d2daddc",
+          "source.evolution.change-817c68aab7fba007864f2b7e"
+        ],
+        "resultType": {
+          "kind": "list",
+          "elementType": {
+            "kind": "record",
+            "fields": [
+              {
+                "id": "inspectionId",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "imei",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "grade",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "functionalPass",
+                "valueType": {
+                  "kind": "bool"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "imeiChecked",
+                "valueType": {
+                  "kind": "bool"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "exceptionFlag",
+                "valueType": {
+                  "kind": "bool"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "exceptionReason",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "resolutionNote",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "status",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "componentProposals",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "proposalId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "imei",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "component",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sequence",
+                        "valueType": {
+                          "kind": "integer",
+                          "unit": "1"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sessionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceHash",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceClauses",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "proposal",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "derivedDecision",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectorId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "evidenceId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "method",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "measurementMethod",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "observationNote",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "charging",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "vibration",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sound",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "lights",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "lcdIlluminates",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "computerDetection",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "otherPowerSignal",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "otherPowerSignalNote",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "noOtherPowerSigns",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "powersOn",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "availableScreenInspected",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "smallDefectCount",
+                        "valueType": {
+                          "kind": "integer",
+                          "unit": "1"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "largeDefectCount",
+                        "valueType": {
+                          "kind": "integer",
+                          "unit": "1"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "equalDefectCount",
+                        "valueType": {
+                          "kind": "integer",
+                          "unit": "1"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "unclassifiedDefectCount",
+                        "valueType": {
+                          "kind": "integer",
+                          "unit": "1"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "pinkHue",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "burnIn",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "yellowEdges",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "frontGlass",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "backGlass",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "housing",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "buttons",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "visibleBend",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "componentReviews",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "proposalId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "component",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "decision",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "reviewerId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "note",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "evidenceId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceHash",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sessionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "reviewOpinions",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "opinionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "component",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "proposalId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "basisProposalIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "result",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "reviewerId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "note",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "evidenceId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceHash",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sessionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "adjudications",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "component",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "proposalId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "basisProposalIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "result",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "seniorId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "rationale",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "evidenceId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceHash",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sessionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "currentReviewBasis",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "text"
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "opinionCarries",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "carryId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceOpinionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceBasisProposalIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "targetBasisProposalIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "opinion",
+                        "valueType": {
+                          "kind": "record",
+                          "fields": [
+                            {
+                              "id": "opinionId",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "inspectionId",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "component",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "proposalId",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "basisProposalIds",
+                              "valueType": {
+                                "kind": "list",
+                                "elementType": {
+                                  "kind": "text"
+                                }
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "result",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "reviewerId",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "note",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "evidenceId",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "sourceHash",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            },
+                            {
+                              "id": "sessionId",
+                              "valueType": {
+                                "kind": "text"
+                              },
+                              "nullable": false,
+                              "nonEmpty": false
+                            }
+                          ]
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "validatedBy",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "rationale",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "reports",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "reportId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "basisProposalIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "grade",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "sourceHash",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "opinionIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "adjudications",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "record",
+                            "fields": [
+                              {
+                                "id": "inspectionId",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "component",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "proposalId",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "result",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "seniorId",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "rationale",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "evidenceId",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "sourceHash",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              },
+                              {
+                                "id": "sessionId",
+                                "valueType": {
+                                  "kind": "text"
+                                },
+                                "nullable": false,
+                                "nonEmpty": false
+                              }
+                            ]
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "carryIds",
+                        "valueType": {
+                          "kind": "list",
+                          "elementType": {
+                            "kind": "text"
+                          }
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "createdBy",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "current",
+                        "valueType": {
+                          "kind": "bool"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "deliveries",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "deliveryId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "reportId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "deliveredBy",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "current",
+                        "valueType": {
+                          "kind": "bool"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              }
+            ]
+          }
+        },
+        "orderBy": [
+          {
+            "fieldId": "inspectionId",
+            "direction": "asc",
+            "nulls": "last"
+          }
+        ],
+        "window": {
+          "offsetInputId": null,
+          "limitInputId": null
+        },
+        "hasTypedContract": true
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.3",
+        "plan.galaxy.source.169"
+      ],
+      "obligationIds": [
+        "source-obligation.3",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.0",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.1",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.2",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.3",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.4",
+        "source-obligation.evolution.change-3307d5691b64eac93d2daddc.5"
+      ],
+      "bindingHash": "164892028349ac87446685541df8b6f4dadc8293a551d22d03d82f16458cbbb3",
+      "bindingId": "contract.query.query.inspection.history"
+    },
+    {
+      "id": "contract.query.evolution.change-817c68aab7fba007864f2b7e.query.batchProgress",
+      "kind": "query",
+      "requirementObjectId": "evolution.change-817c68aab7fba007864f2b7e.query.batchProgress",
+      "objectHash": null,
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "query:evolution.change-817c68aab7fba007864f2b7e.query.batchProgress",
+      "checkIds": [
+        "query:evolution.change-817c68aab7fba007864f2b7e.query.batchProgress"
+      ],
+      "contract": {
+        "name": "Current per-phone batch delivery progress",
+        "sourceRefs": [
+          "source.user.1",
+          "source.user.intakeAnswers",
+          "knowledge.template.1",
+          "knowledge.intake.questions",
+          "source.evolution.change-3307d5691b64eac93d2daddc",
+          "source.evolution.change-817c68aab7fba007864f2b7e"
+        ],
+        "resultType": {
+          "kind": "list",
+          "elementType": {
+            "kind": "record",
+            "fields": [
+              {
+                "id": "batchId",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "label",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "status",
+                "valueType": {
+                  "kind": "text"
+                },
+                "nullable": false,
+                "nonEmpty": false
+              },
+              {
+                "id": "members",
+                "valueType": {
+                  "kind": "list",
+                  "elementType": {
+                    "kind": "record",
+                    "fields": [
+                      {
+                        "id": "inspectionId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "status",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "blocker",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      },
+                      {
+                        "id": "reportId",
+                        "valueType": {
+                          "kind": "text"
+                        },
+                        "nullable": false,
+                        "nonEmpty": false
+                      }
+                    ]
+                  }
+                },
+                "nullable": false,
+                "nonEmpty": false
+              }
+            ]
+          }
+        },
+        "orderBy": [],
+        "window": {
+          "offsetInputId": null,
+          "limitInputId": null
+        },
+        "hasTypedContract": true
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.3",
+        "plan.galaxy.source.198"
+      ],
+      "obligationIds": [
+        "source-obligation.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.0",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.1",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.2",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.3",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.4",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.5",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.6",
+        "source-obligation.evolution.change-817c68aab7fba007864f2b7e.7"
+      ],
+      "bindingHash": "91dc5f6a3f82f027872708c5f31bfc284db89f26b8eeb11b8c293aa3034a61d5",
+      "bindingId": "contract.query.evolution.change-817c68aab7fba007864f2b7e.query.batchProgress"
+    },
+    {
+      "id": "contract.data.entity.inspection",
+      "kind": "data",
+      "requirementObjectId": "entity.inspection",
+      "objectHash": "550adba9da6ee09d965ccefd75fdc65e1d109e363bd10aa52c5e0347ce928556",
+      "artifactPath": "rdl/generated/business-service.mjs",
+      "entryPoint": "data:entity.inspection",
+      "checkIds": [
+        "data:entity.inspection"
+      ],
+      "contract": {
+        "name": "Used phone inspection"
+      },
+      "specHash": "1b6a4a7db8fd9c70412681f031b204c7f712e2da0d0a7dae27afff80ba4106d8",
+      "requirementPlanIds": [
+        "plan.galaxy.source.188"
+      ],
+      "obligationIds": [
+        "source-obligation.evolution.change-ffb037b9eea8bae1d67fa17b.0",
+        "source-obligation.evolution.change-ffb037b9eea8bae1d67fa17b.1",
+        "source-obligation.evolution.change-ffb037b9eea8bae1d67fa17b.2",
+        "source-obligation.evolution.change-ffb037b9eea8bae1d67fa17b.3",
+        "source-obligation.evolution.change-ffb037b9eea8bae1d67fa17b.4"
+      ],
+      "bindingHash": "78b3102be51d40e3791ef443935556c86c20fb9721b97520cb4d30e2fee6e4be",
+      "bindingId": "contract.data.entity.inspection"
+    }
+  ],
+  "files": [
+    {
+      "path": "rdl/generated/business-service.mjs",
+      "sha256": "ca808aefb96fb27f0af27e17efb2cfd9c9face4351abe109929240e04439f172",
+      "bytes": 447485
+    }
+  ],
+  "unimplemented": [
+    {
+      "code": "MODEL_RUNTIME_NOT_PROVISIONED",
+      "message": "No AISEP_APP_MODEL_DESCRIPTOR or dedicated AISEP_APP_MODEL_API_KEY was supplied in this offline implementation run. Configured model inference itself is unexercised and pending; authenticated observation capture and the model-gated native proposal path are implemented."
+    },
+    {
+      "code": "COMPANY_IAM_NOT_ADOPTED",
+      "message": "The adopted identity-session contract is implemented as independent local accounts. It is not company IAM or proof of real human review."
+    },
+    {
+      "code": "HUMAN_BUSINESS_ACCEPTANCE_PENDING",
+      "message": "Synthetic verification actors and local accounts are fixtures, not human approval. Business acceptance has not been claimed."
+    },
+    {
+      "code": "INDEPENDENT_RUNTIME_VERIFICATION_PENDING",
+      "message": "Runtime verification, browser verification, preview publication, and deployment are owned by the external verification process."
+    }
+  ]
+}

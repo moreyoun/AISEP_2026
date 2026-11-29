@@ -1,0 +1,76 @@
+# Data Dashboard Template
+
+## Position in AISEP
+
+- Category: B. Project-Type Templates
+- Template ID: `data_dashboard_template`
+- Role: process knowledge asset used by the AISEP Software Engineering Orchestration Layer.
+- It is selected, instantiated, and compiled into task graph by AISEP; it is not the harness itself.
+
+## Scenario
+
+For BI dashboards, operational metrics, executive reporting, and analytical views.
+
+## Applies When
+
+- primary output is metrics visualization
+- data sources exist
+- decision makers consume reports
+
+## Required Inputs / Expected Fields
+
+These fields are the basis for requirement parsing and ambiguity detection.
+
+- metrics
+- data sources
+- refresh frequency
+- filters
+- visualization type
+- access control
+
+## Ambiguities / Gap Checks
+
+AISEP should compare the user input with this template's expected fields. Missing, vague, or conflicting fields become ambiguities and clarification questions.
+
+- metric definition unclear
+- data source unknown
+- refresh cadence missing
+- access scope unclear
+
+## Default Workflow
+
+1. Metric Definition
+2. Data Source Mapping
+3. Visualization Design
+4. Validation
+5. Release
+
+## Expected Artifacts
+
+- metric_catalog.md
+- dashboard_spec.md
+- validation_report.md
+
+## Default Gates
+
+- metric owner review
+- data validation
+- access review
+
+## AISEP Usage
+
+1. `Requirement Parser` extracts fields related to this template.
+2. `Domain Classifier` checks whether the project matches the template triggers.
+3. `Process Template Selector` selects this template if the triggers are satisfied.
+4. `Task Decomposer` instantiates stages into executable task nodes.
+5. `Capability Router` binds tasks to skills, agents, commands, or MCP tools.
+6. `Constraint Binder` attaches the gates listed above.
+7. `Trace Normalizer` records evidence from the harness as standard trace.
+8. `Evaluation Manager` checks outputs against gates and artifacts.
+
+## PPT Table
+
+| Template | Scenario | Key ambiguities | Main outputs |
+|---|---|---|---|
+| Data Dashboard Template | For BI dashboards, operational metrics, executive reporting, and analytical views. | metric definition unclear, data source unknown, refresh cadence missing | metric_catalog.md, dashboard_spec.md |
+

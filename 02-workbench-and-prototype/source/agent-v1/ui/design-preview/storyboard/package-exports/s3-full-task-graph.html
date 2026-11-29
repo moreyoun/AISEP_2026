@@ -1,0 +1,327 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Galaxy Inspection · S3 complete task graph</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:'Inter Variable';font-style:normal;font-weight:100 900;font-display:block;src:url('/ui/shared/fonts/inter/InterVariable.woff2') format('woff2');}
+/* Generated from design-tokens.json. Run node scripts/build-ui-tokens.mjs. */
+:root {
+  --se-canvas: #f3f5f8;
+  --se-surface: #ffffff;
+  --se-surface-muted: #f7f8fb;
+  --se-text: #1d293d;
+  --se-text-muted: #5c687c;
+  --se-border: #dfe4ec;
+  --se-accent: #3457ce;
+  --se-accent-hover: #2846b3;
+  --se-accent-soft: #edf1ff;
+  --se-success: #236b49;
+  --se-success-soft: #edf7f1;
+  --se-warning: #84510d;
+  --se-warning-soft: #fff5dd;
+  --se-danger: #b22f43;
+  --se-danger-soft: #fff0f2;
+  --se-font-body: "Inter Variable", "Inter", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --se-font-mono: var(--se-font-body);
+  --se-text-body: 16px;
+  --se-text-small: 13px;
+  --se-text-title: 24px;
+  --se-text-section: 18px;
+  --se-text-control: 14px;
+  --se-line-height: 1.6;
+  --se-radius-control: 6px;
+  --se-radius-panel: 10px;
+  --se-control-height: 36px;
+  --se-control-height-compact: 30px;
+  --se-row-height: 48px;
+  --se-row-height-compact: 38px;
+  --se-focus-ring: 0 0 0 3px #c5d1ff;
+  --se-motion-fast: 120ms;
+  --se-space-1: 4px;
+  --se-space-2: 8px;
+  --se-space-3: 12px;
+  --se-space-4: 16px;
+  --se-space-5: 20px;
+  --se-space-6: 24px;
+  --se-space-7: 32px;
+  --se-space-8: 40px;
+}
+
+.proposal-dsl {
+  --dsl-authorizes: #727aae;
+  --dsl-reads: #56839c;
+  --dsl-writes: #568268;
+  --dsl-constrains: #a18a5b;
+  --dsl-provides: #7a8eaa;
+  min-width: 0;
+  color: var(--se-text);
+  font: 400 var(--se-text-body)/1.6 var(--se-font-body);
+}
+.proposal-dsl [hidden] { display: none !important; }
+.proposal-dsl button { font-family: inherit; }
+.proposal-dsl__header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 20px 24px 14px; }
+.proposal-dsl__tabs { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--se-border); border-radius: 8px; background: var(--se-surface-muted); }
+.proposal-dsl__tab { min-height: 32px; padding: 5px 14px; border: 0; border-radius: 5px; background: transparent; color: var(--se-text-muted); font-size: 14px; line-height: 1.5; cursor: pointer; }
+.proposal-dsl__tab[aria-selected="true"] { color: var(--se-accent); background: var(--se-surface); box-shadow: 0 1px 3px #1d293d0b; font-weight: 500; }
+.proposal-dsl__projection-note { margin: 0; color: #8a94a5; font-size: 13px; }
+.proposal-dsl__graph-panel { min-width: 0; padding: 0 24px 24px; }
+.proposal-dsl__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.proposal-dsl__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--se-text-muted); font-size: 13px; }
+.proposal-dsl__legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.proposal-dsl__legend-item i { width: 17px; height: 0; border-top: 2px solid currentColor; }
+.proposal-dsl__legend-item.is-authorizes { color: var(--dsl-authorizes); }
+.proposal-dsl__legend-item.is-authorizes i { border-top-style: dashed; }
+.proposal-dsl__legend-item.is-reads { color: var(--dsl-reads); }
+.proposal-dsl__legend-item.is-reads i { border-top-style: dotted; }
+.proposal-dsl__legend-item.is-writes { color: var(--dsl-writes); }
+.proposal-dsl__legend-item.is-constrains { color: var(--dsl-constrains); }
+.proposal-dsl__legend-item.is-constrains i { border-top-style: dashed; }
+.proposal-dsl__zoom { display: inline-flex; align-items: center; gap: 3px; }
+.proposal-dsl__tool { min-width: 31px; min-height: 32px; padding: 4px 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--se-text-muted); font-size: 14px; line-height: 1.5; cursor: pointer; }
+.proposal-dsl__tool:hover { border-color: var(--se-border); color: var(--se-text); background: var(--se-surface-muted); }
+.proposal-dsl__zoom-label { min-width: 43px; color: var(--se-text-muted); text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.proposal-dsl__viewport { min-width: 0; max-width: 100%; height: clamp(480px, 57vh, 820px); overflow: auto; border: 1px solid var(--se-border); border-radius: 9px; background-color: #f8fafc; background-image: radial-gradient(#dfe5ee .7px, transparent .7px); background-size: 18px 18px; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.proposal-dsl__wrap { position: relative; }
+.proposal-dsl__world { position: absolute; inset: 0 auto auto 0; transform-origin: top left; }
+.proposal-dsl__edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.proposal-dsl__edge { fill: none; stroke-width: 1.6; opacity: .58; transition: opacity var(--se-motion-fast), stroke-width var(--se-motion-fast); }
+.proposal-dsl__edge { stroke: #8e9db4; }
+.proposal-dsl__arrow { fill: #8e9db4; }
+.proposal-dsl__edge.is-provides { stroke: var(--dsl-provides); }
+.proposal-dsl__edge.is-authorizes { stroke: var(--dsl-authorizes); stroke-dasharray: 6 4; }
+.proposal-dsl__edge.is-reads { stroke: var(--dsl-reads); stroke-dasharray: 2 4; }
+.proposal-dsl__edge.is-writes { stroke: var(--dsl-writes); }
+.proposal-dsl__edge.is-constrains { stroke: var(--dsl-constrains); stroke-dasharray: 8 4; }
+.proposal-dsl__arrow.is-provides { fill: var(--dsl-provides); }
+.proposal-dsl__arrow.is-authorizes { fill: var(--dsl-authorizes); }
+.proposal-dsl__arrow.is-reads { fill: var(--dsl-reads); }
+.proposal-dsl__arrow.is-writes { fill: var(--dsl-writes); }
+.proposal-dsl__arrow.is-constrains { fill: var(--dsl-constrains); }
+.proposal-dsl__edge.is-hot { opacity: 1; stroke-width: 2.2; }
+.proposal-dsl__edge.is-dim { opacity: .1; }
+.proposal-dsl__lane { position: absolute; top: 17px; padding-bottom: 10px; border-bottom: 1px solid #dfe5ef; color: #7c889b; font-size: 13px; font-weight: 500; letter-spacing: .1px; }
+.proposal-dsl__card { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 12px 14px; border: 1px solid var(--se-border); border-radius: 9px; background: var(--se-surface); color: var(--se-text); text-align: left; box-shadow: 0 2px 4px #1d293d04; cursor: pointer; transition: opacity var(--se-motion-fast), border-color var(--se-motion-fast); }
+.proposal-dsl__card:hover { border-color: #a9b8d2; }
+.proposal-dsl__card[aria-pressed="true"] { border-color: var(--se-accent); box-shadow: 0 0 0 1px var(--se-accent), 0 2px 4px #1d293d04; }
+.proposal-dsl__card.is-neighbor { border-color: #b8c8e3; }
+.proposal-dsl__card.is-dim { opacity: .33; }
+.proposal-dsl__kind { display: inline-flex; align-items: center; align-self: flex-start; padding: 0 6px; border-radius: 4px; color: var(--se-text-muted); background: var(--se-surface-muted); font-size: 13px; line-height: 1.6; font-weight: 500; white-space: nowrap; }
+.proposal-dsl__kind.is-source { color: #677b94; background: #eff3f8; }
+.proposal-dsl__kind.is-role { color: #716a9a; background: #f2f0fa; }
+.proposal-dsl__kind.is-command { color: #4968ae; background: #edf2fc; }
+.proposal-dsl__kind.is-state { color: #54795f; background: #edf5ef; }
+.proposal-dsl__kind.is-rule { color: #937b4a; background: #f8f3e8; }
+.proposal-dsl__kind.is-roles { color: #716a9a; background: #f2f0fa; }
+.proposal-dsl__kind.is-commands, .proposal-dsl__kind.is-queries { color: #4968ae; background: #edf2fc; }
+.proposal-dsl__kind.is-invariants, .proposal-dsl__kind.is-qualities { color: #937b4a; background: #f8f3e8; }
+.proposal-dsl__kind.is-acceptance, .proposal-dsl__kind.is-scenarios { color: #54795f; background: #edf5ef; }
+.proposal-dsl__kind.is-presentation { color: #7b6591; background: #f4f0f8; }
+.proposal-dsl__kind.is-sources { color: #677b94; background: #eff3f8; }
+.proposal-dsl__node-name { display: block; max-width: 100%; font-size: 16px; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+.proposal-dsl__node-subtitle { display: block; color: #7b8799; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.proposal-dsl__node-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.proposal-dsl__change-status { display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid #dce2eb; border-radius: 4px; color: #748096; background: #f7f9fc; font-size: 13px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+.proposal-dsl__change-status.is-added { border-color: #b9d9c4; color: #3e7654; background: #f0f8f3; }
+.proposal-dsl__change-status.is-changed { border-color: #becfeb; color: #4b6eaa; background: #f1f5fc; }
+.proposal-dsl__card.is-added { border-color: #b9d9c4; }
+.proposal-dsl__card.is-changed { border-color: #becfeb; }
+.proposal-dsl__inspector { min-height: 254px; max-height: 322px; margin-top: 18px; padding-top: 18px; overflow: auto; border-top: 1px solid var(--se-border); scrollbar-gutter: stable; }
+.proposal-dsl__inspector h3 { margin: 0; color: var(--se-text); font-size: 18px; line-height: 1.5; font-weight: 600; }
+.proposal-dsl__overview { max-width: 800px; margin: 9px 0 0; color: var(--se-text-muted); font-size: 16px; line-height: 1.7; }
+.proposal-dsl__detail-meta { margin: 12px 0 0; color: #8a94a5; font-size: 13px; }
+.proposal-dsl__detail-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.proposal-dsl__detail-heading .proposal-dsl__kind { align-self: center; }
+.proposal-dsl__pinned { margin-left: auto; color: #7d8ba4; font-size: 13px; }
+.proposal-dsl__detail-id { margin: 5px 0 9px; color: #8a94a5; font-size: 13px; overflow-wrap: anywhere; }
+.proposal-dsl__detail-text { margin: 0; color: var(--se-text-muted); font-size: 14px; line-height: 1.7; }
+.proposal-dsl__detail-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
+.proposal-dsl__detail-columns h4 { margin: 0 0 8px; font-size: 14px; font-weight: 500; }
+.proposal-dsl__relations, .proposal-dsl__fields { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; color: var(--se-text-muted); font-size: 13px; }
+.proposal-dsl__relations li, .proposal-dsl__fields li { display: grid; grid-template-columns: minmax(80px, auto) minmax(0, 1fr); align-items: baseline; gap: 10px; overflow-wrap: anywhere; }
+.proposal-dsl__relation-name { color: #8a94a5; white-space: nowrap; }
+.proposal-dsl__fields strong { color: #64738b; font-weight: 500; }
+.proposal-dsl__source-panel { min-width: 0; padding: 4px 24px 28px; }
+.proposal-dsl__source-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.proposal-dsl__source-heading h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.proposal-dsl__source-heading > span { margin-left: auto; color: #8a94a5; font-size: 13px; }
+.proposal-dsl__source { max-width: 100%; margin: 0; padding: 20px 22px; overflow: auto; border: 1px solid var(--se-border); border-radius: 8px; background: #f8fafc; color: #485870; font: 400 14px/1.8 var(--se-font-body); tab-size: 2; }
+.proposal-dsl__source code { font: inherit; }
+.proposal-dsl__tab:focus-visible, .proposal-dsl__tool:focus-visible, .proposal-dsl__viewport:focus-visible, .proposal-dsl__source:focus-visible { outline: 3px solid #c5d1ff; outline-offset: 2px; }
+.proposal-dsl__card:focus-visible { outline: 3px solid #c5d1ff; outline-offset: 3px; }
+.proposal-dsl__header-tools { display: flex; align-items: center; gap: 12px; }
+.proposal-dsl__categories { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.proposal-dsl__category { display: inline-flex; gap: 7px; align-items: center; min-height: 30px; padding: 4px 8px; border: 1px solid var(--se-border); border-radius: 6px; background: var(--se-surface); color: #8a94a5; font-size: 13px; cursor: pointer; }
+.proposal-dsl__category[aria-pressed="true"] { color: #4b628c; border-color: #cad5e6; background: #f4f7fc; }
+.proposal-dsl__category-key { min-width: 12px; color: inherit; font-weight: 600; }
+.proposal-dsl__category-count { color: #8a94a5; font-variant-numeric: tabular-nums; }
+.proposal-dsl__find { position: relative; flex: 1 1 180px; max-width: 370px; }
+.proposal-dsl__find-input { box-sizing: border-box; width: 100%; padding: 7px 10px; border: 1px solid var(--se-border); border-radius: 6px; background: var(--se-surface); color: var(--se-text); font: 400 14px/1.5 var(--se-font-body); }
+.proposal-dsl__search-results { position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 3; max-height: 340px; overflow: auto; padding: 5px; border: 1px solid var(--se-border); border-radius: 7px; background: white; box-shadow: 0 8px 24px #29344b14; }
+.proposal-dsl__search-results p { margin: 8px; color: var(--se-text-muted); font-size: 13px; }
+.proposal-dsl__search-result { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 7px 9px; border: 0; border-radius: 4px; background: transparent; color: var(--se-text); text-align: left; font: 400 14px/1.5 var(--se-font-body); cursor: pointer; }
+.proposal-dsl__search-result:hover, .proposal-dsl__search-result:focus-visible { background: #f0f4fb; }
+.proposal-dsl__graph-status { margin: -2px 0 10px; color: #8794a7; font-size: 13px; }
+.proposal-dsl__legend { margin: 12px 0 0; }
+.proposal-dsl__edge.is-measures, .proposal-dsl__edge.is-covers, .proposal-dsl__edge.is-verifiedBy { stroke: #688e78; stroke-dasharray: 5 3; }
+.proposal-dsl__edge.is-binds { stroke: #8b79a4; }
+.proposal-dsl__edge.is-calls { stroke: #64849f; }
+.proposal-dsl__edge.is-cites { stroke: #a0adbe; stroke-dasharray: 2 5; opacity: .3; }
+.proposal-dsl__arrow.is-measures, .proposal-dsl__arrow.is-covers, .proposal-dsl__arrow.is-verifiedBy { fill: #688e78; }
+.proposal-dsl__arrow.is-binds { fill: #8b79a4; }
+.proposal-dsl__arrow.is-calls { fill: #64849f; }
+.proposal-dsl__arrow.is-cites { fill: #a0adbe; }
+.proposal-dsl__legend-item.is-covers { color: #688e78; }
+.proposal-dsl__legend-item.is-binds { color: #8b79a4; }
+.proposal-dsl__edge.is-hot { opacity: 1; stroke-width: 2.2; }
+.proposal-dsl__edge.is-dim { opacity: .07; }
+.proposal-dsl__card { overflow: hidden; }
+.proposal-dsl__node-name { font-size: 16px; line-height: 1.35; }
+.proposal-dsl__node-subtitle { font-size: 13px; line-height: 1.35; }
+.proposal-dsl__inspector { min-height: 260px; max-height: 560px; }
+.proposal-dsl__coverage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.proposal-dsl__coverage > div { display: flex; flex-direction: column; gap: 4px; }
+.proposal-dsl__coverage dt { color: var(--se-text-muted); font-size: 13px; }
+.proposal-dsl__coverage dd { margin: 0; font-size: 16px; font-weight: 500; }
+.proposal-dsl__object-properties { margin-top: 20px; }
+.proposal-dsl__property { padding: 14px 0; border-top: 1px solid #edf0f5; color: var(--se-text-muted); font-size: 14px; line-height: 1.7; }
+.proposal-dsl__property > h4 { margin: 0 0 9px; color: var(--se-text); font-size: 14px; font-weight: 600; }
+.proposal-dsl__value-list { margin: 0; padding-left: 20px; }
+.proposal-dsl__value-list > li + li { margin-top: 6px; }
+.proposal-dsl__properties { display: grid; gap: 7px; margin: 0; }
+.proposal-dsl__properties > div { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.proposal-dsl__properties dt { color: #76859a; font-size: 13px; }
+.proposal-dsl__properties dd { margin: 0; overflow-wrap: anywhere; }
+.proposal-dsl__field-table-wrap { max-width: 100%; overflow: auto; }
+.proposal-dsl__field-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.proposal-dsl__field-table th { padding: 7px 10px; background: #f6f8fb; color: #7c899c; font-weight: 500; }
+.proposal-dsl__field-table td { padding: 8px 10px; border-bottom: 1px solid #edf0f5; vertical-align: top; overflow-wrap: anywhere; }
+.proposal-dsl__field-table td:first-child { color: #50617c; font-weight: 500; min-width: 100px; }
+.proposal-dsl__field-table td:nth-child(2) { min-width: 110px; max-width: 210px; }
+.proposal-dsl__field-table p { margin: 0; }
+.proposal-dsl__field-meta { color: #8995a6; font-size: 13px; }
+.proposal-dsl__object-link { display: inline; padding: 0; border: 0; border-bottom: 1px solid #bccae1; background: transparent; color: #516fa6; font: inherit; text-align: left; cursor: pointer; }
+.proposal-dsl__object-link:hover { color: #294c90; }
+.proposal-dsl__empty-value { color: #929eaf; }
+.proposal-dsl__no-categories { margin: 32px; color: var(--se-text-muted); font-size: 16px; }
+.proposal-dsl.is-expanded { position: fixed; inset: 20px; z-index: 50; height: calc(100vh - 40px); overflow: auto; border: 1px solid var(--se-border); border-radius: 10px; background: white; box-shadow: 0 18px 80px #21314c35; }
+#dsl-mount.is-expanded { height: calc(100vh - 40px); }
+.proposal-dsl.is-expanded .proposal-dsl__viewport { height: calc(100vh - 300px); min-height: 400px; }
+.proposal-dsl.is-expanded .proposal-dsl__inspector { max-height: none; }
+.proposal-dsl__category:focus-visible, .proposal-dsl__find-input:focus-visible, .proposal-dsl__object-link:focus-visible { outline: 3px solid #c5d1ff; outline-offset: 2px; }
+@media (max-width: 1250px) {
+  .proposal-dsl__header { padding-inline: 18px; }
+  .proposal-dsl__graph-panel, .proposal-dsl__source-panel { padding-inline: 18px; }
+  .proposal-dsl__detail-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .proposal-dsl__coverage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proposal-dsl__edge, .proposal-dsl__card { transition: none; }
+}
+
+.build-plan { min-width: 0; background: var(--se-surface); }
+.build-plan [hidden] { display: none !important; }
+.build-plan__header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--se-border); }
+.build-plan__heading { display: flex; align-items: center; gap: 9px; }
+.build-plan__heading h1 { margin: 0 5px 0 0; font-size: 20px; font-weight: 600; line-height: 1.5; }
+.build-plan__basis, .build-plan__task-id { color: #7b8799; font-size: 13px; }
+.build-plan__status { display: inline-flex; padding: 1px 7px; border: 1px solid #dce3ee; border-radius: 4px; background: #f7f9fc; color: #75839a; font-size: 13px; line-height: 1.6; white-space: nowrap; }
+.build-plan__panel { min-width: 0; padding: 18px 24px 24px; }
+.build-plan__summary { margin: 0 0 12px; color: var(--se-text-muted); font-size: 13px; }
+.build-plan__capability { color: var(--se-text-muted); font-size: 14px; line-height: 1.6; }
+.process-plan__trail { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 16px; font-size: 13px; }
+.process-plan__trail > span { color: var(--se-text-muted); }
+.process-plan__steps { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 18px; border-bottom: 1px solid var(--se-border); }
+.process-plan__step { border: 0; background: transparent; padding: 7px 12px; color: var(--se-text-muted); font: inherit; font-size: 14px; border-radius: 5px; cursor: pointer; }
+.process-plan__step[aria-current="step"] { color: var(--se-accent); background: var(--se-accent-soft); font-weight: 600; }
+.process-plan__step:focus-visible { outline: 3px solid #c5d1ff; outline-offset: 2px; }
+.process-plan__document { max-width: 1000px; margin: 24px auto 0; font-size: 16px; line-height: 1.6; }
+.process-plan__heading h1 { margin: 3px 0 24px; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.process-plan__eyebrow { color: var(--se-text-muted); font-size: 13px; margin: 0; }
+.process-plan__section { margin: 0 0 28px; min-width: 0; }
+.process-plan__section h2 { margin: 0 0 12px; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.process-plan__section h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.process-plan__section p { margin: 0 0 16px; }
+.process-plan__table-wrap { max-width: 100%; overflow-x: auto; }
+.process-plan__table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; text-align: left; }
+.process-plan__table th { color: var(--se-text-muted); font-weight: 500; padding: 10px 12px; background: var(--se-surface-muted, #f7f9fc); border-bottom: 1px solid var(--se-border); }
+.process-plan__table td { padding: 13px 12px; border-bottom: 1px solid var(--se-border); vertical-align: top; overflow-wrap: anywhere; min-width: 100px; }
+.process-plan__table td:first-child { width: 25%; }
+.process-plan__table td .build-plan__link { display: block; margin-top: 7px; color: #62799a; font-size: 13px; }
+.process-plan__reason { padding: 15px 0; border-bottom: 1px solid var(--se-border); }
+.process-plan__reason p { margin-bottom: 7px; }
+.process-plan__reason > .build-plan__link { font-size: 13px; }
+.process-plan__io { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.process-plan__list { margin: 0; padding-left: 19px; font-size: 14px; }
+.process-plan__list li { margin: 0 0 5px; }
+.process-plan__gate { margin: 16px 0; padding: 14px 18px; background: #f6f8fc; border-left: 3px solid #8eabdd; }
+.process-plan__gate > .build-plan__status { margin-bottom: 10px; }
+.process-plan__gate > h3:not(:first-child) { margin-top: 16px; }
+.process-plan__gate-policy { margin: 14px 0 0; color: var(--se-text-muted); font-size: 13px; }
+.process-plan__task-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+.process-plan__provenance { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--se-border); color: var(--se-text-muted); font-size: 13px; }
+.build-plan__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px; margin-bottom: 12px; }
+.build-plan__tools { display: flex; gap: 3px; }
+.build-plan__tools [aria-pressed="true"] { color: var(--se-accent); background: var(--se-accent-soft); }
+.build-plan .build-plan__viewport { height: clamp(330px, 40vh, 570px); }
+.build-plan.is-overview:not(.is-expanded) .build-plan__viewport { height: 230px; }
+.build-plan__lane { border: 0; border-bottom: 1px solid #dfe5ef; background: transparent; font: 500 13px/1.6 var(--se-font-body); text-align: left; cursor: pointer; }
+.build-plan__card { gap: 6px; }
+.build-plan__card .proposal-dsl__node-name { font-size: 16px; line-height: 1.4; }
+.build-plan__card .proposal-dsl__node-subtitle { margin-top: auto; }
+.build-plan__inspector { height: 310px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--se-border); overflow: auto; scrollbar-gutter: stable; }
+.build-plan__inspector h2, .build-plan__panel > h2 { margin: 0 0 10px; color: var(--se-text); font-size: 18px; line-height: 1.5; font-weight: 600; }
+.build-plan__detail-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.build-plan__detail-title h2 { margin-bottom: 5px; }
+.build-plan__detail-title > .build-plan__muted { margin-left: auto; }
+.build-plan__detail-summary { margin: 7px 0 13px; color: var(--se-text-muted); font-size: 14px; line-height: 1.7; }
+.build-plan__muted { margin: 8px 0; color: #7b8799; font-size: 13px; line-height: 1.7; }
+.build-plan__totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0; }
+.build-plan__totals > div { display: flex; flex-direction: column; gap: 4px; }
+.build-plan__totals dt { color: #7b8799; font-size: 13px; }
+.build-plan__totals dd { margin: 0; color: var(--se-text); font-size: 20px; font-weight: 500; }
+.build-plan__detail { padding: 11px 0; border-bottom: 1px solid #edf0f5; color: var(--se-text-muted); font-size: 14px; line-height: 1.7; }
+.build-plan__detail > summary { color: #536681; cursor: pointer; font-weight: 500; }
+.build-plan__detail p { margin: 8px 0 0; }
+.build-plan__list { display: grid; gap: 5px; margin: 9px 0 0; padding-left: 19px; overflow-wrap: anywhere; }
+.build-plan__task-links { display: grid; gap: 9px; margin-top: 16px; }
+.build-plan__requirement-links { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-top: 9px; }
+.build-plan__requirement-link { display: inline-flex !important; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; }
+.build-plan__requirement-id { color: #8c98a9; font-size: 12px; }
+.build-plan__link { display: inline; padding: 0; border: 0; border-bottom: 1px solid #c7d2e6; background: transparent; color: #4b6da6; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.build-plan__dependency { padding: 10px 0; border-bottom: 1px solid #edf0f5; }
+.build-plan__dependency:last-child { border-bottom: 0; }
+.build-plan__dependency p { color: #7b8799; font-size: 13px; }
+.build-plan__check { padding: 16px 0; border-bottom: 1px solid var(--se-border); }
+.build-plan__check h3 { display: inline; margin: 0 10px 0 0; color: var(--se-text); font-size: 16px; font-weight: 500; line-height: 1.6; }
+.build-plan__check > p { margin: 8px 0; color: var(--se-text-muted); font-size: 14px; line-height: 1.7; }
+.build-plan__version-list { margin: 18px 0; }
+.build-plan__version-list > div { display: grid; grid-template-columns: minmax(130px, .65fr) minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #edf0f5; font-size: 14px; line-height: 1.7; }
+.build-plan__version-list dt { color: #7b8799; }
+.build-plan__version-list dd { margin: 0; color: var(--se-text); overflow-wrap: anywhere; }
+.build-plan.is-expanded { position: fixed; inset: 20px; z-index: 60; max-width: none; height: calc(100vh - 40px); overflow: auto; border: 1px solid var(--se-border); border-radius: 10px; background: var(--se-surface); box-shadow: 0 18px 80px #21314c35; }
+.build-plan.is-expanded .build-plan__viewport { height: calc(100vh - 360px); min-height: 330px; }
+.build-plan.is-expanded .build-plan__inspector { height: 260px; }
+.build-plan__link:focus-visible, .build-plan__lane:focus-visible, .build-plan__detail > summary:focus-visible { outline: 3px solid #c5d1ff; outline-offset: 3px; }
+@media (max-width: 1250px) {
+  .build-plan__header, .build-plan__panel { padding-inline: 18px; }
+  .build-plan__header { align-items: flex-start; }
+}
+
+
+      @page {size:1692px 1490px;margin:0;}
+      *,:before,:after{box-sizing:border-box;}
+      html,body{margin:0;width:1692px;min-height:1490px;background:#fff;color:var(--se-text);font-family:var(--se-font-body);}
+      body{padding:32px 40px 28px;}
+      .export-title{height:112px;}
+      .export-title h1{margin:0 0 8px;font-size:28px;line-height:1.35;font-weight:600;}
+      .export-title p{margin:0;color:var(--se-text-muted);font-size:16px;line-height:1.6;}
+      .export-graph{position:relative;width:1612.0px;height:1266.0px;border:1px solid #dfe4ec;border-radius:9px;background-color:#f8fafc;background-image:radial-gradient(#dfe5ee .7px,transparent .7px);background-size:18px 18px;}
+      .export-graph .proposal-dsl__world{position:relative!important;inset:auto!important;transform:none!important;width:1612.0px!important;height:1266.0px!important;}
+      .export-graph .proposal-dsl__card{transition:none!important;}
+      .export-graph .is-dim{opacity:1!important;}
+      .export-footer{height:52px;padding-top:18px;color:#7b8799;font-size:13px;line-height:1.6;}
+      @media print{html,body{width:1692px;height:1490px;min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact;}}
+    </style></head>
+<body><header class="export-title"><h1>Galaxy Inspection · S3 complete task graph</h1><p>Planned implementation tasks and direct artifact dependency relationships; generation has not started.</p><p>16 objects · 46 directed relationships · Original graph coordinates at 100%</p></header>
+<main class="proposal-dsl export-graph"><div class="proposal-dsl__world" style="width: 1612px; height: 1266px; transform: scale(0.8);"><svg class="proposal-dsl__edges" width="1612" height="1266" aria-hidden="true"><defs><marker id="build-plan-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="proposal-dsl__arrow"></path></marker></defs><path class="proposal-dsl__edge is-hot" d="M 126 186 L 126 208" marker-end="url(#build-plan-1-arrow)" data-build-source="T01" data-build-target="T02" data-build-artifact-count="1"><title>Typed domain and service contracts</title></path><path class="proposal-dsl__edge is-hot" d="M 228 126 C 258 126 258 422 234 422" marker-end="url(#build-plan-1-arrow)" data-build-source="T01" data-build-target="T03" data-build-artifact-count="1"><title>Typed domain and service contracts</title></path><path class="proposal-dsl__edge is-dim" d="M 126 334 L 126 356" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T03" data-build-artifact-count="1"><title>Persistent schema, migrations and repositories</title></path><path class="proposal-dsl__edge is-hot" d="M 228 126 C 262 126 262 126 290 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T01" data-build-target="T04" data-build-artifact-count="1"><title>Typed domain and service contracts</title></path><path class="proposal-dsl__edge is-dim" d="M 228 274 C 262 274 262 126 290 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T04" data-build-artifact-count="2"><title>Persistent schema, migrations and repositories
+Append-only evidence and decision history</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 126 290 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T04" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-hot" d="M 228 126 C 262 126 262 274 290 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T01" data-build-target="T05" data-build-artifact-count="1"><title>Typed domain and service contracts</title></path><path class="proposal-dsl__edge is-dim" d="M 228 274 C 262 274 262 274 290 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T05" data-build-artifact-count="2"><title>Persistent schema, migrations and repositories
+Append-only evidence and decision history</title></path><path class="proposal-dsl__edge is-dim" d="M 398 186 L 398 208" marker-end="url(#build-plan-1-arrow)" data-build-source="T04" data-build-target="T05" data-build-artifact-count="1"><title>Upstream import and attributed phone context</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 274 290 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T05" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 398 334 L 398 356" marker-end="url(#build-plan-1-arrow)" data-build-source="T05" data-build-target="T06" data-build-artifact-count="1"><title>Attributable photos and current-basis invalidation</title></path><path class="proposal-dsl__edge is-dim" d="M 500 126 C 530 126 530 422 506 422" marker-end="url(#build-plan-1-arrow)" data-build-source="T04" data-build-target="T06" data-build-artifact-count="1"><title>Upstream import and attributed phone context</title></path><path class="proposal-dsl__edge is-dim" d="M 398 482 L 398 504" marker-end="url(#build-plan-1-arrow)" data-build-source="T06" data-build-target="T07" data-build-artifact-count="1"><title>Evidence-grounded appearance proposal service</title></path><path class="proposal-dsl__edge is-dim" d="M 228 274 C 262 274 262 570 290 570" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T07" data-build-artifact-count="2"><title>Persistent schema, migrations and repositories
+Append-only evidence and decision history</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 570 290 570" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T07" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 398 630 L 398 652" marker-end="url(#build-plan-1-arrow)" data-build-source="T07" data-build-target="T08" data-build-artifact-count="1"><title>Independent review service and restricted projections</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 718 290 718" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T08" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 398 778 L 398 800" marker-end="url(#build-plan-1-arrow)" data-build-source="T08" data-build-target="T09" data-build-artifact-count="1"><title>Eligible senior adjudication service</title></path><path class="proposal-dsl__edge is-dim" d="M 500 570 C 530 570 530 866 506 866" marker-end="url(#build-plan-1-arrow)" data-build-source="T07" data-build-target="T09" data-build-artifact-count="1"><title>Independent review service and restricted projections</title></path><path class="proposal-dsl__edge is-dim" d="M 500 274 C 530 274 530 866 506 866" marker-end="url(#build-plan-1-arrow)" data-build-source="T05" data-build-target="T09" data-build-artifact-count="1"><title>Attributable photos and current-basis invalidation</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 866 290 866" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T09" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 398 926 L 398 948" marker-end="url(#build-plan-1-arrow)" data-build-source="T09" data-build-target="T10" data-build-artifact-count="1"><title>Explicit current-basis human final approval</title></path><path class="proposal-dsl__edge is-dim" d="M 500 126 C 530 126 530 1014 506 1014" marker-end="url(#build-plan-1-arrow)" data-build-source="T04" data-build-target="T10" data-build-artifact-count="1"><title>Upstream import and attributed phone context</title></path><path class="proposal-dsl__edge is-dim" d="M 228 274 C 262 274 262 1014 290 1014" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T10" data-build-artifact-count="2"><title>Persistent schema, migrations and repositories
+Append-only evidence and decision history</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 1014 290 1014" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T10" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 398 1074 L 398 1096" marker-end="url(#build-plan-1-arrow)" data-build-source="T10" data-build-target="T11" data-build-artifact-count="1"><title>Immutable approved report snapshots</title></path><path class="proposal-dsl__edge is-dim" d="M 500 866 C 530 866 530 1162 506 1162" marker-end="url(#build-plan-1-arrow)" data-build-source="T09" data-build-target="T11" data-build-artifact-count="1"><title>Explicit current-basis human final approval</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 262 422 262 1162 290 1162" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T11" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 228 274 C 262 274 262 1162 290 1162" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T11" data-build-artifact-count="2"><title>Persistent schema, migrations and repositories
+Append-only evidence and decision history</title></path><path class="proposal-dsl__edge is-dim" d="M 500 126 C 534 126 534 126 562 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T04" data-build-target="T12" data-build-artifact-count="1"><title>Upstream import and attributed phone context</title></path><path class="proposal-dsl__edge is-dim" d="M 500 274 C 534 274 534 126 562 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T05" data-build-target="T12" data-build-artifact-count="1"><title>Attributable photos and current-basis invalidation</title></path><path class="proposal-dsl__edge is-dim" d="M 500 422 C 534 422 534 126 562 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T06" data-build-target="T12" data-build-artifact-count="1"><title>Evidence-grounded appearance proposal service</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 398 422 398 126 562 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T12" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 500 570 C 534 570 534 274 562 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T07" data-build-target="T13" data-build-artifact-count="1"><title>Independent review service and restricted projections</title></path><path class="proposal-dsl__edge is-dim" d="M 500 718 C 534 718 534 274 562 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T08" data-build-target="T13" data-build-artifact-count="1"><title>Eligible senior adjudication service</title></path><path class="proposal-dsl__edge is-dim" d="M 500 866 C 534 866 534 274 562 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T09" data-build-target="T13" data-build-artifact-count="1"><title>Explicit current-basis human final approval</title></path><path class="proposal-dsl__edge is-dim" d="M 500 1162 C 534 1162 534 274 562 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T11" data-build-target="T13" data-build-artifact-count="1"><title>Batch progress and per-phone delivery service</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 398 422 398 274 562 274" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T13" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 772 126 C 806 126 806 126 834 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T12" data-build-target="T14" data-build-artifact-count="1"><title>Phone, supplied context and appearance workspace</title></path><path class="proposal-dsl__edge is-dim" d="M 772 274 C 806 274 806 126 834 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T13" data-build-target="T14" data-build-artifact-count="1"><title>Review, adjudication and delivery workspace</title></path><path class="proposal-dsl__edge is-dim" d="M 228 274 C 534 274 534 126 834 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T02" data-build-target="T14" data-build-artifact-count="1"><title>Persistent schema, migrations and repositories</title></path><path class="proposal-dsl__edge is-dim" d="M 228 422 C 534 422 534 126 834 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T03" data-build-target="T14" data-build-artifact-count="1"><title>Authenticated accounts and server access policy</title></path><path class="proposal-dsl__edge is-dim" d="M 1044 126 C 1078 126 1078 126 1106 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T14" data-build-target="T15" data-build-artifact-count="1"><title>Assembled Web application and persistent data configuration</title></path><path class="proposal-dsl__edge is-hot" d="M 228 126 C 670 126 670 126 1106 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T01" data-build-target="T15" data-build-artifact-count="1"><title>Requirement-linked acceptance specification</title></path><path class="proposal-dsl__edge is-dim" d="M 1044 126 C 1214 126 1214 126 1378 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T14" data-build-target="T16" data-build-artifact-count="1"><title>Assembled Web application and persistent data configuration</title></path><path class="proposal-dsl__edge is-dim" d="M 1316 126 C 1350 126 1350 126 1378 126" marker-end="url(#build-plan-1-arrow)" data-build-source="T15" data-build-target="T16" data-build-artifact-count="1"><title>Actual acceptance results and unresolved failures</title></path></svg><button class="proposal-dsl__lane build-plan__lane" type="button" aria-label="Collapse Foundation phase" aria-expanded="true" style="left: 24px; width: 204px;">Foundation</button><button class="proposal-dsl__lane build-plan__lane" type="button" aria-label="Collapse Services phase" aria-expanded="true" style="left: 296px; width: 204px;">Services</button><button class="proposal-dsl__lane build-plan__lane" type="button" aria-label="Collapse Interfaces phase" aria-expanded="true" style="left: 568px; width: 204px;">Interfaces</button><button class="proposal-dsl__lane build-plan__lane" type="button" aria-label="Collapse Assembly phase" aria-expanded="true" style="left: 840px; width: 204px;">Assembly</button><button class="proposal-dsl__lane build-plan__lane" type="button" aria-label="Collapse Verification phase" aria-expanded="true" style="left: 1112px; width: 204px;">Verification</button><button class="proposal-dsl__lane build-plan__lane" type="button" aria-label="Collapse Local delivery phase" aria-expanded="true" style="left: 1384px; width: 204px;">Local delivery</button><button class="proposal-dsl__card build-plan__card" type="button" aria-label="T01 Data contracts, planned" data-build-node="T01" aria-controls="build-plan-1-details" aria-pressed="true" style="left: 24px; top: 66px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T01</span><strong class="proposal-dsl__node-name">Data contracts</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-neighbor" type="button" aria-label="T02 Database and audit, planned" data-build-node="T02" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 24px; top: 214px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T02</span><strong class="proposal-dsl__node-name">Database and audit</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-neighbor" type="button" aria-label="T03 Accounts and access, planned" data-build-node="T03" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 24px; top: 362px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T03</span><strong class="proposal-dsl__node-name">Accounts and access</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-neighbor" type="button" aria-label="T04 Upstream import, planned" data-build-node="T04" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 66px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T04</span><strong class="proposal-dsl__node-name">Upstream import</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-neighbor" type="button" aria-label="T05 Evidence and basis, planned" data-build-node="T05" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 214px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T05</span><strong class="proposal-dsl__node-name">Evidence and basis</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T06 Appearance analysis, planned" data-build-node="T06" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 362px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T06</span><strong class="proposal-dsl__node-name">Appearance analysis</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T07 Independent reviews, planned" data-build-node="T07" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 510px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T07</span><strong class="proposal-dsl__node-name">Independent reviews</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T08 Senior adjudication, planned" data-build-node="T08" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 658px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T08</span><strong class="proposal-dsl__node-name">Senior adjudication</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T09 Human final approval, planned" data-build-node="T09" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 806px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T09</span><strong class="proposal-dsl__node-name">Human final approval</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T10 Approved reports, planned" data-build-node="T10" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 954px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T10</span><strong class="proposal-dsl__node-name">Approved reports</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T11 Batch delivery, planned" data-build-node="T11" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 296px; top: 1102px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T11</span><strong class="proposal-dsl__node-name">Batch delivery</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T12 Inspection workspace, planned" data-build-node="T12" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 568px; top: 66px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T12</span><strong class="proposal-dsl__node-name">Inspection workspace</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T13 Review and delivery UI, planned" data-build-node="T13" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 568px; top: 214px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T13</span><strong class="proposal-dsl__node-name">Review and delivery UI</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T14 Assemble application, planned" data-build-node="T14" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 840px; top: 66px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T14</span><strong class="proposal-dsl__node-name">Assemble application</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-neighbor" type="button" aria-label="T15 Acceptance checks, planned" data-build-node="T15" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 1112px; top: 66px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T15</span><strong class="proposal-dsl__node-name">Acceptance checks</strong><span class="proposal-dsl__node-subtitle">Planned</span></button><button class="proposal-dsl__card build-plan__card is-dim" type="button" aria-label="T16 Local launch package, planned" data-build-node="T16" aria-controls="build-plan-1-details" aria-pressed="false" style="left: 1384px; top: 66px; width: 204px; height: 120px;"><span class="proposal-dsl__kind is-state">T16</span><strong class="proposal-dsl__node-name">Local launch package</strong><span class="proposal-dsl__node-subtitle">Planned</span></button></div></main><footer class="export-footer">Authored local review artifact · Complete unscaled native HTML/SVG graph · No model generation, native acceptance execution or deployment is asserted.</footer></body></html>

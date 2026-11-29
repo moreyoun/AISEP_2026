@@ -1,0 +1,29 @@
+.candidate-page .canvas-pane { grid-template-rows: 50px auto minmax(0, 1fr); }
+.candidate-comparison { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; min-width: 0; padding: 11px 20px; border-bottom: 1px solid var(--se-border, #e8ecf3); background: white; }
+.snapshot-switch { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid #e1e6ef; border-radius: 8px; background: #f7f8fb; }
+.snapshot-button { padding: 6px 13px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--se-text-muted); font: 500 13px/1.5 var(--se-font-body); }
+.snapshot-button[aria-pressed="true"] { color: #385ba6; border-color: #d9e3f6; background: white; box-shadow: 0 1px 2px #24385c07; }
+.snapshot-button:focus-visible { outline: 3px solid #c5d1ff; outline-offset: 2px; }
+.snapshot-status { color: #8a7250; font-size: 13px; }
+.snapshot-status.is-current { color: #58715f; }
+.candidate-turn { margin-top: 26px; }
+.candidate-change-list { display: grid; gap: 11px; margin-top: 23px; font-size: 14px; line-height: 1.6; }
+.candidate-change-list > div { display: flex; align-items: baseline; gap: 10px; }
+.change-label { display: inline-block; flex: 0 0 auto; padding: 1px 6px; border: 1px solid #d8e1ef; border-radius: 4px; font-size: 12px; line-height: 1.55; font-weight: 400; vertical-align: middle; white-space: nowrap; }
+.change-label.is-changed { color: #496aab; border-color: #c9d8f0; background: #f2f6fe; }
+.change-label.is-added { color: #4d7e68; border-color: #cde1d7; background: #f2f8f4; }
+.change-label.is-unchanged { color: #7f8998; border-color: #e1e6ed; background: #fafbfd; }
+.candidate-working-note { margin-top: 10px; color: var(--se-text-muted); font-size: 13px; line-height: 1.6; }
+.candidate-applied-receipt { margin-top: 22px; padding: 14px 16px; border-left: 2px solid #91b9a0; background: #f5f9f6; font-size: 14px; }
+.candidate-applied-receipt p { margin: 5px 0 0; color: var(--se-text-muted); }
+.candidate-page .document-section h2 .change-label { margin-left: 7px; }
+.candidate-page .workflow-list h3 .change-label { margin-left: 5px; }
+.candidate-page .rule-list dt .change-label { margin-left: 5px; }
+.changed-workflow { padding: 11px 12px 11px 0; border-right: 2px solid #d6e2f7; }
+#prototype-before-mount, #prototype-candidate-mount { min-height: calc(100vh - 162px); }
+#dsl-before-mount, #dsl-candidate-mount { height: 100%; min-height: 540px; }
+.candidate-page .document-meta + p { margin-top: 10px; }
+@media (max-width: 1250px) {
+  .candidate-comparison { padding-inline: 14px; }
+  .snapshot-button { padding-inline: 8px; }
+}

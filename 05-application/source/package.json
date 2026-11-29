@@ -1,0 +1,13 @@
+{
+  "name": "galaxy-phone-inspection",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Galaxy used-phone inspection application",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test application/tests/*.test.mjs"
+  }
+}

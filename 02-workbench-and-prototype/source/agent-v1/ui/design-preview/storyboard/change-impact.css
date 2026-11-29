@@ -1,0 +1,50 @@
+.change-impact { container-type: inline-size; min-width: 0; max-width: 840px; margin: 0 auto 40px; padding: 28px 0 32px; border-bottom: 1px solid var(--se-border, #e1e6ef); color: var(--se-text, #28354a); font-family: var(--se-font-body); font-size: 14px; line-height: 1.6; }
+.impact-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.impact-kicker { margin: 0 0 3px; color: var(--se-text-muted, #68758a); font-size: 13px; }
+.impact-heading h2 { margin: 0; font-size: 24px; line-height: 1.35; font-weight: 600; }
+.impact-title { margin: 12px 0 6px; font-size: 16px; font-weight: 600; }
+.impact-context, .impact-meta, .impact-origin { color: var(--se-text-muted, #68758a); font-size: 13px; }
+.impact-context { margin: 0; }
+.impact-feedback { margin: 18px 0; padding: 10px 14px; border-left: 2px solid #9eb6df; background: #f5f8fd; white-space: pre-wrap; overflow-wrap: anywhere; }
+.impact-counts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 20px 0 28px; }
+.impact-counts > div { display: flex; flex-direction: column; }
+.impact-counts dt { color: var(--se-text-muted, #68758a); font-size: 13px; }
+.impact-counts dd { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.impact-status { display: inline-block; flex-shrink: 0; padding: 1px 6px; border: 1px solid #d8e1ef; border-radius: 4px; color: #65738b; background: #fafbfd; font-size: 13px; font-weight: 400; line-height: 1.6; white-space: nowrap; }
+.impact-status[data-status="Added"], .impact-status[data-status="Checked"] { color: #4d735d; border-color: #cfe0d4; background: #f2f8f4; }
+.impact-status[data-status="Changed"], .impact-status[data-status="Reconsider"] { color: #496aab; border-color: #ccd9f1; background: #f2f6fe; }
+.impact-status[data-status="Needs correction"] { color: #996631; border-color: #e8d6bd; background: #fffbf3; }
+.impact-section { margin: 28px 0 0; }
+.impact-section h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.impact-section > .impact-meta { margin: -4px 0 14px; }
+.impact-checks { display: grid; gap: 0; border-top: 1px solid var(--se-border, #e1e6ef); }
+.impact-check { padding: 12px 0; border-bottom: 1px solid var(--se-border, #e1e6ef); }
+.impact-check > div { display: flex; justify-content: space-between; gap: 12px; }
+.impact-check p { margin: 5px 0 0; color: var(--se-text-muted, #68758a); font-size: 13px; }
+.impact-object-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; align-items: start; }
+.impact-object-group { min-width: 0; }
+.impact-object-group h4 { display: flex; gap: 8px; margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--se-border, #e1e6ef); font-size: 14px; font-weight: 600; }
+.impact-object-group h4 > span { margin-left: auto; color: var(--se-text-muted, #68758a); font-weight: 400; }
+.impact-object-group ul { list-style: none; margin: 0; padding: 0; }
+.impact-object-group li { margin-top: 9px; }
+.impact-object-group li > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.impact-object-group li strong { font-size: 13px; font-weight: 500; }
+.impact-object-id { display: block; margin: 1px 0 0; color: var(--se-text-muted, #68758a); font-size: 13px; overflow-wrap: anywhere; }
+.impact-scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; }
+.impact-scenarios > article { min-width: 0; border-top: 1px solid var(--se-border, #e1e6ef); padding-top: 10px; }
+.impact-scenario-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 8px; }
+.impact-scenario-title strong { font-weight: 500; }
+.impact-reasons { margin: 5px 0; color: var(--se-text-muted, #68758a); font-size: 13px; overflow-wrap: anywhere; }
+.impact-replay { margin: 5px 0 0; font-size: 13px; }
+.impact-replay strong { font-weight: 500; }
+.impact-preserved { margin: 0 0 14px; }
+.impact-preserved > div { margin-top: 12px; }
+.impact-preserved dt { font-weight: 600; }
+.impact-preserved dd { margin: 3px 0 0; }
+.impact-consequences { margin: 0; padding-left: 22px; }
+.impact-consequences li { padding-left: 5px; margin: 12px 0; }
+.impact-consequences strong { font-weight: 600; }
+.impact-consequences p { margin: 3px 0 0; }
+.impact-origin { margin: 24px 0 0; }
+@container (max-width: 560px) { .impact-object-groups, .impact-scenarios { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .impact-object-groups, .impact-scenarios { grid-template-columns: minmax(0, 1fr); } .impact-heading { flex-wrap: wrap; } }

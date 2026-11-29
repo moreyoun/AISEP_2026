@@ -1,0 +1,2 @@
+CREATE TABLE aisep_auth_users (user_id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, password_salt TEXT NOT NULL, role_ids_json TEXT NOT NULL CHECK (json_valid(role_ids_json)), disabled INTEGER NOT NULL DEFAULT 0 CHECK (disabled IN (0,1))) STRICT;
+CREATE TABLE aisep_auth_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES aisep_auth_users(user_id), csrf_hash TEXT NOT NULL, expires_at INTEGER NOT NULL) STRICT;

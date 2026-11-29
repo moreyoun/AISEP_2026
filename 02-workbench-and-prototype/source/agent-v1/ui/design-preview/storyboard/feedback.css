@@ -1,0 +1,8 @@
+.feedback-page #feedback-questions { display: grid; gap: 24px; }
+.feedback-page #feedback-round-form { margin-top: 18px; }
+.feedback-page #feedback-turn { scroll-margin-top: 16px; }
+.feedback-page .feedback-reference-receipt { max-width: 100%; }
+.feedback-page .feedback-literal { white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-page .feedback-proposal { margin-top: 10px; }
+.feedback-page .feedback-pending-state { margin-left: 8px; color: var(--se-text-muted); font-size: 13px; font-weight: 400; }
+.feedback-page [data-pp-page="galaxy-device-detail:GAL-001"] [data-pp-ref="review"] { outline: 2px solid #b4c6ee; outline-offset: -2px; border-radius: 8px; }

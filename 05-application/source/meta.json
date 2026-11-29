@@ -1,0 +1,147 @@
+{
+  "revision": "rev_005",
+  "buildHash": "d326a7f4d44a55b5a7dd09049b26e94202b1c7bb069ae23a38253f6a9ff85aff",
+  "files": [
+    {
+      "path": "PLAN.md",
+      "bytes": 27525
+    },
+    {
+      "path": "app.js",
+      "bytes": 262
+    },
+    {
+      "path": "application/README.md",
+      "bytes": 15102
+    },
+    {
+      "path": "application/assessment.mjs",
+      "bytes": 37198
+    },
+    {
+      "path": "application/authentication.mjs",
+      "bytes": 5127
+    },
+    {
+      "path": "application/database.mjs",
+      "bytes": 9683
+    },
+    {
+      "path": "application/domain.mjs",
+      "bytes": 446397
+    },
+    {
+      "path": "application/evidence.mjs",
+      "bytes": 14926
+    },
+    {
+      "path": "application/manage.mjs",
+      "bytes": 3962
+    },
+    {
+      "path": "application/migrations/000-auth.sql",
+      "bytes": 464
+    },
+    {
+      "path": "application/migrations/001-galaxy.sql",
+      "bytes": 7456
+    },
+    {
+      "path": "application/native-contract.json",
+      "bytes": 278598
+    },
+    {
+      "path": "application/reports.mjs",
+      "bytes": 8426
+    },
+    {
+      "path": "application/server.mjs",
+      "bytes": 48605
+    },
+    {
+      "path": "application/tests/api.test.mjs",
+      "bytes": 24651
+    },
+    {
+      "path": "application/tests/browser.test.mjs",
+      "bytes": 6678
+    },
+    {
+      "path": "application/tests/domain.test.mjs",
+      "bytes": 10008
+    },
+    {
+      "path": "application/tests/persistence.test.mjs",
+      "bytes": 44671
+    },
+    {
+      "path": "application/transport.mjs",
+      "bytes": 4088
+    },
+    {
+      "path": "application/vendor/aisep-model-connector/NOTICE.txt",
+      "bytes": 213
+    },
+    {
+      "path": "application/vendor/aisep-model-connector/index.mjs",
+      "bytes": 12402
+    },
+    {
+      "path": "application/web/app.mjs",
+      "bytes": 49342
+    },
+    {
+      "path": "application/web/assets/galaxy.svg",
+      "bytes": 897
+    },
+    {
+      "path": "application/web/assets/inter-variable.woff2",
+      "bytes": 352240
+    },
+    {
+      "path": "application/web/design-tokens.css",
+      "bytes": 995
+    },
+    {
+      "path": "application/web/index.html",
+      "bytes": 10126
+    },
+    {
+      "path": "application/web/styles.css",
+      "bytes": 9672
+    },
+    {
+      "path": "assets/galaxy.svg",
+      "bytes": 897
+    },
+    {
+      "path": "assets/inter-variable.woff2",
+      "bytes": 352240
+    },
+    {
+      "path": "design.md",
+      "bytes": 5121
+    },
+    {
+      "path": "index.html",
+      "bytes": 2538
+    },
+    {
+      "path": "package.json",
+      "bytes": 387
+    },
+    {
+      "path": "rdl/generated/business-service.mjs",
+      "bytes": 447485
+    },
+    {
+      "path": "rdl/generated/generated-contract.json",
+      "bytes": 78572
+    },
+    {
+      "path": "styles.css",
+      "bytes": 2924
+    }
+  ],
+  "createdAt": "2026-11-26T01:09:28.147Z"
+}

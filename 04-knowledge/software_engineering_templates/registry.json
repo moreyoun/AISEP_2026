@@ -1,0 +1,880 @@
+{
+  "schema": "aisep-template-registry/1",
+  "status": "draft",
+  "templates": [
+    {
+      "id": "acquisition_supplier",
+      "kind": "template",
+      "title": "Acquisition / Supplier Template",
+      "path": "acquisition_supplier_template.md",
+      "sourceHash": "d6bb4b6893eed9293dc6612be5410b3ded13710f9daa09a851e41a76404a263d",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "agile_scrum",
+      "kind": "template",
+      "title": "Agile / Scrum Template",
+      "path": "agile_scrum_template.md",
+      "sourceHash": "444e68745c114d8f371225bc90c9c89778a9266db3b0cc7d0a69f36803c6d568",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "ai_agent_tool",
+      "kind": "template",
+      "title": "AI Agent Tool Template",
+      "path": "ai_agent_tool_template.md",
+      "sourceHash": "0e4585344be86688b15fa38769e68db6ca9a50c1ebed716f80a885c262f9dfe2",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "api_design",
+      "kind": "template",
+      "title": "API Design Template",
+      "path": "api_design_template.md",
+      "sourceHash": "33f914b2a6d22ea93557c73021f6a28d57077cb9c7d21c430d834bceb0b0831f",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "api_service",
+      "kind": "template",
+      "title": "API Service Template",
+      "path": "api_service_template.md",
+      "sourceHash": "8882ee1b0e1658477d1ca3b6aa61ecae547830ff0f5eed60b3ddd81db98286ba",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "architecture_design",
+      "kind": "template",
+      "title": "Architecture Design Template",
+      "path": "architecture_design_template.md",
+      "sourceHash": "f99348dcdb5eb7c84aeddfc2f33265622e4d33c374129ba5b3a8b595a9c460a4",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "ci_cd",
+      "kind": "template",
+      "title": "CI/CD Template",
+      "path": "ci_cd_template.md",
+      "sourceHash": "b8140d789580b49dbf2d9c4694ac3483d9286f3c51febf08ab94655440a74784",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "cli_automation_script",
+      "kind": "template",
+      "title": "CLI / Automation Script Template",
+      "path": "cli_automation_script_template.md",
+      "sourceHash": "c580b088c3de7e7f413f944169e1b158422fff64b749cc68dcfb9f77bcbb164a",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "compliance_evidence",
+      "kind": "template",
+      "title": "Compliance Evidence Template",
+      "path": "compliance_evidence_template.md",
+      "sourceHash": "c86bf32822715a2d89774915608bc92b996ae8db60541b1edb00121e9628a254",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "compliance_gate",
+      "kind": "template",
+      "title": "Compliance Gate Template",
+      "path": "compliance_gate_template.md",
+      "sourceHash": "ae9724ea1b4a9327e11c4296d8face1210be438a7b0ace30fe2acdfea2aabfe3",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "contract_review",
+      "kind": "template",
+      "title": "Contract Review Template",
+      "path": "contract_review_template.md",
+      "sourceHash": "73885866b1791a09770b6160b1e949e6e9749d7ef2d1991e40e877a056f83f1f",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "crm_workflow",
+      "kind": "template",
+      "title": "CRM Workflow Template",
+      "path": "crm_workflow_template.md",
+      "sourceHash": "22bf833b27862cde6300fcdb22b0074c8ac5c98d5321ac18cfe8c5725509bb95",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "crud_admin_system",
+      "kind": "template",
+      "title": "CRUD Admin System Template",
+      "path": "crud_admin_system_template.md",
+      "sourceHash": "35517886f894039f4182ea326ddff2b4b4d15d2e36c9b00be0c4bf5a3d6bab02",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "data_dashboard",
+      "kind": "template",
+      "title": "Data Dashboard Template",
+      "path": "data_dashboard_template.md",
+      "sourceHash": "43936f5fa91d41cf268b8d82acb1e611696fcba5178675f54ce3d68398313528",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "data_model",
+      "kind": "template",
+      "title": "Data Model Template",
+      "path": "data_model_template.md",
+      "sourceHash": "1e95e760ec74500d11b3a59e2a83a41672fc1bf93342cf86d841ec4c342567d8",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "scoped"
+    },
+    {
+      "id": "data_pipeline",
+      "kind": "template",
+      "title": "Data Pipeline Template",
+      "path": "data_pipeline_template.md",
+      "sourceHash": "144d07a7fad33d45b9067d99ffde9ff82f4e5187414fe55b4d3fefb7cffae1ed",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "domain_modeling",
+      "kind": "template",
+      "title": "Domain Modeling Template",
+      "path": "domain_modeling_template.md",
+      "sourceHash": "434e69daa289b57fab83ec46a8fe4d2b859d62e69895387f2c0720a8a52dfdc8",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "full"
+    },
+    {
+      "id": "enterprise_workflow_app",
+      "kind": "template",
+      "title": "Enterprise Workflow App Template",
+      "path": "enterprise_workflow_app_template.md",
+      "sourceHash": "53f20813d2a970c826abfc406212b875be8d1c8aaba55e9dfbbfffa77c5877ad",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "scoped"
+    },
+    {
+      "id": "evaluation_metrics",
+      "kind": "template",
+      "title": "Evaluation Metrics Template",
+      "path": "evaluation_metrics_template.md",
+      "sourceHash": "45c2b901f57d67e6b7cda7e24401fdddbaac5ad86064f8ac0e945b9fdf6ce013",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "scoped"
+    },
+    {
+      "id": "expense_reimbursement",
+      "kind": "template",
+      "title": "Expense Reimbursement Template",
+      "path": "expense_reimbursement_template.md",
+      "sourceHash": "fbfaac457f1de7c04853951a47b36914ed298e0c744311c2f03206949b5fb0bb",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "financial_reporting",
+      "kind": "template",
+      "title": "Financial Reporting Template",
+      "path": "financial_reporting_template.md",
+      "sourceHash": "aa601bd8d2ce067ef690ebd9144b3c1b65b68416522eeb30a2e8714d3b30d288",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "hr_onboarding",
+      "kind": "template",
+      "title": "HR Onboarding Template",
+      "path": "hr_onboarding_template.md",
+      "sourceHash": "22f66f939070c51e301a9e7d1bbde12ff113c3b24279f10637ee9c099667dc98",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "implementation_plan",
+      "kind": "template",
+      "title": "Implementation Plan Template",
+      "path": "implementation_plan_template.md",
+      "sourceHash": "669d6ada05a951be03361df836ed3d3da0aa491ee890e486a18ad4b997c19f8c",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "incident_response",
+      "kind": "template",
+      "title": "Incident Response Template",
+      "path": "incident_response_template.md",
+      "sourceHash": "032c18d9d06b4a7897e3c0b9703e547580fc8d32c222505ce1cb2f40aa5ae0a0",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "incremental_delivery",
+      "kind": "template",
+      "title": "Incremental Delivery Template",
+      "path": "incremental_delivery_template.md",
+      "sourceHash": "07b331a511fefcb8db729aa5ed0ffdd98bcc660172838d07ea59638832459e23",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "infrastructure_devops",
+      "kind": "template",
+      "title": "Infrastructure / DevOps Template",
+      "path": "infrastructure_devops_template.md",
+      "sourceHash": "ff97cf664243eca4c122cf9048be4de810e2ff2610f4dcfe03c6dcc68cbea9dc",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "integration_project",
+      "kind": "template",
+      "title": "Integration Project Template",
+      "path": "integration_project_template.md",
+      "sourceHash": "12d40d7e05acd467fdd4596727605536bb0b9f3715b95f831d3f92679e1e3637",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "internal_knowledge_base",
+      "kind": "template",
+      "title": "Internal Knowledge Base Template",
+      "path": "internal_knowledge_base_template.md",
+      "sourceHash": "0c50a0fe11a21c6ed3ba264732d8a49f9bc00316645982738db8600047c19ecc",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "inventory_management",
+      "kind": "template",
+      "title": "Inventory Management Template",
+      "path": "inventory_management_template.md",
+      "sourceHash": "ba1451ae39dc67cb5ed951955cba546ad69997409d1a51d3fa6f82d7b08591d1",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "scoped"
+    },
+    {
+      "id": "iterative_development",
+      "kind": "template",
+      "title": "Iterative Development Template",
+      "path": "iterative_development_template.md",
+      "sourceHash": "09ce05710ec6988dbc6816c27eb52c58f4f10101f73ff864a6208c48aaee5806",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "legacy_migration",
+      "kind": "template",
+      "title": "Legacy Migration Template",
+      "path": "legacy_migration_template.md",
+      "sourceHash": "c76cca14ddfb679eb4fa660f52ee7505945cf44fb8565951f6c6eff14fad8edf",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "maintenance_evolution",
+      "kind": "template",
+      "title": "Maintenance / Evolution Template",
+      "path": "maintenance_evolution_template.md",
+      "sourceHash": "af7b6188c9b8fe3e7a5b1ce92c09ea62a809cd63868f49ea51b7609ac014d9ad",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "ml_ai_application",
+      "kind": "template",
+      "title": "ML / AI Application Template",
+      "path": "ml_ai_application_template.md",
+      "sourceHash": "2e34e00219003287eb4123407f17b50e71bcb9d59ad97166be9da5f2ea70b1d2",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "mobile_app",
+      "kind": "template",
+      "title": "Mobile App Template",
+      "path": "mobile_app_template.md",
+      "sourceHash": "89bbf20def55631b94c0ca20de1a746731f9bd3e10aa1c0040ad8bdb2b932587",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "observability",
+      "kind": "template",
+      "title": "Observability Template",
+      "path": "observability_template.md",
+      "sourceHash": "ba3ec7568f74cdd9ea52c56c79e9a5891370729e18b08bb7230b52e85fe8895b",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "operation_maintenance",
+      "kind": "template",
+      "title": "Operation / Maintenance Template",
+      "path": "operation_maintenance_template.md",
+      "sourceHash": "d10621731f486dc70c849c631400378aa5584937d09ae9e7fafed5a5f85b2f44",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "performance_test",
+      "kind": "template",
+      "title": "Performance Test Template",
+      "path": "performance_test_template.md",
+      "sourceHash": "8ad97f24807c0c6afd0b5a0d59467813562efbf351f194811d556dd0225611b0",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "plugin_extension",
+      "kind": "template",
+      "title": "Plugin / Extension Template",
+      "path": "plugin_extension_template.md",
+      "sourceHash": "0aab36681458846afc3120a5a23a4d0ba9075f1e48b86565a0868bf87ba01d48",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "privacy_data_protection",
+      "kind": "template",
+      "title": "Privacy / Data Protection Template",
+      "path": "privacy_data_protection_template.md",
+      "sourceHash": "0b2e3f41a15982cfb77d5766519efcedfc2e0ba3b9687c6fe26572e6847ee364",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "procurement_approval",
+      "kind": "template",
+      "title": "Procurement Approval Template",
+      "path": "procurement_approval_template.md",
+      "sourceHash": "65bbb353f2e97f8820b271863fcbadf95438ec73c15e67a488438a477ae6c3fe",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "prototype_poc",
+      "kind": "template",
+      "title": "Prototype / PoC Template",
+      "path": "prototype_poc_template.md",
+      "sourceHash": "196cb90d8a213f64dbef14ba52a862af68c7ebf10bcb0b42b0b7b28aea1a8cd5",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "quality_attribute",
+      "kind": "template",
+      "title": "Quality Attribute Template",
+      "path": "quality_attribute_template.md",
+      "sourceHash": "6cf30f2712d08b266e1e9038ce5d2fee83d929a786bd436aa35ce2506845019d",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "refactoring",
+      "kind": "template",
+      "title": "Refactoring Template",
+      "path": "refactoring_template.md",
+      "sourceHash": "d6fda894017d6f5149f04eb271aa53b054e4580854d28e430611ae7c39c174d9",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "release_plan",
+      "kind": "template",
+      "title": "Release Plan Template",
+      "path": "release_plan_template.md",
+      "sourceHash": "55aae23758d4306d62c75111a14db1933ec86eecfa3f515fbc7867e8346295b0",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "reliability_sre",
+      "kind": "template",
+      "title": "Reliability / SRE Template",
+      "path": "reliability_sre_template.md",
+      "sourceHash": "af04469a46a07dc41cfdf7c485b3756727784c2d04b22c09ce664af72ae7f35a",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "requirement_engineering",
+      "kind": "template",
+      "title": "Requirement Engineering Template",
+      "path": "requirement_engineering_template.md",
+      "sourceHash": "021ee55854f3c0316de9073f0362d117579c0e1b3e098db28ef6bccf86d441e5",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "full"
+    },
+    {
+      "id": "retirement",
+      "kind": "template",
+      "title": "Retirement Template",
+      "path": "retirement_template.md",
+      "sourceHash": "58d4d18cd4e20b8cc6473f84497120569b32e52c4ba1643fb383e18b85d0ef67",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "runnable_acceptance",
+      "kind": "template",
+      "title": "Runnable Acceptance Template — R1–R7 (+R8)",
+      "path": "runnable_acceptance_template.md",
+      "sourceHash": "25b8642d4c2272bb2d8412d7a97d84802e993dabea24f0edf653953872e2d1f3",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "full",
+      "clauseIds": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ]
+    },
+    {
+      "id": "secure_sdlc",
+      "kind": "template",
+      "title": "Secure SDLC Template",
+      "path": "secure_sdlc_template.md",
+      "sourceHash": "bc12d1990a771e263335ecdd94a64781cbb51a1c2e2271a3edd60d962c7acf27",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "security_review",
+      "kind": "template",
+      "title": "Security Review Template",
+      "path": "security_review_template.md",
+      "sourceHash": "f4eb54766a04d6ee98bb5fb616c5eb3b372d7fea35d966b529f4a06f6ad6bf0c",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "stakeholder_analysis",
+      "kind": "template",
+      "title": "Stakeholder Analysis Template",
+      "path": "stakeholder_analysis_template.md",
+      "sourceHash": "d2a096ec5539d7e88f060593cd08f749c156fb9e11363542bbe8d4f5d05688a1",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "task_breakdown",
+      "kind": "template",
+      "title": "Task Breakdown Template",
+      "path": "task_breakdown_template.md",
+      "sourceHash": "d49c719dbdca1fad1764b93facd774a39a919bb1221b77815122a7d2b37a6312",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "scoped"
+    },
+    {
+      "id": "test_plan",
+      "kind": "template",
+      "title": "Test Plan Template",
+      "path": "test_plan_template.md",
+      "sourceHash": "8ff357a3716e31e0073fdb5284fbac9e7c5141185136cc17b76fd9eaf2ec87bf",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "full"
+    },
+    {
+      "id": "ticket_service_desk",
+      "kind": "template",
+      "title": "Ticket / Service Desk Template",
+      "path": "ticket_service_desk_template.md",
+      "sourceHash": "6af48430323471b177bf470db414aef99be15d79e15d10c0ed063f9fd7ae60f2",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "traceability",
+      "kind": "template",
+      "title": "Traceability Template",
+      "path": "traceability_template.md",
+      "sourceHash": "613c2f5958eeba82d92cd94d001f3d96ba851f346520e712dad2223180003ad1",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "full"
+    },
+    {
+      "id": "ui_ux_flow",
+      "kind": "template",
+      "title": "UI/UX Flow Template",
+      "path": "ui_ux_flow_template.md",
+      "sourceHash": "806a95f7a4722f715c45a4507e5cee867c914f72e3949d2d6d1b889659be9180",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "v_model",
+      "kind": "template",
+      "title": "V-Model Template",
+      "path": "v_model_template.md",
+      "sourceHash": "5fe27ea6eb9002438d8704b26d5247417d52148569225a8612e92f18bac3c9e8",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "waterfall_sequential",
+      "kind": "template",
+      "title": "Waterfall / Sequential Template",
+      "path": "waterfall_sequential_template.md",
+      "sourceHash": "d87cc039b428ef9e8caa37ba12bef480312fd24fb1f8ce712f2e02c99825234d",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    },
+    {
+      "id": "web_application",
+      "kind": "template",
+      "title": "Web Application Template",
+      "path": "web_application_template.md",
+      "sourceHash": "819553cc707fb807df8de100e39be12d7940daf0193b76e649416930b03543e9",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown",
+      "consumption": "registered"
+    }
+  ],
+  "documentationAssets": [
+    {
+      "id": "PPT_tables",
+      "kind": "documentation",
+      "title": "PPT_tables.md",
+      "path": "PPT_tables.md",
+      "sourceHash": "b41deb3ec40f06dce7e2a83f0a5787f69ca812acae583d4b7821144c093ae55b",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown"
+    },
+    {
+      "id": "README",
+      "kind": "documentation",
+      "title": "README.md",
+      "path": "README.md",
+      "sourceHash": "fc8f34f6cc9dd03bc0447afef50436d6a1080290b9df195fe74fe93e0e1d6829",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown"
+    },
+    {
+      "id": "template_catalog",
+      "kind": "documentation",
+      "title": "template_catalog.md",
+      "path": "template_catalog.md",
+      "sourceHash": "f8f727a12d5c001156a41648e42422c5db090cb6fc3bf6bf0c5f22ceede3e396",
+      "sourceStatus": "unknown",
+      "licenseStatus": "unknown"
+    }
+  ],
+  "releases": [
+    {
+      "id": "requirement_engineering",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "d81155e96c6ad9d7ee5004c7d7139ce3f24286a83c9390b5dacd59dde2d21f23"
+    },
+    {
+      "id": "domain_modeling",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "56d8c0d8358613930754c62a24dbabf2ab76ded10c5a13e309afdbd368a76e99"
+    },
+    {
+      "id": "traceability",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "d9f146586b22716595827a9b1618de83ecccaf9b9b8d5a5f155c0626c45263c6"
+    },
+    {
+      "id": "test_plan",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "b843eafa72e63f02f729f33779f264d1e3885818d39fafe25f83d0a4a3ae8e9c"
+    },
+    {
+      "id": "runnable_acceptance",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "174a890c0655d06c993b7e9bdb9b198c9f1838079687a6eed47424c6fe1acdd9"
+    },
+    {
+      "id": "inventory_management",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "4914aaf74d9abd1a90f91b4c49ef69c0172941feee12b3a902f511d15fe48f6e"
+    },
+    {
+      "id": "enterprise_workflow_app",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "de1dcf5e3dfe7da2f4d2cd65a9cfeebdfc16f509c4e90780e8ed18355e84b78d"
+    },
+    {
+      "id": "data_model",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "688bc41ee9e34c3dc525f5ce6becd0f08d03ede21297f29b8511a95e0ce956ae"
+    },
+    {
+      "id": "task_breakdown",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "eced91543ae059ee3a242debafc461aad0e8f4114f49d8fe42e2bcf432f8cc15"
+    },
+    {
+      "id": "evaluation_metrics",
+      "version": "1.0.0-fixture.1",
+      "bundleHash": "02c9de8e95b7abc5c6a3bef5658583d08a064d1f02756d23caa22b15ea4fba85"
+    },
+    {
+      "id": "requirement_engineering",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "37f3bf736a51142d9af753d5bbb3ec7f5d68c340216ed6d893e680644439eda9"
+    },
+    {
+      "id": "domain_modeling",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "37292b9b31fac052b32e032dd0ad0ddbf2320789db37a07e2f6154628856d256"
+    },
+    {
+      "id": "traceability",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "6bb88106b142e2e9afd5bf9635fe986541b73adc63dfaef1ffe9c0aa84b8df24"
+    },
+    {
+      "id": "test_plan",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "17852e9f320c8647904141fa4a1e68f59f98bb4784affd2bd7e56f8abd8b8943"
+    },
+    {
+      "id": "runnable_acceptance",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "2a3548006cb0398f83a28e30c293971ceddaaa151210fbad1fc2afa10a133f40"
+    },
+    {
+      "id": "inventory_management",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "9644ca80b4b89cbcc327c920b7b9d386ec3840d3fb4d696d5ba58e8340531e1b"
+    },
+    {
+      "id": "enterprise_workflow_app",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "0c366a772021dec7b85f725b90467d8f98e5123fde90a0e4cd40c9cec108bbc7"
+    },
+    {
+      "id": "data_model",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "13fdc40d8c5bf617d60769c36f86f5811482a917d3bb12f64109d6e09bf43524"
+    },
+    {
+      "id": "task_breakdown",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "bf526f1a31242438e81345dd09b0332b7ab034b27ff9d034c81e76d6125955c8"
+    },
+    {
+      "id": "evaluation_metrics",
+      "version": "1.0.0-fixture.2",
+      "bundleHash": "68e7d77df3fcb777954d35626ab1e4c3c3786d23006c8a8f60019fc649101b9e"
+    },
+    {
+      "id": "requirement_engineering",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "4860062996139c7bbeded02b42330ad67fbc14cf1592bfeb4255d78403e5e52b"
+    },
+    {
+      "id": "domain_modeling",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "5ae59924e2f5ec1f242656f041789599e2ebce9b39a6188306434d199009ed2c"
+    },
+    {
+      "id": "traceability",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "d4a216c3a276356fc6ad397ec7dbb33e48713d7ea0fe5983fd009112a4c13b47"
+    },
+    {
+      "id": "test_plan",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "36311fd68a8ba79048c7677c8e9db5dcf339f2a6eaaef2ab8e7c811f1e1c4ab4"
+    },
+    {
+      "id": "runnable_acceptance",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "5acfdf838173a965b944ab0667bd9996151e022fa4c8f1d93b2c54eb5362cc5e"
+    },
+    {
+      "id": "inventory_management",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "c51118711eddccc69fb2a2c9a2a6c8eb25662a4dc09fedef91f3a091c4c640c4"
+    },
+    {
+      "id": "enterprise_workflow_app",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "259d9aa5b0c931aecf95ddc6346c4f0ab80014e812f18e5dec0d90b61cf9a931"
+    },
+    {
+      "id": "data_model",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "0da9b784987777dbfe8a752cbc4ec5a82c7726e24487956db8ce06068c17b1d3"
+    },
+    {
+      "id": "task_breakdown",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "c71a3e43c35188b28898e4f84e8a9d804abe8b0d79271a2f521cb1c62c86e12e"
+    },
+    {
+      "id": "evaluation_metrics",
+      "version": "1.0.0-fixture.3",
+      "bundleHash": "39fb087c0b8b932a510bd33040e68f6d4cc52411540bdb6624b8b5f8ea2808cf"
+    }
+  ],
+  "checkers": [
+    {
+      "id": "template-presence",
+      "version": "1.0.0",
+      "implementationHash": "6240cf04820a7a26efd9fe4be6cd823e7e234c5d9224c525099d5f27d16b4f68"
+    },
+    {
+      "id": "runnable-applicability",
+      "version": "1.0.0",
+      "implementationHash": "7317186be83d6594a86fb9fd4730cb7e9af8070a26f4006f59eb2d83eb0e15e8"
+    },
+    {
+      "id": "template-presence",
+      "version": "2.0.0",
+      "implementationHash": "1d2d926e307dec50e2212a98b71c77ba53b9607e9d19f790fa86961ae80758bb"
+    },
+    {
+      "id": "runnable-applicability",
+      "version": "2.0.0",
+      "implementationHash": "8f18697288ef642fc2c6928b8887104faed08b83ca33d635a764030b5bdfd02c"
+    }
+  ],
+  "legacyCore": {
+    "namespace": "legacy-core",
+    "version": "1.0.0",
+    "bundleHash": "59ca6efe3782783be219cefb9914771daa39eea00c8ebb0f8670ecb160216cbb",
+    "entries": [
+      {
+        "id": "legacy-core:meeting-booking",
+        "version": "1.0.0"
+      },
+      {
+        "id": "legacy-core:approval-flow",
+        "version": "1.0.0"
+      },
+      {
+        "id": "legacy-core:task-board",
+        "version": "1.0.0"
+      },
+      {
+        "id": "legacy-core:destructive-operations",
+        "version": "1.0.0"
+      },
+      {
+        "id": "legacy-core:generic-crud",
+        "version": "1.0.0"
+      }
+    ],
+    "mappings": [
+      {
+        "id": "legacy-core:meeting-booking",
+        "mappedPackIds": [
+          "requirement_engineering"
+        ],
+        "equivalence": "reference-only",
+        "reason": "Explicit historical mapping preserves identity; different scope and statements require independent comparison and adoption."
+      },
+      {
+        "id": "legacy-core:approval-flow",
+        "mappedPackIds": [
+          "enterprise_workflow_app"
+        ],
+        "equivalence": "reference-only",
+        "reason": "Explicit historical mapping preserves identity; different scope and statements require independent comparison and adoption."
+      },
+      {
+        "id": "legacy-core:task-board",
+        "mappedPackIds": [
+          "task_breakdown"
+        ],
+        "equivalence": "reference-only",
+        "reason": "Explicit historical mapping preserves identity; different scope and statements require independent comparison and adoption."
+      },
+      {
+        "id": "legacy-core:destructive-operations",
+        "mappedPackIds": [
+          "domain_modeling",
+          "test_plan"
+        ],
+        "equivalence": "reference-only",
+        "reason": "Explicit historical mapping preserves identity; different scope and statements require independent comparison and adoption."
+      },
+      {
+        "id": "legacy-core:generic-crud",
+        "mappedPackIds": [
+          "requirement_engineering",
+          "data_model"
+        ],
+        "equivalence": "reference-only",
+        "reason": "Explicit historical mapping preserves identity; different scope and statements require independent comparison and adoption."
+      }
+    ]
+  }
+}

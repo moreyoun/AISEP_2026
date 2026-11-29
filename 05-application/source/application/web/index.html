@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galaxy iPhone appearance inspection, independent human review and per-device delivery.">
+  <title>Galaxy Phone Inspection</title>
+  <link rel="icon" href="./assets/galaxy.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./design-tokens.css"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <section id="auth-view" class="auth-shell" aria-labelledby="signin-heading">
+    <div class="auth-card">
+      <div class="auth-brand"><img src="./assets/galaxy.svg" width="36" height="36" alt="Galaxy Inspection"><span>Galaxy Inspection</span></div>
+      <h1 id="signin-heading">Welcome back</h1><p class="muted">Sign in to your inspection workspace.</p>
+      <form id="login-form">
+        <label class="field">Username<input id="login-username" name="username" autocomplete="username" required></label>
+        <label class="field">Password<input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary auth-submit" type="submit">Sign in</button>
+        <p id="login-status" class="notice" role="status" aria-live="polite" hidden></p>
+      </form>
+      <p class="auth-footnote">Appearance inspection · Independent review · Human approval</p>
+    </div>
+  </section>
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <a class="brand" href="#devices"><img src="./assets/galaxy.svg" width="28" height="28" alt="Galaxy"><span>Galaxy Inspection</span></a>
+      <div class="principal"><div><strong id="principal-name"></strong><span id="principal-roles"></span></div><button id="logout-button" class="quiet" type="button">Sign out</button></div>
+    </header>
+    <nav id="main-nav" class="main-nav" aria-label="Galaxy Inspection navigation">
+      <a href="#devices" data-page="devices">Devices</a><a href="#batches" data-page="batches">Batches</a>
+      <a href="#adjudication" data-page="adjudication" hidden>Adjudication<span id="conflict-count" class="nav-count" hidden></span></a>
+    </nav>
+    <main id="main-content" class="workspace" tabindex="-1">
+      <div id="global-status" class="notice" role="status" aria-live="polite" hidden></div><div id="page-content" aria-live="off"></div>
+    </main>
+    <footer class="app-footer"><span>Galaxy Inspection</span><span id="runtime-status">Connecting</span></footer>
+  </div>
+  <dialog id="app-dialog" aria-labelledby="dialog-heading"><header class="dialog-heading"><h2 id="dialog-heading"></h2><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></header><div id="dialog-content"></div></dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

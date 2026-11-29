@@ -1,0 +1,18 @@
+# Local credentials and runtime state
+token.txt
+*.token
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+05-application/data/
+05-application/source/data/
+05-application/source/application/data/

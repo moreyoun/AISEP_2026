@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AISEP implementation plan for the current S3 requirements, with task definitions, artifact dependencies and planned checks.">
+  <title>AISEP — Project analysis</title>
+  <link rel="stylesheet" href="../../shared/design-tokens.css">
+  <link rel="stylesheet" href="storyboard.css">
+  <link rel="stylesheet" href="clarification.css">
+  <link rel="stylesheet" href="proposal.css">
+  <link rel="stylesheet" href="proposal-prototype.css">
+  <link rel="stylesheet" href="proposal-dsl.css">
+  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="candidate.css">
+  <link rel="stylesheet" href="candidate-prototype.css">
+  <link rel="stylesheet" href="batch-candidate-prototype.css">
+  <link rel="stylesheet" href="build-plan.css">
+  <link rel="stylesheet" href="change-impact.css">
+</head>
+<body class="clarification-page proposal-page feedback-page candidate-page" data-story-entry="applied" data-story-namespace="process-project" data-build-view="process" data-process-step="project" data-initial-view="build">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 1-2Z"/></symbol>
+    <symbol id="icon-canvas" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v14"/></symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.65l-9.2 9.2a2 2 0 0 1-2.82-2.83l8.49-8.48"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#message-input">Skip to conversation</a>
+  <header class="topbar">
+    <button class="icon-button" id="sidebar-toggle" type="button" aria-label="Hide projects" aria-expanded="true" aria-controls="sidebar" title="Hide projects"><svg class="icon"><use href="#icon-panel"/></svg></button>
+    <span class="topbar-wordmark">AISEP</span>
+    <span class="visually-hidden">Local design preview. This page does not upload files, call a model or create adopted requirements.</span>
+    <div class="pane-toggles" aria-label="Workspace panes">
+      <button class="icon-button" id="conversation-toggle" type="button" aria-label="Hide conversation" aria-expanded="true" aria-controls="conversation-pane" title="Hide conversation"><svg class="icon"><use href="#icon-chat"/></svg></button>
+      <button class="icon-button" id="canvas-toggle" type="button" aria-label="Hide canvas" aria-expanded="true" aria-controls="canvas-pane" title="Hide canvas"><svg class="icon"><use href="#icon-canvas"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace" id="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Projects">
+      <div class="sidebar-top">
+        <a class="sidebar-action" href="01-opening.html?state=empty"><svg class="icon"><use href="#icon-plus"/></svg><span>New project</span></a>
+        <h2 class="sidebar-heading">Projects</h2>
+        <div class="project-list" aria-label="Project list"><button class="sidebar-action project-active" type="button" aria-current="page" title="Galaxy Inspection">Galaxy Inspection</button></div>
+      </div>
+      <button class="sidebar-action knowledge-action" id="knowledge" type="button"><svg class="icon"><use href="#icon-book"/></svg><span>Knowledge</span></button>
+    </aside>
+    <main class="workbench" id="workbench" aria-label="Galaxy Inspection workspace">
+      <section class="conversation-pane" id="conversation-pane" aria-label="Conversation">
+        <header class="conversation-header"><h1>Galaxy Inspection</h1></header>
+        <div class="conversation-log" id="conversation-log" role="log" aria-label="Requirements conversation" aria-live="polite">
+          <article class="user-turn" aria-label="Your requirement">
+            <p class="user-message" id="initial-prompt">We already have an agent that collects iPhone hardware information and performs functional tests using the ecoATM standard. We need a web app that receives its results, checks each phone’s appearance from photos, and sends the result for human final approval. The ecoATM standard is attached.</p>
+            <div class="user-attachments">
+              <a class="attachment attachment-open original-attachment" href="assets/ecoatm-standard.pdf" target="_blank" rel="noopener" aria-label="Open ecoATM RPG Triage Grading Standards - LVL grades External Generic.pdf">
+                <span class="file-tile"><svg class="icon"><use href="#icon-file"/></svg></span>
+                <span class="attachment-text"><span class="attachment-name">ecoATM RPG Triage Grading Standards - LVL grades External Generic.pdf</span><span class="attachment-meta">PDF · 716 KB</span></span>
+              </a>
+            </div>
+          </article>
+          <article class="assistant-turn" aria-label="Clarification answers">
+            <div class="assistant-name">AISEP</div>
+            <details class="answer-summary completed-answers">
+              <summary>Clarification answers <span class="receipt-complete">3 answered</span></summary>
+              <dl class="receipt-body">
+                <div class="receipt-row"><dt>How will staff add phone photos?</dt><dd>Upload saved photos</dd></div>
+                <div class="receipt-row"><dt>If photos are insufficient, what should happen next?</dt><dd>Ask for another photo</dd></div>
+                <div class="receipt-row"><dt>What should the report include?</dt><dd>Also include the upstream test summary</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="assistant-turn proposal-turn" aria-label="AISEP system proposal">
+            <div class="assistant-name">AISEP</div>
+            <div class="assistant-copy">
+              <p>Here’s the first draft of Galaxy Inspection.</p>
+              <p>Inspectors receive each phone’s upstream results, add photos, and check the proposed appearance findings. A senior reviewer records the final decision. If a photo is missing or unclear, the affected finding stays unknown and the app asks for another photo.</p>
+              <p>The report keeps the appearance findings and human decision separate from the supplied functional results.</p>
+              <p>Try the prototype, or select something you’d like to change.</p>
+            </div>
+
+          </article>
+          <article class="user-turn" id="feedback-turn" aria-label="Your review feedback">
+            <p class="user-message" id="feedback-user-message">Each phone needs two independent administrator reviews. If their decisions differ, a senior administrator should make the final decision.</p>
+            <div class="reference-chip feedback-reference-receipt" aria-label="Feedback reference"><span>Prototype / Review · S1</span><a class="reference-locate" href="04-feedback.html" aria-label="Open the original S1 review feedback">Open S1</a></div>
+          </article>
+          <article class="assistant-turn" aria-label="Review flow answers">
+            <div class="assistant-name">AISEP</div>
+            <details class="answer-summary completed-answers">
+              <summary>Clarification answers <span class="receipt-complete">2 answered</span></summary>
+              <dl class="receipt-body">
+                <div class="receipt-row"><dt>When can administrators see each other’s review?</dt><dd>After both submit</dd></div>
+                <div class="receipt-row"><dt>Who can settle a disagreement?</dt><dd>A separate senior administrator</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="assistant-turn" aria-label="Applied review change">
+            <div class="assistant-name">AISEP</div>
+            <div class="assistant-copy"><p>The revised review flow is applied.</p><p>Each phone needs two independent administrator reviews. If they disagree, a separate senior administrator resolves the conflict. Human final approval remains a separate step.</p></div>
+            <div class="candidate-applied-receipt"><strong>Change applied · S2</strong><p>Prototype, Understanding and DSL use the revised review flow.</p></div>
+          </article>
+          <article class="user-turn" id="batch-feedback-turn" aria-label="Your batch delivery feedback">
+            <p class="user-message" id="batch-user-message">Completed phones should be deliverable even when other phones in the batch are still waiting for evidence or review.</p>
+          </article>
+          <article class="assistant-turn" aria-label="Delivery clarification answers">
+            <div class="assistant-name">AISEP</div>
+            <details class="answer-summary completed-answers">
+              <summary>Clarification answers <span class="receipt-complete">2 answered</span></summary>
+              <dl class="receipt-body">
+                <div class="receipt-row"><dt>Who can deliver an approved phone?</dt><dd>Senior reviewer</dd></div>
+                <div class="receipt-row"><dt>What should staff receive?</dt><dd>Approved report</dd></div>
+              </dl>
+            </details>
+          </article>
+          <article class="assistant-turn candidate-turn" id="candidate-turn" aria-label="Applied batch delivery change">
+            <div class="assistant-name">AISEP</div>
+            <div class="assistant-copy">
+              <p id="candidate-intro">The batch delivery flow is applied.</p>
+              <p>A senior reviewer can create an approved report and deliver that phone. Once a phone is delivered, the batch stays partly delivered while other phones wait for evidence or review.</p>
+              <p>Independent reviews, photo requirements and human final approval stay the same.</p>
+            </div>
+            <div class="candidate-change-list" id="candidate-change-list" aria-label="Applied changes">
+              <div><span class="change-label is-added">Added</span><span>Batch members, approved reports and per-phone delivery</span></div>
+              <div><span class="change-label is-changed">Changed</span><span>Current evidence checks and batch progress</span></div>
+              <div><span class="change-label is-unchanged">Unchanged</span><span>ecoATM criteria, independent reviews and human approval</span></div>
+            </div>
+            <div class="conversation-actions" id="candidate-actions" hidden><button id="apply-change" class="primary-button" type="button">Apply change</button></div>
+            <p class="candidate-working-note" id="candidate-working-note" hidden>S2 remains current until you apply this change.</p>
+            <div id="candidate-applied-receipt" class="candidate-applied-receipt" role="status"><strong>Change applied · S3</strong><p>Prototype, Understanding and DSL now use batch delivery.</p></div>
+            <p id="candidate-storage-notice" class="notice" role="status" hidden></p>
+          </article>
+          <article class="assistant-turn build-plan-turn" id="build-plan-turn" aria-label="Project analysis">
+            <div class="assistant-name">AISEP</div>
+            <div class="assistant-copy"><p>This is a Web application that continues the existing diagnostic agent. The main risks are mixing phone evidence, exposing unfinished opinions, and approving an outdated result.</p><p>The project profile connects those risks to the engineering work.</p></div>
+            <div class="candidate-applied-receipt"><strong>Project analysis</strong><p>S3 requirements · Planning artifact · Generation not started</p></div>
+            <div class="conversation-actions"><button id="view-task-graph" class="secondary-button" type="button">View task graph</button></div>
+          </article>
+        </div>
+        <div class="conversation-composer-host">
+          <form class="composer conversation-composer" id="conversation-form" aria-label="Reply to AISEP">
+            <label class="visually-hidden" for="message-input">Message</label>
+            <textarea id="message-input" name="message" rows="3" placeholder="Message AISEP…"></textarea>
+            <div id="draft-reference" class="draft-reference" hidden></div>
+            <div id="draft-attachments" class="attachments" aria-label="Draft attachments"></div>
+            <p id="draft-error" class="composer-error" role="alert" hidden></p>
+            <div class="composer-toolbar"><div class="composer-tools"><button id="attach" class="icon-button attach-button" type="button" aria-label="Attach files" title="Attach PDF or images"><svg class="icon"><use href="#icon-paperclip"/></svg></button><input id="file-input" type="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif" multiple hidden></div><button id="send-message" class="send-button" type="submit" aria-label="Send message" title="Send"><svg class="icon"><use href="#icon-up"/></svg></button></div>
+            <div class="drop-overlay" aria-hidden="true"><svg class="icon"><use href="#icon-paperclip"/></svg><span>Drop PDF or images</span></div>
+          </form>
+          <p id="composer-notice" class="notice" role="status" hidden></p>
+        </div>
+      </section>
+      <div id="pane-divider" class="pane-divider" role="separator" tabindex="0" aria-label="Resize conversation and canvas" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50"></div>
+      <section id="canvas-pane" class="canvas-pane" aria-label="Canvas">
+        <nav class="canvas-tabs" role="tablist" aria-label="Canvas views">
+          <button id="tab-prototype" role="tab" type="button" data-view="prototype" aria-controls="view-prototype" aria-selected="false" tabindex="-1">Prototype</button>
+          <button id="tab-understanding" role="tab" type="button" data-view="understanding" aria-controls="view-understanding" aria-selected="false" tabindex="-1">Understanding</button>
+          <button id="tab-dsl" role="tab" type="button" data-view="dsl" aria-controls="view-dsl" aria-selected="false" tabindex="-1">DSL</button>
+          <button id="tab-build" role="tab" type="button" data-view="build" aria-controls="view-build" aria-selected="true" tabindex="0">Build</button>
+          <button id="tab-app" role="tab" type="button" data-view="app" aria-controls="view-app" aria-selected="false" tabindex="-1">App</button>
+        </nav>
+        <div class="candidate-comparison" aria-label="Requirement snapshot comparison" hidden>
+          <div class="snapshot-switch" role="group" aria-label="View a requirement snapshot">
+            <button id="snapshot-s2" class="snapshot-button" type="button" aria-pressed="false">Previous · S2</button>
+            <button id="snapshot-s3" class="snapshot-button" type="button" aria-pressed="true">Current · S3</button>
+          </div>
+          <span id="snapshot-status" class="snapshot-status is-current" role="status">Current system</span>
+        </div>
+        <div class="canvas-content" id="canvas-content">
+          <section id="view-prototype" class="canvas-view prototype-view" role="tabpanel" aria-labelledby="tab-prototype" tabindex="0" hidden><div id="prototype-before-mount" data-snapshot="S2" hidden></div><div id="prototype-candidate-mount" data-snapshot="S3"></div></section>
+          <section id="view-understanding" class="canvas-view" role="tabpanel" aria-labelledby="tab-understanding" tabindex="0" hidden>
+<section id="change-impact-mount"></section>
+<article class="understanding-document" id="understanding-before" data-snapshot="S2" hidden>
+  <header class="document-header"><h1>Galaxy Inspection</h1><p class="document-status" id="before-document-status">Previous system · S2</p></header>
+  <section class="document-section"><h2>Goal</h2><p>Inspect each iPhone’s appearance using supplied hardware and functional context plus attributable photos, and obtain <strong>human final approval</strong> before the result is finalized.</p></section>
+  <section class="document-section"><h2>Workflow</h2>
+    <ol class="workflow-list">
+      <li><span class="workflow-number">01</span><div><h3>Receive the phone’s results</h3><p>The upstream agent supplies device identity, hardware information and functional results. Keep the original record, revision and test session.</p></div></li>
+      <li><span class="workflow-number">02</span><div><h3>Add appearance photos</h3><p>An inspector attaches attributable photos to the correct phone. Front, back and edge views, with a lit-screen view when available, remain the proposed starting coverage.<span class="origin-tag">AI-decided</span></p><details class="decision-rationale"><summary>Why this choice</summary><p>This unchanged authored preview default covers the visible screen and housing. It is not an ecoATM rule or an observed model decision. Add detail photos as needed; missing views cannot support dependent findings.</p></details></div></li>
+      <li><span class="workflow-number">03</span><div><h3>Check the appearance findings</h3><p>The appearance agent proposes supported screen and housing findings. Missing or unclear evidence stays unknown and requests another photo.</p></div></li>
+      <li><span class="workflow-number">04</span><div><h3>Review independently</h3><p><strong>Two distinct Administrator accounts</strong> each submit one complete phone-level review on the same current basis. Decisions, notes and aggregate outcome hints stay hidden from the other reviewer until both submit. One submission leaves the phone awaiting its second review.</p></div></li>
+      <li><span class="workflow-number">05</span><div><h3>Resolve disagreements</h3><p>Matching supported decisions can proceed. Conflicting components go to a Senior Administrator who is <strong>neither initial reviewer nor the evidence author</strong>. That person reviews the current evidence and records the resolution and rationale.</p></div></li>
+      <li><span class="workflow-number">06</span><div><h3>Approve the final result</h3><p>A Senior reviewer gives explicit human final approval after review, evidence and conflict checks pass. Adjudication does not approve the result automatically. The report keeps supplied functional results in a separate section.</p></div></li>
+    </ol>
+  </section>
+  <section class="document-section"><h2>Rules</h2><dl class="rule-list">
+    <div><dt>Two people, two reviews</dt><dd>Administrator A and B are separate accounts with the same role. The same account cannot fill both review positions. Review replacement invalidates dependent conflict resolution, approval and current reports.</dd></div>
+    <div><dt>Opinions stay independent</dt><dd>Before both current reviews are submitted, neither reviewer receives the other’s decisions, rationale or aggregate outcome hints. The app may show submission progress.</dd></div>
+    <div><dt>Conflicts require a third person</dt><dd>A Senior Administrator resolves current conflicts with a component decision and grounded rationale. The account must differ from both reviewers and the evidence author, even when a person holds multiple roles.</dd></div>
+    <div><dt>Unknown stays unknown</dt><dd><strong>Missing evidence blocks approval.</strong> Matching votes and senior authority cannot turn an unsupported finding into a fact. Corrections require attributable source records or additional evidence.</dd></div>
+    <div><dt>Human approval remains explicit</dt><dd>Only the Senior reviewer authority can approve a supported current result. The Senior Administrator role grants adjudication authority; it does not itself grant final approval. A person may hold both roles.</dd></div>
+    <div><dt>Keep the current basis</dt><dd>Reviews, conflicts, adjudication and final approval refer to the current device, session, upstream record and revision, evidence revision, standard identity and hash, and appearance candidate. A changed basis retains history and requires current review.</dd></div>
+    <div><dt>Appearance only</dt><dd>Hardware collection and functional testing stay upstream. Preserve source values and unknowns. Do not infer a full RPG grade, functional pass or real dimensions from appearance photos.</dd></div>
+    <div><dt>Keep the attached standard</dt><dd>ecoATM criteria, pinned source identity and unrelated intake fields retain their prior basis. Project review policy does not become a supplier grading rule.</dd></div>
+  </dl></section>
+  <section class="document-section"><h2>Data</h2>
+    <div class="data-table-wrap"><table class="data-table"><thead><tr><th scope="col">Record</th><th scope="col">Purpose</th></tr></thead><tbody>
+      <tr><td>Device and supplied context</td><td>Original iPhone identity, hardware and functional source records</td></tr>
+      <tr><td>Photos and proposals</td><td>Attributable visual evidence, findings and gaps</td></tr>
+      <tr><td>Administrator review</td><td>Reviewer identity, component decisions, appearance summary, rationale and current basis</td></tr>
+      <tr><td>Review progress</td><td>Two current submissions, conflicts and resolution status</td></tr>
+      <tr><td>Adjudication</td><td>Senior identity, conflict references, grounded resolution and current basis</td></tr>
+      <tr><td>Final approval and report</td><td>Explicit human approval and separate upstream summary</td></tr>
+    </tbody></table></div>
+    <details class="document-detail"><summary>Fields and access</summary>
+      <h3>Identity and basis</h3><p>Each review carries device, reviewer account, component decisions, appearance summary, rationale, submission state and time, plus the complete current assessment/source basis. Administrator A/B are account examples, not extra role definitions.</p>
+      <h3>Conflicts and adjudication</h3><p>Record both current review identities, conflicting components, adjudicator account, component resolution, rationale and basis. The account differs from both reviewers and the evidence author.</p>
+      <h3>Access</h3><p>Inspector prepares evidence. Administrator submits an independent review and receives only the permitted opinion projection. Senior Administrator inspects and resolves eligible current conflicts. Senior reviewer performs explicit final approval. The local account switch demonstrates intended behavior; production authorization remains a server responsibility.</p>
+      <h3>History</h3><p>Preserve prior reviews and approvals as history. Historical decisions and reports cannot establish current approval eligibility after the relevant basis changes.</p>
+    </details>
+  </section>
+  <section class="document-section"><h2>Scenarios</h2>
+    <details class="document-detail"><summary>SC-01 · First review submitted</summary><p>Administrator A submits a complete review. Progress shows one of two; the phone stays pending. Administrator B cannot see A’s decisions, rationale or aggregate hints.</p></details>
+    <details class="document-detail"><summary>SC-02 · Reviews agree</summary><p>Two different accounts submit matching supported component decisions on the same current basis. The result can proceed to explicit human final approval when all evidence and resolution conditions pass.</p></details>
+    <details class="document-detail"><summary>SC-03 · Reviews disagree</summary><p>A component differs. The phone awaits senior adjudication. A separate eligible senior records a grounded component resolution; final approval remains a separate action.</p></details>
+    <details class="document-detail"><summary>SC-04 and SC-05 · Identity is ineligible</summary><p>Reject the same account attempting both reviews. Reject adjudication by either initial reviewer or the evidence author, even if that person also has a senior role.</p></details>
+    <details class="document-detail"><summary>SC-06 · Other opinions are hidden</summary><p>Before both current submissions, disclose submission status only. Do not return peer decisions, notes or outcome aggregates through any available query or screen.</p></details>
+    <details class="document-detail"><summary>SC-07 · Required evidence is insufficient</summary><p>The affected result stays unknown. Neither agreement nor adjudication can authorize unsupported approval. Request the missing evidence.</p></details>
+    <details class="document-detail"><summary>SC-08 · The evidence basis changes</summary><p>Preserve history but invalidate current review, adjudication and report eligibility. Require review of the new current basis.</p></details>
+  </section>
+  <section class="document-section"><h2>Changes</h2><p class="document-meta">CR-01 applied in S2</p><p>Two independent Administrator reviews and separate senior adjudication are already part of this snapshot. The new batch and per-phone delivery workflow is introduced in S3; S2 has no batch or delivery page.</p><details class="document-detail"><summary>Earlier feedback and choices</summary><p class="feedback-literal">Each phone needs two independent administrator reviews. If their decisions differ, a senior administrator should make the final decision.</p><p>After both submit. A separate senior administrator, different from both reviewers and the evidence author.</p></details></section>
+  <details class="knowledge-details"><summary>Knowledge</summary><a class="knowledge-source" href="assets/ecoatm-standard.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-file"/></svg><span><strong>ecoATM RPG Triage Grading Standards</strong><span>Same attached project source · not published to shared Knowledge</span></span></a></details>
+  <details class="knowledge-details"><summary>Version basis</summary><p class="document-meta">S2 is the complete authored 104-object review snapshot used on pages 05–07. It is not the retained historical S2B/r10. No batch or delivery page exists in this before view, and no prior all-or-nothing delivery policy is asserted.</p><p class="document-meta">This is an independent local comparison. No model call, production adoption, authenticated session or deployment is connected.</p></details>
+</article>
+<article class="understanding-document" id="understanding-candidate" data-snapshot="S3">
+  <header class="document-header"><h1>Galaxy Inspection</h1><p class="document-status" id="candidate-document-status">Current system · S3</p></header>
+  <section class="document-section"><h2>Goal</h2><p>Inspect each iPhone’s appearance using supplied hardware and functional context plus attributable photos, and obtain <strong>human final approval</strong> before the result is finalized. An approved phone can be delivered independently while other batch members remain pending.</p></section>
+  <section class="document-section"><h2>Workflow</h2>
+    <ol class="workflow-list">
+      <li><span class="workflow-number">01</span><div><h3>Receive the phone’s results</h3><p>The upstream agent supplies device identity, hardware information and functional results. Keep the original record, revision and test session.</p></div></li>
+      <li><span class="workflow-number">02</span><div><h3>Add appearance photos</h3><p>An inspector attaches attributable photos to the correct phone. Front, back and edge views, with a lit-screen view when available, remain the proposed starting coverage.<span class="origin-tag">AI-decided</span></p><details class="decision-rationale"><summary>Why this choice</summary><p>This unchanged authored preview default covers the visible screen and housing. It is not an ecoATM rule or an observed model decision. Add detail photos as needed; missing views cannot support dependent findings.</p></details></div></li>
+      <li><span class="workflow-number">03</span><div><h3>Check the appearance findings</h3><p>The appearance agent proposes supported screen and housing findings. Missing or unclear evidence stays unknown and requests another photo.</p></div></li>
+      <li><span class="workflow-number">04</span><div><h3>Review independently</h3><p><strong>Two distinct Administrator accounts</strong> each submit one complete phone-level review on the same current basis. Decisions, notes and aggregate outcome hints stay hidden from the other reviewer until both submit. One submission leaves the phone awaiting its second review.</p></div></li>
+      <li><span class="workflow-number">05</span><div><h3>Resolve disagreements</h3><p>Matching supported decisions can proceed. Conflicting components go to a Senior Administrator who is <strong>neither initial reviewer nor the evidence author</strong>. That person reviews the current evidence and records the resolution and rationale.</p></div></li>
+      <li><span class="workflow-number">06</span><div><h3>Approve the final result</h3><p>A Senior reviewer gives explicit human final approval after review, evidence and conflict checks pass. Adjudication does not approve the result automatically. The report keeps supplied functional results in a separate section.</p></div></li>
+      <li class="changed-workflow"><span class="workflow-number">07</span><div><h3>Prepare the approved report <span class="change-label is-added">Added</span></h3><p>A Senior reviewer creates a fixed report for the current approved phone. <span class="origin-tag">AI-decided</span> Its appearance summary is derived from the final approved component findings. It also keeps both original independent reviews, any adjudication, human approval and a separate supplied upstream summary. Original photos remain evidence links rather than a delivery bundle.</p><details class="decision-rationale"><summary>Why this choice</summary><p>Use the same authorized handoff role to create and deliver the approved report. The user chose Senior reviewer for delivery; this report-creation restriction is an authored engineering default and does not grant approval automatically.</p></details></div></li>
+      <li class="changed-workflow"><span class="workflow-number">08</span><div><h3>Deliver that phone <span class="change-label is-added">Added</span></h3><p>The Senior reviewer explicitly delivers the current approved report. Other phones can remain awaiting evidence or adjudication. Delivery is recorded per phone; the batch reports what is still pending.</p></div></li>
+    </ol>
+  </section>
+  <section class="document-section"><h2>Rules</h2><dl class="rule-list">
+    <div><dt>Two people, two reviews</dt><dd>Administrator A and B are separate accounts with the same role. The same account cannot fill both review positions. Review replacement invalidates dependent conflict resolution, approval and current reports.</dd></div>
+    <div><dt>Opinions stay independent</dt><dd>Before both current reviews are submitted, neither reviewer receives the other’s decisions, rationale or aggregate outcome hints. The app may show submission progress.</dd></div>
+    <div><dt>Conflicts require a third person</dt><dd>A Senior Administrator resolves current conflicts with a component decision and grounded rationale. The account must differ from both reviewers and the evidence author, even when a person holds multiple roles.</dd></div>
+    <div><dt>Unknown stays unknown</dt><dd><strong>Missing evidence blocks approval.</strong> Matching votes and senior authority cannot turn an unsupported finding into a fact. Corrections require attributable source records or additional evidence.</dd></div>
+    <div><dt>Human approval remains explicit</dt><dd>Only the Senior reviewer authority can approve a supported current result. The Senior Administrator role grants adjudication authority; it does not itself grant final approval. A person may hold both roles.</dd></div>
+    <div><dt>Keep the current basis</dt><dd>Reviews, conflicts, adjudication and final approval refer to the current device, session, upstream record and revision, evidence revision, standard identity and hash, appearance candidate and assessment revision. A changed basis retains history and requires current review.</dd></div>
+    <div><dt>Appearance only</dt><dd>Hardware collection and functional testing stay upstream. Preserve source values and unknowns. Do not infer a full RPG grade, functional pass or real dimensions from appearance photos.</dd></div>
+    <div><dt>Keep the attached standard</dt><dd>ecoATM criteria, pinned source identity and unrelated intake fields retain their prior basis. Project review policy does not become a supplier grading rule.</dd></div>
+    <div><dt>Release phones independently <span class="change-label is-added">Added</span></dt><dd>Each batch member has its own eligibility. No delivery means the batch is pending. Some delivered members with unresolved current members means partially delivered. The batch completes only when every current member has a valid delivery.</dd></div>
+    <div><dt>A report records one fixed result <span class="change-label is-added">Added</span></dt><dd>Bind every report and delivery to the device, inspection session, upstream record/revision, evidence revision, standard identity/hash, appearance proposal, reviews, adjudication and approval. Never overwrite a report after creation. A historical report does not establish current delivery eligibility.</dd></div>
+    <div><dt>Reopen before correcting approved evidence <span class="origin-tag">AI-decided</span></dt><dd>A Senior reviewer must reopen the current approved review with a reason before its evidence can be replaced. Reopening immediately suspends current approval, report and delivery eligibility; it creates no new assessment or approval.<details class="decision-rationale"><summary>Why this choice</summary><p>This authored engineering default makes the existing controlled-reopen requirement usable. It uses the established final-approval authority and requires an auditable reason. It is not a supplier grading rule or a new user-confirmed choice.</p></details></dd></div>
+    <div><dt>Replace evidence without losing history <span class="change-label is-changed">Changed</span></dt><dd>Preserve prior evidence, opinions, approvals, reports and delivery records. Invalidate affected current findings and their dependent review, approval and delivery eligibility. Retain unaffected supported observations with their original basis; they do not establish a current whole-phone assessment. Other devices keep their valid state.</dd></div>
+    <div><dt>Carry forward only proven opinions <span class="change-label is-added">Added</span></dt><dd>Unchanged component opinions can be retained only with an explicit validated link to unchanged component evidence and the new current proposal. Changed components need new reviews; old whole-phone approval never carries forward automatically.</dd></div>
+  </dl></section>
+  <section class="document-section"><h2>Data</h2>
+    <div class="data-table-wrap"><table class="data-table"><thead><tr><th scope="col">Record</th><th scope="col">Purpose</th><th scope="col">Change</th></tr></thead><tbody>
+      <tr><td>Device and supplied context</td><td>Original iPhone identity, hardware and functional source records</td><td><span class="change-label is-unchanged">Unchanged</span></td></tr>
+      <tr><td>Photos and proposals</td><td>Attributable visual evidence, findings and gaps</td><td><span class="change-label is-unchanged">Unchanged</span></td></tr>
+      <tr><td>Administrator review</td><td>Current component binding identities and any explicitly validated own-opinion links, alongside the existing review</td><td><span class="change-label is-changed">Changed</span></td></tr>
+      <tr><td>Review progress</td><td>Two distinct complete current reviews, accounting only for validated unchanged-component links</td><td><span class="change-label is-changed">Changed</span></td></tr>
+      <tr><td>Adjudication</td><td>Senior identity, conflict references, grounded resolution and current basis</td><td><span class="change-label is-unchanged">Unchanged</span></td></tr>
+      <tr><td>Final approval and report</td><td>Explicit approval of current reviews and validated carry identities; immutable report handoff keeps upstream results separate</td><td><span class="change-label is-changed">Changed</span></td></tr>
+      <tr><td>Batch and membership</td><td>Explicit batch identity and associated phone records; current per-member status</td><td><span class="change-label is-added">Added</span></td></tr>
+      <tr><td>Review reopen</td><td>Authorized account, reason, current basis and retained prior approval/report/delivery references</td><td><span class="change-label is-added">Added</span></td></tr>
+      <tr><td>Delivery report</td><td>Immutable approved component findings, derived appearance summary, original review opinions and complete source basis</td><td><span class="change-label is-added">Added</span></td></tr>
+      <tr><td>Per-phone delivery</td><td>Report identity, delivering Senior reviewer, timestamp and current eligibility</td><td><span class="change-label is-added">Added</span></td></tr>
+      <tr><td>Proposal binding and opinion carry</td><td>Explicit component evidence identity, prior opinion and validated current-basis link</td><td><span class="change-label is-added">Added</span></td></tr>
+      <tr><td>Evidence invalidation</td><td>Changed component basis, affected current records and preserved history</td><td><span class="change-label is-added">Added</span></td></tr>
+    </tbody></table></div>
+    <details class="document-detail"><summary>Fields and access</summary>
+      <h3>Identity and basis</h3><p>Each review carries device, reviewer account, component decisions, appearance summary, rationale, submission state and time, plus the complete current assessment/source basis. Administrator A/B are account examples, not extra role definitions.</p>
+      <h3>Conflicts and adjudication</h3><p>Record both current review identities, conflicting components, adjudicator account, component resolution, rationale and basis. The account differs from both reviewers and the evidence author.</p>
+      <h3>Access</h3><p>Inspector prepares evidence. Administrator submits an independent review and receives only the permitted opinion projection. Senior Administrator inspects and resolves eligible current conflicts. Senior reviewer performs explicit final approval, creates approved reports and delivers eligible phones. The local account switch demonstrates intended behavior; production authorization remains a server responsibility.</p>
+      <h3>History</h3><p>Preserve prior reviews and approvals as history. Historical decisions and reports cannot establish current approval eligibility after the relevant basis changes.</p>
+    </details>
+  </section>
+  <section class="document-section"><h2>Scenarios</h2>
+    <details class="document-detail"><summary>SC-01 · First review submitted</summary><p>Administrator A submits a complete review. Progress shows one of two; the phone stays pending. Administrator B cannot see A’s decisions, rationale or aggregate hints.</p></details>
+    <details class="document-detail"><summary>SC-02 · Reviews agree</summary><p>Two different accounts submit matching supported component decisions on the same current basis. The result can proceed to explicit human final approval when all evidence and resolution conditions pass.</p></details>
+    <details class="document-detail"><summary>SC-03 · Reviews disagree</summary><p>A component differs. The phone awaits senior adjudication. A separate eligible senior records a grounded component resolution; final approval remains a separate action.</p></details>
+    <details class="document-detail"><summary>SC-04 and SC-05 · Identity is ineligible</summary><p>Reject the same account attempting both reviews. Reject adjudication by either initial reviewer or the evidence author, even if that person also has a senior role.</p></details>
+    <details class="document-detail"><summary>SC-06 · Other opinions are hidden</summary><p>Before both current submissions, disclose submission status only. Do not return peer decisions, notes or outcome aggregates through any available query or screen.</p></details>
+    <details class="document-detail"><summary>SC-07 · Required evidence is insufficient</summary><p>The affected result stays unknown. Neither agreement nor adjudication can authorize unsupported approval. Request the missing evidence.</p></details>
+    <details class="document-detail"><summary>SC-08 · The evidence basis changes</summary><p>Preserve history but invalidate current review, adjudication and report eligibility. Require review of the new current basis.</p></details>
+  </section>
+  <section class="document-section"><h2>Delivery scenarios <span class="change-label is-added">Added</span></h2>
+    <details class="document-detail"><summary>SC-09 · One ready phone, two pending phones</summary><p>GAL-001 has two supported reviews and explicit final approval. GAL-002 awaits senior adjudication. GAL-003 lacks required evidence. The batch starts pending because no phone has been delivered.</p></details>
+    <details class="document-detail"><summary>SC-10 · Deliver the approved phone</summary><p>A Senior reviewer creates GAL-001’s fixed approved report and explicitly delivers it. GAL-002 and GAL-003 remain pending. The batch becomes partially delivered.</p></details>
+    <details class="document-detail"><summary>SC-11 · Reject an ineligible delivery</summary><p>Reject delivery by an Administrator without Senior reviewer authority, without a current report, or after a relevant basis change. No approval is inferred from report creation or adjudication.</p></details>
+    <details class="document-detail"><summary>SC-12 · Evidence replacement is selective</summary><p>After a Senior reviewer reopens the approved review with a reason, replacing GAL-001’s housing evidence preserves its historical report and delivery record but invalidates current dependent eligibility. GAL-002 and GAL-003 are unchanged. Prior opinions can carry only through validated unchanged-component proof; new human approval is still required.</p></details>
+    <details class="document-detail"><summary>SC-13 · Completion uses current members</summary><p>The batch cannot complete while a current member lacks valid delivery. Duplicate members and stale source/report references are rejected by the declared contract; the local prototype covers the focused three-phone scenario, not every production intake operation.</p></details>
+  </section>
+  <section class="document-section"><h2>Approved corrections</h2><p>A reasoned reopen suspends eligibility before a correction. Replace only the affected evidence, obtain a current appearance assessment, complete the required current reviews, resolve conflicts and obtain new explicit human approval. A new approved report and delivery can then be recorded. Original approvals, reports and deliveries remain historical records.</p></section>
+  <section class="document-section"><h2>Changes</h2><p class="document-meta" id="candidate-change-status">CR-02 · Applied in this preview</p><p>Add explicit batch membership, fixed approved reports and independent phone delivery. Extend current-basis and evidence-change checks without altering ecoATM criteria, supplied functional facts, independent review policy or explicit human final approval.</p><details class="document-detail"><summary>Original feedback and confirmed choices</summary><p class="feedback-literal">Completed phones should be deliverable even when other phones in the batch are still waiting for evidence or review.</p><p>Senior reviewer. Approved report.</p><p class="document-meta">Fixed authored user-confirmed story choices from page 07. This independent page does not read or change that page’s editable answers. Delivery authority is project policy, not an ecoATM rule.</p></details><details class="document-detail"><summary>Earlier change · CR-01</summary><p>Two separate Administrator accounts review independently, followed by eligible Senior Administrator adjudication on conflicts. A Senior reviewer retains explicit final-approval authority.</p><p class="feedback-literal">Each phone needs two independent administrator reviews. If their decisions differ, a senior administrator should make the final decision.</p></details></section>
+  <details class="knowledge-details"><summary>Knowledge</summary><a class="knowledge-source" href="assets/ecoatm-standard.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-file"/></svg><span><strong>ecoATM RPG Triage Grading Standards</strong><span>Same attached project source · not published to shared Knowledge</span></span></a></details>
+  <details class="knowledge-details"><summary>Version basis</summary><p class="document-meta">This independent page depicts CR-02 after acceptance in the story. It starts with S3 applied locally and does not read or overwrite page 07’s answers, page 08’s application state or either page’s composer. Previous S2 is a read-only requirement comparison, not a rollback action. The applied receipt is an authored story state, not a production adoption event. Applying this requirement does not create a report or deliver a phone.</p><p class="document-meta">S3 is an authored extension of the complete S2 presentation. Historical requirement anchors are retained S2B/r10 and S3/r11; S2 is not relabelled as r10. The intermediate native basis adds formal trajectories/observers, inspection capability, delivery-root selection and recorded process decisions. This authored projection preserves the existing S2 objects while explicitly declaring the later batch/report/delivery concepts.</p><p class="document-meta">Historical native r11 report and delivery actions used Administrator guards. This story’s Senior reviewer delivery authority comes from the confirmed answer; restricting report creation to the same authority is an authored engineering default. The native r11 source extends fields under entity.inspection. The separate batch, member, report, binding and delivery records here are authored conceptual declarations; they are not proof of distinct historical database entities or an executed migration.</p><p class="document-meta">Local account and scenario tools demonstrate predefined behavior. This page does not authenticate users, compile native DSL, call a model, adopt a production version, generate code or deploy an app. Build shows an authored implementation plan; build execution and a generated app remain unavailable. The ecoATM attachment is unchanged and is not published to shared Knowledge.</p></details>
+</article>
+
+          </section>
+          <section id="view-dsl" class="canvas-view dsl-view" role="tabpanel" aria-labelledby="tab-dsl" tabindex="0" hidden><div id="dsl-before-mount" data-snapshot="S2" hidden></div><div id="dsl-candidate-mount" data-snapshot="S3"></div></section>
+          <section id="view-build" class="canvas-view build-plan-view" role="tabpanel" aria-labelledby="tab-build" tabindex="0"><div id="build-plan-mount"></div></section>
+          <section id="view-app" class="canvas-view empty-view" role="tabpanel" aria-labelledby="tab-app" tabindex="0" hidden><h1>App</h1><p>No generated app is available for this preview.</p></section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="knowledge-dialog" class="knowledge-dialog" aria-labelledby="knowledge-title"><div class="dialog-heading"><h2 id="knowledge-title">Knowledge</h2><form method="dialog"><button class="icon-button" aria-label="Close knowledge"><svg class="icon"><use href="#icon-close"/></svg></button></form></div><p>Shared reference documents and engineering guidance.</p><p class="dialog-secondary">Attaching a file to a project does not publish it here.</p></dialog>
+  <script type="module" src="build-plan.js"></script>
+</body>
+</html>

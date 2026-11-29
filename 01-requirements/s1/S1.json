@@ -1,0 +1,4286 @@
+{
+  "schema": "aisep-authored-semantic-projection/1",
+  "application": "Galaxy Inspection",
+  "snapshot": "S1",
+  "language": "en",
+  "origin": "authored-design-preview",
+  "nativeExecutableRdl": false,
+  "modelRun": null,
+  "semanticCategories": [
+    {
+      "key": "R",
+      "label": "Roles",
+      "section": "roles"
+    },
+    {
+      "key": "S",
+      "label": "Typed state",
+      "section": "state"
+    },
+    {
+      "key": "C",
+      "label": "Commands",
+      "section": "commands"
+    },
+    {
+      "key": "Q",
+      "label": "Queries",
+      "section": "queries"
+    },
+    {
+      "key": "I",
+      "label": "Invariants",
+      "section": "invariants"
+    },
+    {
+      "key": "K",
+      "label": "Quality contracts",
+      "section": "qualities"
+    },
+    {
+      "key": "A",
+      "label": "Acceptance",
+      "section": "acceptance"
+    },
+    {
+      "key": "P",
+      "label": "Presentation bindings",
+      "section": "presentation"
+    }
+  ],
+  "scope": {
+    "platform": "Web",
+    "devices": "iPhones / iOS",
+    "responsibility": "Receive an upstream diagnostic agent record and continue with per-phone appearance inspection.",
+    "inputBoundary": "Hardware collection and functional tests belong to the upstream agent; received observations remain attributable and read-only.",
+    "outputBoundary": "A supported human-approved appearance result with a separate upstream summary; no full diagnostic, full RPG grade or commercial acceptance is implied.",
+    "reviewPolicy": "One Senior reviewer records the S1 appearance review and explicit final approval.",
+    "excludedFutureScope": [
+      "Two independent reviewers",
+      "Conflict adjudication",
+      "Batch handling",
+      "Delivery workflow"
+    ]
+  },
+  "clarification": {
+    "photoInput": "Upload saved photos",
+    "insufficientEvidence": "Ask for another photo; affected findings remain unknown.",
+    "reportContent": "Appearance findings, the human decision and a separate supplied upstream summary.",
+    "provenance": "Authored S1 choices; not observed user submissions or a completed model run."
+  },
+  "interpretation": {
+    "typeNotation": "Human-readable field and record contracts, not executable native AST declarations.",
+    "statusNotation": "Expected allowed / denied outcomes are authored acceptance obligations. No actual output or verification pass is recorded here.",
+    "sourceAuthority": "Project policy defines iPhone scope and human approval; ecoATM defines applicable supplier criteria. Engineering defaults do not become supplier rules.",
+    "knowledgePublication": "The attached PDF is a project source. Uploading it does not publish it to shared Knowledge.",
+    "snapshotPolicy": "S1 is a story label; it is not a production revision/hash or the historical r3 specification."
+  },
+  "previewLimitations": [
+    "The current local prototype has no production import, model execution, authenticated authorization or persistent artifact service.",
+    "A local request currently calls invalidateView, which advances its sample evidence revision. The intended contract records the request independently and advances photo evidence only on an actual accepted upload.",
+    "The intended full-basis invalidation includes device, acquisition session, upstream record/revision, evidence, standard and candidate. The local prototype does not implement every upstream or standard change path.",
+    "A relevant change after final approval needs a governed reopen and new current-basis review. The current prototype disables post-approval image replacement instead of implementing that path.",
+    "Clause interpretations remain pending_review in this authored projection. No authorized source-interpretation review, 50-template retrieval or shared Knowledge publication is claimed."
+  ],
+  "sources": {
+    "source.opening": {
+      "name": "Opening request",
+      "summary": "Continue the existing diagnostic agent with appearance inspection.",
+      "contract": "Preserve the original request verbatim and its English interpretation. The attached standard is received with this project.",
+      "sourceRefs": [],
+      "kind": "Authored opening target",
+      "originalText": "We already have an agent that collects iPhone hardware information and performs functional tests using the ecoATM standard. We need a web app that receives its results, checks each phone’s appearance from photos, and sends the result for human final approval. The ecoATM standard is attached.",
+      "artifactPath": "agent-v1/ui/design-preview/storyboard/03-proposal.html",
+      "designBasis": "docs/case-studies/galaxy-inspection/storyline/2026-11-28/STORYLINE.md"
+    },
+    "source.ecoatm": {
+      "name": "ecoATM standard",
+      "summary": "Attached RPG triage standard.",
+      "contract": "Use the actual pinned document and applicable clauses. No unverified standard revision or iOS-specific supplier branch is invented.",
+      "sourceRefs": [],
+      "kind": "Attached project source",
+      "title": "ecoATM RPG Triage Grading Standards",
+      "file": "assets/ecoatm-standard.pdf",
+      "pdfPages": 9,
+      "sha256": "b4fef4fdc392117f9f462f93f26d43bded2a05a3b1fb028618603ed2ef877b99",
+      "sharedKnowledgeStatus": "Not published to shared Knowledge"
+    },
+    "source.appearance-scope": {
+      "name": "Appearance responsibility boundary",
+      "summary": "Separate supplied diagnostics from appearance inspection.",
+      "contract": "Apply the appearance and provenance boundaries from this document. Its later dual-review and batch policy does not override this authored S1 single-review scope.",
+      "sourceRefs": [
+        "source.opening"
+      ],
+      "kind": "Project scope guidance",
+      "artifactPath": "project_knowledge/galaxy-phone-inspection/appearance-scope.md",
+      "selectedSections": [
+        "Standard applicability",
+        "Upstream record contract",
+        "Fixture status"
+      ]
+    },
+    "source.upstream-fixture": {
+      "name": "Synthetic upstream input fixtures",
+      "summary": "Prepared iPhone hardware and functional observations.",
+      "contract": "These are simulated inputs, not physical measurements, imported Phonecheck records, phone photographs or observed agent judgments. The fixture collection is not an S1 batch feature.",
+      "sourceRefs": [
+        "source.appearance-scope"
+      ],
+      "kind": "Authored synthetic inputs",
+      "artifactPath": "project_knowledge/galaxy-phone-inspection/fixtures/ios-appearance-upstream-v2.json",
+      "fixtureSchema": "aisep-appearance-upstream-fixtures/2",
+      "realMeasurement": false,
+      "publicModelProfile": "CPU/GPU/chip describe a pinned published iPhone 13 model profile, not measured unit performance."
+    },
+    "source.clarification": {
+      "name": "Clarified capture and report choices",
+      "summary": "Saved photos, targeted evidence requests and separated report sections.",
+      "contract": "These are authored story choices. Suggested front, back and edge views, plus a lit-screen view where applicable, are a design proposal rather than an ecoATM capture mandate.",
+      "sourceRefs": [
+        "source.opening"
+      ],
+      "kind": "Authored clarification target",
+      "artifactPath": "agent-v1/ui/design-preview/storyboard/03-proposal.html",
+      "receipt": {
+        "origin": "authored story receipt",
+        "observedSubmission": false,
+        "answers": {
+          "photoInput": "Upload saved photos",
+          "insufficientEvidence": "Ask for another photo; affected findings remain unknown.",
+          "reportContent": "Appearance findings, the human decision and a separate supplied upstream summary."
+        }
+      }
+    },
+    "source.design-contract": {
+      "name": "S1 engineering and interface contract",
+      "summary": "Readable fields, authority, evidence history and verifiable UI bindings.",
+      "contract": "Engineering defaults are authored AI proposals. They express intended behavior and never certify production authorization, persistence or model execution.",
+      "sourceRefs": [
+        "source.opening",
+        "source.clarification"
+      ],
+      "kind": "Authored engineering proposal",
+      "artifactPaths": [
+        "LANGUAGE.md",
+        "docs/ui/DESIGN.md",
+        "agent-v1/ui/design-preview/storyboard/proposal-prototype.js"
+      ]
+    },
+    "source.ecoatm-power": {
+      "name": "Supplied functional prerequisites",
+      "summary": "Retain observed power and illumination facts.",
+      "contract": "Actual powers-on and display illumination are distinct from a supplier Power Y label. The appearance agent does not repeat these tests.",
+      "sourceRefs": [
+        "source.ecoatm"
+      ],
+      "pdfPages": [
+        4,
+        7,
+        8
+      ],
+      "clauseAnchors": [
+        "clause.ecoatm.power"
+      ],
+      "interpretationStatus": "pending_review"
+    },
+    "source.ecoatm-lcd": {
+      "name": "Visible display criteria",
+      "summary": "Use illuminated-screen evidence and preserve supplier exceptions.",
+      "contract": "LCD source conditions and exceptions remain clause-specific. A dark still photo cannot establish failure to illuminate; Pinky Tool size claims require attributable physical or calibrated evidence.",
+      "sourceRefs": [
+        "source.ecoatm"
+      ],
+      "pdfPages": [
+        5,
+        6,
+        7
+      ],
+      "clauseAnchors": [
+        "clause.ecoatm.lcd-y",
+        "clause.ecoatm.lcd-y-continued",
+        "clause.ecoatm.lcd-n"
+      ],
+      "interpretationStatus": "pending_review"
+    },
+    "source.ecoatm-mechanical": {
+      "name": "Visible housing criteria",
+      "summary": "Assess glass, housing, edges, bend, buttons and lens appearance within source scope.",
+      "contract": "Preserve distinctions between chips and cracks, acceptable lens cracks, paint delamination and housing separation. SIM-tool insertion and conditional bend exemptions need their specific supported prerequisites.",
+      "sourceRefs": [
+        "source.ecoatm"
+      ],
+      "pdfPages": [
+        8,
+        9
+      ],
+      "clauseAnchors": [
+        "clause.ecoatm.mechanical-y",
+        "clause.ecoatm.mechanical-n"
+      ],
+      "interpretationStatus": "pending_review"
+    },
+    "external.upstream-agent": {
+      "name": "Upstream diagnostic agent",
+      "summary": "Existing owner of hardware collection and functional testing.",
+      "contract": "Supply device-linked records, sessions, attributable observations and revision identity. This preview declares a handoff contract and has no live upstream or Phonecheck integration.",
+      "sourceRefs": [
+        "source.opening",
+        "source.upstream-fixture"
+      ],
+      "kind": "External actor and source boundary",
+      "integrationStatus": "Proposed contract; not connected"
+    }
+  },
+  "roles": {
+    "role.phone-inspector": {
+      "name": "Inspector",
+      "summary": "Prepare appearance evidence and request inspection.",
+      "contract": "The UI alias Inspector maps to the canonical Phone inspector role. Production uses a trusted authenticated identity; selecting a preview role grants no server authority.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "canonicalName": "Phone inspector",
+      "responsibilities": [
+        "View supplied phone context",
+        "Upload and replace saved photos",
+        "Request missing evidence",
+        "Start appearance inspection"
+      ],
+      "cannot": [
+        "Edit supplied functional observations in place",
+        "Submit the Senior reviewer decision",
+        "Give final approval"
+      ]
+    },
+    "role.senior-reviewer": {
+      "name": "Senior reviewer",
+      "summary": "Review every required appearance area and explicitly approve the result.",
+      "contract": "One authenticated Senior reviewer records the S1 review and final approval. A review does not automatically approve, and human authority cannot replace missing evidence.",
+      "sourceRefs": [
+        "source.opening",
+        "source.design-contract"
+      ],
+      "canonicalName": "Senior reviewer",
+      "reviewAccountsPerPhone": 1,
+      "responsibilities": [
+        "View current evidence and supplied context",
+        "Request missing evidence",
+        "Accept or revise each supported finding",
+        "Record note and appearance summary",
+        "Give explicit final approval"
+      ]
+    }
+  },
+  "state": {
+    "state.device": {
+      "name": "iPhone record",
+      "summary": "Identity and current inspection basis for one phone.",
+      "contract": "Device identity links all received records, photos, findings and decisions. Automatically allocated local IDs must not replace the attributable upstream device identity.",
+      "sourceRefs": [
+        "source.opening",
+        "source.upstream-fixture"
+      ],
+      "references": [
+        "state.upstream-context",
+        "state.photo-evidence"
+      ],
+      "fields": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Stable local phone identity, automatically allocated when a new attributable phone is accepted."
+        },
+        "upstreamDeviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Original upstream device identity."
+        },
+        "manufacturer": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Supplied manufacturer; the current scope is Apple."
+        },
+        "model": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Supplied iPhone model; not an image-model guess."
+        },
+        "platform": {
+          "type": "enum: iOS",
+          "required": true,
+          "nullable": false,
+          "description": "Project scope restriction, not an ecoATM platform rule."
+        },
+        "modelProfileId": {
+          "type": "text",
+          "required": false,
+          "nullable": true,
+          "description": "Pinned published model-profile reference when available."
+        },
+        "currentUpstreamRevision": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Revision of the attributable record currently used."
+        },
+        "currentEvidenceRevision": {
+          "type": "integer revision",
+          "required": true,
+          "nullable": false,
+          "description": "Revision of the current evidence collection.",
+          "default": 0
+        },
+        "status": {
+          "type": "enum: awaiting-photos | awaiting-assessment | evidence-requested | ready-for-review | reviewed | approved | stale",
+          "required": true,
+          "nullable": false,
+          "description": "Derived from evidence, current candidate, review and approval; not freely editable.",
+          "default": "awaiting-photos"
+        }
+      }
+    },
+    "state.upstream-context": {
+      "name": "Supplied upstream context",
+      "summary": "Read-only device hardware and functional-test sections.",
+      "contract": "Preserve the original payload and its provenance. Accept a new attributable revision for correction; appearance commands cannot silently edit a supplied fact.",
+      "sourceRefs": [
+        "external.upstream-agent",
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "references": [
+        "state.device",
+        "state.supplied-observation"
+      ],
+      "fields": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Linked local phone identity."
+        },
+        "recordId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Original upstream record ID."
+        },
+        "upstreamRevision": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Immutable source revision identifier."
+        },
+        "agentId": {
+          "type": "text",
+          "required": false,
+          "nullable": true,
+          "description": "Producing agent identity."
+        },
+        "runId": {
+          "type": "text",
+          "required": false,
+          "nullable": true,
+          "description": "Producing run identity when supplied."
+        },
+        "acquisitionSessionId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Session joining observations for the same physical phone."
+        },
+        "acquiredAt": {
+          "type": "timestamp text",
+          "required": true,
+          "nullable": true,
+          "description": "Actual supplied acquisition time; do not substitute preview load time."
+        },
+        "standardIdentity": {
+          "type": "record: source ID, PDF hash, applicable clause anchors",
+          "required": true,
+          "nullable": false,
+          "description": "Declared upstream standard context; semantic equivalence still needs a verified mapping."
+        },
+        "hardware": {
+          "type": "list of supplied-observation records",
+          "required": true,
+          "nullable": false,
+          "description": "Model, installed capacity and optional published CPU/GPU/chip context; each field retains origin."
+        },
+        "functionalTests": {
+          "type": "list of supplied-observation records",
+          "required": true,
+          "nullable": false,
+          "description": "Named observations such as powersOn, displayIlluminates, charger connection or computer detection; no cosmetic judgments."
+        },
+        "originalPayload": {
+          "type": "immutable artifact reference",
+          "required": true,
+          "nullable": false,
+          "description": "Original payload kept separately from its English interpretation."
+        },
+        "payloadHash": {
+          "type": "SHA-256 text",
+          "required": true,
+          "nullable": false,
+          "description": "Identity of the received payload, not a fabricated run receipt."
+        },
+        "synthetic": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "True for prepared mock inputs; remains visible in records and reports."
+        }
+      }
+    },
+    "state.supplied-observation": {
+      "name": "Attributable upstream observation",
+      "summary": "A hardware value or functional observation with its own meaning and origin.",
+      "contract": "Known positive, known negative, unknown and not-provided are distinct. Preserve explicit units and procedure context. Published specifications are not unit readings or health measurements.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "references": [
+        "state.device",
+        "state.upstream-context"
+      ],
+      "fields": {
+        "observationId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Stable observation identity within the source revision."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Phone identity."
+        },
+        "recordId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Owning received record."
+        },
+        "key": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Explicit field or test name."
+        },
+        "section": {
+          "type": "enum: hardware | functional",
+          "required": true,
+          "nullable": false,
+          "description": "Keeps parameters separate from functional tests."
+        },
+        "status": {
+          "type": "enum: known | unknown | not-provided",
+          "required": true,
+          "nullable": false,
+          "description": "Presence/knowledge state. A known boolean false is a known negative, not missing."
+        },
+        "value": {
+          "type": "bool | integer | text | null",
+          "required": true,
+          "nullable": true,
+          "description": "Supplied typed value; null when absent or unknown."
+        },
+        "unit": {
+          "type": "text",
+          "required": true,
+          "nullable": true,
+          "description": "Explicit original unit where applicable; no silent GB/GiB or physical-size conversion."
+        },
+        "origin": {
+          "type": "enum: published-model-specification | unit-reading | functional-test | human-observation | simulated-upstream",
+          "required": true,
+          "nullable": false,
+          "description": "Attributable acquisition category."
+        },
+        "procedure": {
+          "type": "text",
+          "required": true,
+          "nullable": true,
+          "description": "Test method or acquisition context when supplied."
+        },
+        "sourceReference": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Field-level source or pinned public model-profile reference."
+        },
+        "unitMeasurement": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "False for published CPU/GPU specifications and authored fixture observations."
+        }
+      }
+    },
+    "state.photo-evidence": {
+      "name": "Phone photo evidence",
+      "summary": "Original files, view labels and evidence revision for the selected phone.",
+      "contract": "Upload or replacement is distinct from requesting a photo. Retain original images and separate annotations; replacing a view invalidates only findings that depend on it and their dependent approvals.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "references": [
+        "state.device"
+      ],
+      "fields": {
+        "evidenceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated evidence identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Associated phone identity."
+        },
+        "evidenceRevision": {
+          "type": "integer revision",
+          "required": true,
+          "nullable": false,
+          "description": "Immutable evidence-set revision."
+        },
+        "view": {
+          "type": "enum: front | back | edges | lit-screen | detail",
+          "required": true,
+          "nullable": false,
+          "description": "Authored capture labels; they do not claim a supplier-mandated photo count."
+        },
+        "originalFile": {
+          "type": "immutable image artifact reference",
+          "required": true,
+          "nullable": false,
+          "description": "Actual accepted image, separate from overlays and standard illustrations."
+        },
+        "contentHash": {
+          "type": "SHA-256 text",
+          "required": true,
+          "nullable": false,
+          "description": "Hash of original file bytes when persisted."
+        },
+        "mimeType": {
+          "type": "enum: image/jpeg | image/png | image/webp",
+          "required": true,
+          "nullable": false,
+          "description": "Accepted preview image formats; an authored interface constraint."
+        },
+        "uploadedBy": {
+          "type": "trusted actor identity",
+          "required": true,
+          "nullable": false,
+          "description": "Actor who supplied the file; not inferred from an editable display name."
+        },
+        "uploadedAt": {
+          "type": "timestamp text",
+          "required": true,
+          "nullable": false,
+          "description": "Actual upload time."
+        },
+        "captureSource": {
+          "type": "text",
+          "required": true,
+          "nullable": true,
+          "description": "Capture/import source when supplied."
+        },
+        "evidenceKind": {
+          "type": "enum: phone-photo | standard-illustration | authored-placeholder",
+          "required": true,
+          "nullable": false,
+          "description": "Source examples and local drawings never count as photos of a real inspected phone."
+        },
+        "annotations": {
+          "type": "list of record: geometry, coordinate convention, note, author",
+          "required": true,
+          "nullable": false,
+          "description": "Non-destructive image feedback and source association.",
+          "default": []
+        }
+      },
+      "captureProposal": [
+        "Front",
+        "Back",
+        "Edges",
+        "Lit screen when applicable and available"
+      ]
+    },
+    "state.appearance-candidate": {
+      "name": "Appearance candidate",
+      "summary": "A proposed per-phone appearance assessment on an explicit current basis.",
+      "contract": "Candidates are proposals. Store findings, source clauses and unsupported dependencies; never present a prefilled sample as a model run or final human result.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.ecoatm-lcd",
+        "source.ecoatm-mechanical"
+      ],
+      "references": [
+        "state.device",
+        "state.upstream-context",
+        "state.photo-evidence",
+        "state.appearance-finding"
+      ],
+      "fields": {
+        "candidateId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated candidate identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Assessed phone."
+        },
+        "basis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Exact basis shared with dependent findings, review and approval; candidateId identifies this candidate."
+        },
+        "findingIds": {
+          "type": "list of text",
+          "required": true,
+          "nullable": false,
+          "description": "Per-area appearance finding identities."
+        },
+        "appearanceSummary": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Proposed appearance-only summary, not full diagnostic or full RPG grade."
+        },
+        "status": {
+          "type": "enum: proposed | incomplete | stale",
+          "required": true,
+          "nullable": false,
+          "description": "No candidate state is a final human approval."
+        },
+        "runReference": {
+          "type": "real model-run reference or null",
+          "required": true,
+          "nullable": true,
+          "description": "Null for authored sample candidates.",
+          "default": null
+        }
+      }
+    },
+    "state.appearance-finding": {
+      "name": "Per-area appearance finding",
+      "summary": "Observation, uncertainty, relevant criteria and evidence for one area.",
+      "contract": "Assess visible display/glass, back cover, edges/housing, bend, buttons and lens appearance within the applicable clause. Visual defect presence is separate from an ecoATM acceptable/unacceptable conclusion.",
+      "sourceRefs": [
+        "source.ecoatm-lcd",
+        "source.ecoatm-mechanical",
+        "source.design-contract"
+      ],
+      "references": [
+        "state.device",
+        "state.appearance-candidate",
+        "state.photo-evidence",
+        "state.supplied-observation"
+      ],
+      "fields": {
+        "findingId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Stable finding identity."
+        },
+        "candidateId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Owning appearance proposal."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Phone identity."
+        },
+        "area": {
+          "type": "enum: display-glass | back-cover | frame-housing | bend | buttons | camera-cover | lit-screen",
+          "required": true,
+          "nullable": false,
+          "description": "Appearance area; scope expands only through a requirements change."
+        },
+        "observation": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Located, evidence-backed visible observation, or an explicit uncertainty description."
+        },
+        "visibleCondition": {
+          "type": "enum: no-visible-defect | visible-defect | unknown",
+          "required": true,
+          "nullable": false,
+          "description": "A visible mark need not imply a supplier rejection."
+        },
+        "criterionOutcome": {
+          "type": "enum: supported-acceptable | supported-unacceptable | unknown | not-applicable",
+          "required": true,
+          "nullable": false,
+          "description": "Clause-specific candidate interpretation with prerequisites and exceptions."
+        },
+        "evidenceReferences": {
+          "type": "list of record: evidence ID, revision, region",
+          "required": true,
+          "nullable": false,
+          "description": "Exact images and optional locations supporting the observation."
+        },
+        "sourceClauses": {
+          "type": "list of source clause anchors",
+          "required": true,
+          "nullable": false,
+          "description": "Applicable pinned supplier text; no invented threshold."
+        },
+        "upstreamDependencies": {
+          "type": "list of supplied observation identities",
+          "required": true,
+          "nullable": false,
+          "description": "Only functional facts actually used by this finding."
+        },
+        "requiredPhysicalEvidence": {
+          "type": "list of attributable record references",
+          "required": true,
+          "nullable": false,
+          "description": "Calibrated Pinky Tool or SIM-tool observations where required; empty does not imply a physical test passed."
+        },
+        "unresolvedReason": {
+          "type": "text",
+          "required": true,
+          "nullable": true,
+          "description": "Missing view, unclear photo, absent physical check or unknown prerequisite."
+        },
+        "current": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "False after a relevant basis dependency changes."
+        }
+      }
+    },
+    "state.evidence-gaps": {
+      "name": "Missing evidence and requests",
+      "summary": "Track what is missing for an affected finding.",
+      "contract": "A saved request records a needed view or physical observation. It never creates a photo, resolves its own gap or establishes a supported finding.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.appearance-scope"
+      ],
+      "references": [
+        "state.device",
+        "state.appearance-finding",
+        "state.photo-evidence"
+      ],
+      "fields": {
+        "requestId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated request identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Phone identity."
+        },
+        "affectedFindingIds": {
+          "type": "list of text",
+          "required": true,
+          "nullable": false,
+          "description": "Only affected current findings or anticipated areas."
+        },
+        "requiredEvidence": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Specific missing/unclear view or attributable physical observation."
+        },
+        "requestedBy": {
+          "type": "trusted actor identity",
+          "required": true,
+          "nullable": false,
+          "description": "Inspector or Senior reviewer requesting evidence."
+        },
+        "requestedAt": {
+          "type": "timestamp text",
+          "required": true,
+          "nullable": false,
+          "description": "Request time."
+        },
+        "note": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Additional request explanation.",
+          "default": ""
+        },
+        "status": {
+          "type": "enum: awaiting-evidence | evidence-received | resolved",
+          "required": true,
+          "nullable": false,
+          "description": "Received evidence still requires assessment before the gap can resolve."
+        },
+        "receivedEvidenceIds": {
+          "type": "list of text",
+          "required": true,
+          "nullable": false,
+          "description": "Actual later supplied evidence; never populated by request alone.",
+          "default": []
+        }
+      }
+    },
+    "state.review-decision": {
+      "name": "Human review decision",
+      "summary": "One Senior reviewer decision for every required appearance area.",
+      "contract": "Save current-basis area decisions, revised finding text where needed, a non-empty note and an appearance summary. Preserve earlier reviews. A saved review does not itself finalize the phone.",
+      "sourceRefs": [
+        "source.opening",
+        "source.design-contract"
+      ],
+      "references": [
+        "state.device",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.photo-evidence",
+        "state.upstream-context",
+        "state.final-approval"
+      ],
+      "fields": {
+        "reviewId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated immutable review identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Reviewed phone."
+        },
+        "reviewerId": {
+          "type": "trusted Senior reviewer identity",
+          "required": true,
+          "nullable": false,
+          "description": "Authenticated human account."
+        },
+        "candidateId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Reviewed proposal identity."
+        },
+        "basis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Current basis reviewed by this person."
+        },
+        "decisions": {
+          "type": "list of record: finding ID, area, decision accept/revise, revised text, evidence references",
+          "required": true,
+          "nullable": false,
+          "description": "One decision per required area; revised text is required when decision is revise."
+        },
+        "note": {
+          "type": "non-empty text",
+          "required": true,
+          "nullable": false,
+          "description": "Required reviewer rationale."
+        },
+        "appearanceOutcome": {
+          "type": "non-empty text",
+          "required": true,
+          "nullable": false,
+          "description": "Human-reviewed appearance summary."
+        },
+        "reviewedAt": {
+          "type": "timestamp text",
+          "required": true,
+          "nullable": false,
+          "description": "Actual review submission time."
+        },
+        "current": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "Derived freshness; prior reviews remain audit history."
+        },
+        "finalApproval": {
+          "type": "approval reference or null",
+          "required": true,
+          "nullable": true,
+          "description": "Separate explicit approval record, not auto-filled when a review is saved.",
+          "default": null
+        },
+        "authorityEvidence": {
+          "type": "record: actorId, decisionRole, deviceAccessReference, authorizationTime",
+          "required": true,
+          "nullable": false,
+          "description": "Retained trusted authority evidence for this original decision; historical role evidence never grants current operation access."
+        }
+      }
+    },
+    "state.final-approval": {
+      "name": "Explicit human final approval",
+      "summary": "Separate approval of a saved supported current review.",
+      "contract": "Only the authenticated Senior reviewer may approve. Required findings must be resolved and supported on the current basis; old approval remains historical after relevant input changes.",
+      "sourceRefs": [
+        "source.opening",
+        "source.design-contract"
+      ],
+      "references": [
+        "state.device",
+        "state.review-decision",
+        "state.appearance-candidate",
+        "state.photo-evidence",
+        "state.upstream-context"
+      ],
+      "fields": {
+        "approvalId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated immutable approval identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Approved phone."
+        },
+        "reviewId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Saved current review being approved."
+        },
+        "approvedBy": {
+          "type": "trusted Senior reviewer identity",
+          "required": true,
+          "nullable": false,
+          "description": "Approving human account."
+        },
+        "approvedAt": {
+          "type": "timestamp text",
+          "required": true,
+          "nullable": false,
+          "description": "Actual explicit approval time."
+        },
+        "basis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Exact approved basis."
+        },
+        "current": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "Derived validity for the current phone inputs."
+        },
+        "authorityEvidence": {
+          "type": "record: actorId, decisionRole, deviceAccessReference, authorizationTime",
+          "required": true,
+          "nullable": false,
+          "description": "Retained trusted authority evidence for this original decision; historical role evidence never grants current operation access."
+        }
+      }
+    },
+    "state.appearance-report": {
+      "name": "Final appearance result",
+      "summary": "Human-approved appearance section and separate supplied upstream summary.",
+      "contract": "This is the per-phone result represented in the S1 detail view, not a later batch/report/delivery subsystem. Retain upstream attribution and unknown values; suppress a stale result as the current approved result.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.appearance-scope"
+      ],
+      "references": [
+        "state.device",
+        "state.appearance-finding",
+        "state.review-decision",
+        "state.final-approval",
+        "state.upstream-context"
+      ],
+      "fields": {
+        "resultId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated per-phone result identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Phone identity."
+        },
+        "appearanceFindings": {
+          "type": "list of reviewed supported appearance findings",
+          "required": true,
+          "nullable": false,
+          "description": "Area decisions with evidence and criterion references."
+        },
+        "humanDecision": {
+          "type": "record: review ID, approval ID, reviewer, summary, note, time",
+          "required": true,
+          "nullable": false,
+          "description": "Explicit approved human result."
+        },
+        "upstreamSummary": {
+          "type": "read-only supplied hardware/functional records",
+          "required": true,
+          "nullable": false,
+          "description": "Separately labeled upstream facts with origin, units, unknown and synthetic markers."
+        },
+        "basis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Current result basis."
+        },
+        "current": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "False after relevant input changes; history remains retained."
+        },
+        "fullRpgGrade": {
+          "type": "null",
+          "required": true,
+          "nullable": true,
+          "description": "Unavailable in this appearance-only S1 contract.",
+          "default": null
+        }
+      }
+    },
+    "state.audit-history": {
+      "name": "Per-phone evidence and decision history",
+      "summary": "Retain attributable versions and operation outcomes.",
+      "contract": "Append changes instead of overwriting evidence, upstream revisions, reviews and approvals. Past records do not authorize the current result.",
+      "sourceRefs": [
+        "source.design-contract",
+        "source.appearance-scope"
+      ],
+      "references": [
+        "state.device",
+        "state.upstream-context",
+        "state.photo-evidence",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report"
+      ],
+      "fields": {
+        "eventId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Automatically allocated immutable event identity."
+        },
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Affected phone."
+        },
+        "operation": {
+          "type": "declared command identity",
+          "required": true,
+          "nullable": false,
+          "description": "Semantic operation that produced the event."
+        },
+        "actorId": {
+          "type": "trusted actor identity",
+          "required": true,
+          "nullable": false,
+          "description": "Actual actor or integration identity."
+        },
+        "occurredAt": {
+          "type": "timestamp text",
+          "required": true,
+          "nullable": false,
+          "description": "Actual operation time."
+        },
+        "objectReferences": {
+          "type": "list of text",
+          "required": true,
+          "nullable": false,
+          "description": "Affected persistent record identities."
+        },
+        "priorBasis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId or null",
+          "required": true,
+          "nullable": true,
+          "description": "Retained prior basis when a relevant input changes."
+        },
+        "currentBasis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Resulting basis; candidateId is null before an assessment exists."
+        },
+        "effectSummary": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Attributable change description; not hidden reasoning or a fabricated execution receipt."
+        }
+      }
+    }
+  },
+  "commands": {
+    "command.receive-upstream": {
+      "name": "Receive upstream results",
+      "summary": "Accept an attributable record from the existing diagnostic agent.",
+      "contract": "Validate phone identity, session, typed observations and provenance; preserve the original source and prior revisions. A revised relevant prerequisite makes dependent judgments stale.",
+      "sourceRefs": [
+        "external.upstream-agent",
+        "source.upstream-fixture",
+        "source.design-contract"
+      ],
+      "actors": [
+        "external.upstream-agent"
+      ],
+      "reads": [
+        "state.device",
+        "state.upstream-context",
+        "state.supplied-observation",
+        "state.appearance-finding"
+      ],
+      "writes": [
+        "state.device",
+        "state.upstream-context",
+        "state.supplied-observation",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "inputs": {
+        "upstreamRecord": {
+          "type": "record conforming to the stated handoff contract",
+          "required": true,
+          "nullable": false,
+          "description": "Original device, session, revision, hardware, tests and provenance."
+        },
+        "expectedRevision": {
+          "type": "text or null",
+          "required": true,
+          "nullable": true,
+          "description": "Revision being replaced when this is an attributable correction."
+        }
+      },
+      "preconditions": [
+        "Trusted integration identity is authorized for the handoff.",
+        "Device, record and session resolve consistently.",
+        "Types, knowledge states and units are explicit; vendor cosmetic judgments are excluded.",
+        "A relevant revision of an already approved phone requires a governed reopen before replacing its current approved basis."
+      ],
+      "effects": [
+        "Allocate a local device identity when needed and retain the upstream identity.",
+        "An identical device/record/revision/payload-hash replay returns the existing record and preserves state without duplicate history.",
+        "For a new attributable revision, append the immutable source revision and field-level observations.",
+        "Invalidate only findings that depend on changed facts, and their dependent review/approval/current result.",
+        "Retain earlier records in phone history."
+      ],
+      "errors": [
+        {
+          "code": "ROLE_NOT_ALLOWED",
+          "when": "The trusted integration identity is not authorized to supply this phone record."
+        },
+        {
+          "code": "UPSTREAM_IDENTITY_MISMATCH",
+          "when": "Record, session and phone do not identify the same device."
+        },
+        {
+          "code": "UPSTREAM_CONTRACT_INVALID",
+          "when": "Required identity, value state, provenance or explicit typed meaning is absent."
+        },
+        {
+          "code": "UPSTREAM_REVISION_CONFLICT",
+          "when": "The same device/record/revision carries different payload bytes or hash; reject without overwriting the retained source."
+        },
+        {
+          "code": "STALE_UPSTREAM_REVISION",
+          "when": "The correction does not replace the expected current record."
+        },
+        {
+          "code": "GOVERNED_REOPEN_REQUIRED",
+          "when": "A relevant new revision would replace an approved basis without a governed reopen."
+        }
+      ],
+      "replayPolicy": {
+        "origin": "authored AI proposal",
+        "identicalIdentityAndHash": "Return existing; business state and history unchanged.",
+        "sameRevisionDifferentHash": "Reject with UPSTREAM_REVISION_CONFLICT; retain existing source bytes."
+      },
+      "previewGap": "No live upstream intake, revision-conflict detection or governed reopen is implemented in this local prototype.",
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "external.upstream-agent"
+        ],
+        "access": "Explicit phone, source or batch access appropriate to this operation; frontend account selection grants no authority."
+      },
+      "transitionGuarantees": {
+        "atomic": true,
+        "deniedPreservesState": true,
+        "retainPriorRecords": true,
+        "success": "Commit only the complete validated effects declared by this command; preserve all prior immutable records."
+      }
+    },
+    "command.upload-photos": {
+      "name": "Upload saved photos",
+      "summary": "Attach or replace an original image for the selected phone.",
+      "contract": "Accept actual supported image bytes, keep source/author/revision and invalidate dependent judgments. Uploading a file does not execute appearance analysis or create an inspection finding.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector"
+      ],
+      "reads": [
+        "state.device",
+        "state.photo-evidence",
+        "state.appearance-finding",
+        "state.evidence-gaps"
+      ],
+      "writes": [
+        "state.device",
+        "state.photo-evidence",
+        "state.evidence-gaps",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        },
+        "view": {
+          "type": "enum: front | back | edges | lit-screen | detail",
+          "required": true,
+          "nullable": false,
+          "description": "Declared view label."
+        },
+        "image": {
+          "type": "actual JPEG/PNG/WebP file",
+          "required": true,
+          "nullable": false,
+          "description": "Original file bytes with source metadata."
+        },
+        "expectedEvidenceRevision": {
+          "type": "integer revision",
+          "required": true,
+          "nullable": false,
+          "description": "Evidence collection the actor intends to update."
+        }
+      },
+      "preconditions": [
+        "Trusted Inspector role and phone access are authorized.",
+        "The file is a decodable supported image and the phone identity matches.",
+        "The expected evidence revision is current.",
+        "Replacing an already approved phone basis requires a governed reopen before uploading the relevant replacement."
+      ],
+      "effects": [
+        "Append the new image and advance evidence revision.",
+        "A matching request may become evidence-received, but remains unresolved until assessment supports the finding.",
+        "Mark dependent appearance claims and current review/approval stale while retaining unrelated supported observations.",
+        "Retain the previous file and review history."
+      ],
+      "errors": [
+        {
+          "code": "ROLE_NOT_ALLOWED",
+          "when": "The trusted actor is not an authorized Inspector."
+        },
+        {
+          "code": "PHOTO_INVALID",
+          "when": "The file is unsupported, undecodable or violates the declared upload limit."
+        },
+        {
+          "code": "STALE_EVIDENCE_REVISION",
+          "when": "The photo would overwrite a newer evidence basis."
+        },
+        {
+          "code": "GOVERNED_REOPEN_REQUIRED",
+          "when": "A relevant replacement would change an approved phone basis without a governed reopen."
+        }
+      ],
+      "previewGap": "The local preview uses object URLs and no persistent immutable file store. It disables photo replacement after approval; an intended new evidence revision would require a governed reopen path.",
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector"
+        ],
+        "access": "Explicit phone, source or batch access appropriate to this operation; frontend account selection grants no authority."
+      },
+      "transitionGuarantees": {
+        "atomic": true,
+        "deniedPreservesState": true,
+        "retainPriorRecords": true,
+        "success": "Commit only the complete validated effects declared by this command; preserve all prior immutable records."
+      }
+    },
+    "command.inspect-appearance": {
+      "name": "Inspect appearance",
+      "summary": "Propose per-area observations from current phone photos and relevant context.",
+      "contract": "Use source-backed visual criteria and attributable prerequisites. Preserve unknown findings and evidence gaps; do not generate functional observations, unsupported measurements or final human approval.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.ecoatm-lcd",
+        "source.ecoatm-mechanical"
+      ],
+      "actors": [
+        "role.phone-inspector"
+      ],
+      "reads": [
+        "state.device",
+        "state.upstream-context",
+        "state.supplied-observation",
+        "state.photo-evidence",
+        "state.appearance-candidate",
+        "state.review-decision",
+        "state.final-approval",
+        "source.ecoatm-lcd",
+        "source.ecoatm-mechanical",
+        "source.ecoatm-power"
+      ],
+      "writes": [
+        "state.device",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.evidence-gaps",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        },
+        "expectedBasis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Exact intended inspection basis; candidateId is null before creating a new candidate."
+        }
+      },
+      "preconditions": [
+        "Trusted Inspector role is authorized.",
+        "At least one actual attributable phone photo is available for the requested area.",
+        "Every positive or negative claim has its required current visual/physical/upstream evidence.",
+        "Replacing the candidate of an already approved phone requires a governed reopen."
+      ],
+      "effects": [
+        "Store one proposed candidate and located per-area findings.",
+        "A new candidate supersedes the previous current candidate and makes its dependent prior review, approval and result historical/stale; retain their original records.",
+        "Keep unsupported dependent conclusions unknown and identify precisely needed evidence.",
+        "Keep supplied hardware and functional records unchanged.",
+        "Do not create a new human review, approval or final result."
+      ],
+      "errors": [
+        {
+          "code": "ROLE_NOT_ALLOWED",
+          "when": "The trusted actor is not authorized to inspect this phone."
+        },
+        {
+          "code": "PHOTO_EVIDENCE_REQUIRED",
+          "when": "No actual phone image supports the requested inspection."
+        },
+        {
+          "code": "STALE_BASIS",
+          "when": "The requested phone basis changed before the proposal can be recorded."
+        },
+        {
+          "code": "GOVERNED_REOPEN_REQUIRED",
+          "when": "The operation would replace an approved candidate without a governed reopen."
+        }
+      ],
+      "previewGap": "There is no model invocation or inspection control in the current local prototype; visible initial findings are explicitly authored samples.",
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector"
+        ],
+        "access": "Explicit phone, source or batch access appropriate to this operation; frontend account selection grants no authority."
+      },
+      "transitionGuarantees": {
+        "atomic": true,
+        "deniedPreservesState": true,
+        "retainPriorRecords": true,
+        "success": "Commit only the complete validated effects declared by this command; preserve all prior immutable records."
+      }
+    },
+    "command.request-photo": {
+      "name": "Ask for another photo",
+      "summary": "Record a targeted evidence request.",
+      "contract": "A request has no photo bytes and cannot resolve a finding. Keep affected findings unknown; unrelated supported findings remain available.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.device",
+        "state.evidence-gaps",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.final-approval"
+      ],
+      "writes": [
+        "state.device",
+        "state.evidence-gaps",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        },
+        "requiredView": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Specific missing or unclear view."
+        },
+        "affectedFindingIds": {
+          "type": "list of text",
+          "required": true,
+          "nullable": false,
+          "description": "Findings whose support is inadequate."
+        },
+        "rejectExistingSupport": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "True only when this request explicitly rejects the existing support for the listed findings.",
+          "default": false
+        },
+        "note": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Optional explanation.",
+          "default": ""
+        }
+      },
+      "preconditions": [
+        "Trusted Inspector or Senior reviewer has access to the selected phone.",
+        "The request identifies the affected evidence need.",
+        "Rejecting existing support for an approved phone requires a governed reopen; merely requesting an optional extra view does not replace its approved basis."
+      ],
+      "effects": [
+        "Append an awaiting-evidence request without inserting a photo or advancing photo evidence revision.",
+        "Missing findings remain unknown; if existing support is explicitly rejected, invalidate only the listed dependent findings, mark the dependent current candidate incomplete/stale and invalidate its dependent review/approval/current result.",
+        "An optional extra-photo request alone does not erase already supported observations.",
+        "Preserve original images and unrelated supported observations."
+      ],
+      "errors": [
+        {
+          "code": "ROLE_NOT_ALLOWED",
+          "when": "The trusted actor cannot request evidence."
+        },
+        {
+          "code": "EVIDENCE_REQUEST_INVALID",
+          "when": "The requested view or affected phone context is missing."
+        },
+        {
+          "code": "GOVERNED_REOPEN_REQUIRED",
+          "when": "The request rejects support for an approved basis without a governed reopen."
+        }
+      ],
+      "previewGap": "The local request handler currently advances its sample evidence revision via invalidateView. This target contract does not treat a request as a new uploaded image or photo revision.",
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "access": "Explicit phone, source or batch access appropriate to this operation; frontend account selection grants no authority."
+      },
+      "transitionGuarantees": {
+        "atomic": true,
+        "deniedPreservesState": true,
+        "retainPriorRecords": true,
+        "success": "Commit only the complete validated effects declared by this command; preserve all prior immutable records."
+      }
+    },
+    "command.review-candidate": {
+      "name": "Review appearance candidate",
+      "summary": "Save one human decision for every required area.",
+      "contract": "One Senior reviewer accepts or revises supported findings, adds a required note and appearance outcome, and saves the current-basis review. A revision needs its own text and evidence; no vote can manufacture missing evidence.",
+      "sourceRefs": [
+        "source.opening",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.device",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.photo-evidence",
+        "state.upstream-context",
+        "state.evidence-gaps",
+        "state.review-decision",
+        "state.final-approval",
+        "source.ecoatm"
+      ],
+      "writes": [
+        "state.device",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        },
+        "candidateId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Current proposal identity."
+        },
+        "expectedBasis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "Basis actually reviewed."
+        },
+        "decisions": {
+          "type": "list of record: finding ID, accept/revise, revised text, supporting evidence",
+          "required": true,
+          "nullable": false,
+          "description": "Complete per-area decisions; revised text required for revise."
+        },
+        "note": {
+          "type": "non-empty text",
+          "required": true,
+          "nullable": false,
+          "description": "Required reviewer rationale."
+        },
+        "appearanceOutcome": {
+          "type": "non-empty text",
+          "required": true,
+          "nullable": false,
+          "description": "Human appearance summary."
+        }
+      },
+      "preconditions": [
+        "Trusted Senior reviewer role is authorized.",
+        "The candidate and required evidence are current and supported.",
+        "Every required area has a decision, each revision has text/evidence, and note/summary are non-empty.",
+        "Revising an already approved phone requires a governed reopen before a replacement review can be submitted."
+      ],
+      "effects": [
+        "Append an immutable review with actor, basis, area decisions, note and time.",
+        "Supersede the previous current review, mark its dependent current approval/result historical or stale, and preserve every original record.",
+        "Make explicit final approval available for the replacement review without performing it."
+      ],
+      "errors": [
+        {
+          "code": "ROLE_NOT_ALLOWED",
+          "when": "An Inspector or another unauthorized actor attempts review."
+        },
+        {
+          "code": "REVIEW_INCOMPLETE",
+          "when": "An area, revised text, required note or appearance summary is missing."
+        },
+        {
+          "code": "EVIDENCE_UNRESOLVED",
+          "when": "A required conclusion lacks support."
+        },
+        {
+          "code": "STALE_BASIS",
+          "when": "The review refers to an outdated candidate or evidence basis."
+        },
+        {
+          "code": "GOVERNED_REOPEN_REQUIRED",
+          "when": "A replacement review would revise an approved phone without a governed reopen."
+        }
+      ],
+      "previewGap": "The current prototype permits editing a saved unapproved review and disables editing after approval; it does not implement a governed reopen or trusted persistent supersession.",
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.senior-reviewer"
+        ],
+        "access": "Explicit phone, source or batch access appropriate to this operation; frontend account selection grants no authority."
+      },
+      "transitionGuarantees": {
+        "atomic": true,
+        "deniedPreservesState": true,
+        "retainPriorRecords": true,
+        "success": "Commit only the complete validated effects declared by this command; preserve all prior immutable records."
+      }
+    },
+    "command.final-approve": {
+      "name": "Give human final approval",
+      "summary": "Explicitly approve the saved supported current appearance review.",
+      "contract": "Only an authenticated Senior reviewer can finalize. Verify the phone, current candidate and review basis, resolved evidence and attribution; the recorded upstream summary remains separate.",
+      "sourceRefs": [
+        "source.opening",
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.device",
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.review-decision",
+        "state.photo-evidence",
+        "state.evidence-gaps",
+        "state.upstream-context",
+        "source.ecoatm"
+      ],
+      "writes": [
+        "state.device",
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        },
+        "reviewId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Saved review explicitly being approved."
+        },
+        "expectedBasis": {
+          "type": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId",
+          "required": true,
+          "nullable": false,
+          "description": "The supported basis the human intends to approve."
+        }
+      },
+      "preconditions": [
+        "Trusted Senior reviewer identity is authorized.",
+        "A complete saved human review exists for the exact current phone basis.",
+        "All required appearance findings and physical/functional prerequisites are supported; no required evidence gap remains."
+      ],
+      "effects": [
+        "Append an explicit approval and current per-phone appearance result atomically.",
+        "Record reviewer, note, source/evidence basis and approval time.",
+        "Keep upstream results in a separately attributed section; full RPG remains unavailable.",
+        "Retain prior decisions and never retroactively approve changed evidence."
+      ],
+      "errors": [
+        {
+          "code": "ROLE_NOT_ALLOWED",
+          "when": "The actor is not an authenticated Senior reviewer."
+        },
+        {
+          "code": "REVIEW_REQUIRED",
+          "when": "No complete current review has been saved."
+        },
+        {
+          "code": "EVIDENCE_UNRESOLVED",
+          "when": "Required findings or prerequisites remain unsupported."
+        },
+        {
+          "code": "STALE_BASIS",
+          "when": "A relevant input changed after review."
+        },
+        {
+          "code": "ALREADY_APPROVED",
+          "when": "The same approval is submitted again; no duplicate final record may be appended."
+        }
+      ],
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.senior-reviewer"
+        ],
+        "access": "Explicit phone, source or batch access appropriate to this operation; frontend account selection grants no authority."
+      },
+      "transitionGuarantees": {
+        "atomic": true,
+        "deniedPreservesState": true,
+        "retainPriorRecords": true,
+        "success": "Commit only the complete validated effects declared by this command; preserve all prior immutable records."
+      }
+    }
+  },
+  "queries": {
+    "query.device.board": {
+      "name": "View phones",
+      "summary": "Browse supplied iPhones and their current inspection status.",
+      "contract": "Read-only phone list with explicit access, search, status filter, projection and stable ordering. Preview role selection is not production row authorization.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.device",
+        "state.photo-evidence",
+        "state.review-decision",
+        "state.final-approval"
+      ],
+      "inputs": {
+        "search": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Search visible phone identity or model.",
+          "default": ""
+        },
+        "status": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Declared status filter; all means no status restriction.",
+          "default": "all"
+        }
+      },
+      "projection": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Visible phone identity."
+        },
+        "model": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Supplied model."
+        },
+        "storage": {
+          "type": "record: value, unit, origin",
+          "required": true,
+          "nullable": false,
+          "description": "Installed unit capacity, not free space or RAM."
+        },
+        "photoCount": {
+          "type": "integer count",
+          "required": true,
+          "nullable": false,
+          "description": "Actual linked evidence count; illustrations are labeled separately."
+        },
+        "status": {
+          "type": "derived status",
+          "required": true,
+          "nullable": false,
+          "description": "Current supported workflow status."
+        }
+      },
+      "resultType": "list of phone summary records",
+      "visibility": [
+        "Only phones granted to the trusted actor.",
+        "Apply search and status filters after access policy."
+      ],
+      "orderBy": [
+        "deviceId ascending"
+      ],
+      "pure": true,
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Only phones granted to the trusted actor.",
+          "Apply search and status filters after access policy."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    },
+    "query.device.context": {
+      "name": "View supplied context",
+      "summary": "Inspect read-only hardware parameters and functional observations.",
+      "contract": "Display source record/session/revision, original field meaning, units, known state and origin. Never convert a generic pass into an ecoATM outcome.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.device",
+        "state.upstream-context",
+        "state.supplied-observation"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        }
+      },
+      "projection": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Selected phone."
+        },
+        "upstreamRecord": {
+          "type": "identity/session/revision record",
+          "required": true,
+          "nullable": false,
+          "description": "Original provenance."
+        },
+        "hardware": {
+          "type": "list of attributable parameter records",
+          "required": true,
+          "nullable": false,
+          "description": "Unit parameters separated from published specifications."
+        },
+        "functionalTests": {
+          "type": "list of attributable test records",
+          "required": true,
+          "nullable": false,
+          "description": "Preserve known negative, unknown and not-provided results."
+        },
+        "synthetic": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "Visible synthetic-input marker."
+        }
+      },
+      "resultType": "zero or one supplied-context record",
+      "visibility": [
+        "Require phone access for the trusted role.",
+        "Returned fields are read-only in appearance operations."
+      ],
+      "orderBy": [
+        "Current attributable revision only"
+      ],
+      "pure": true,
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Require phone access for the trusted role.",
+          "Returned fields are read-only in appearance operations."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    },
+    "query.device.evidence": {
+      "name": "View photos and requests",
+      "summary": "Inspect current photos and outstanding evidence needs.",
+      "contract": "Requests and received files are different records. Old files remain history; standard drawings and placeholders retain their source labels.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.device",
+        "state.photo-evidence",
+        "state.evidence-gaps"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        }
+      },
+      "projection": {
+        "evidenceRevision": {
+          "type": "integer revision",
+          "required": true,
+          "nullable": false,
+          "description": "Current set revision."
+        },
+        "images": {
+          "type": "list of image metadata and immutable references",
+          "required": true,
+          "nullable": false,
+          "description": "View, author, source, file identity and evidence kind."
+        },
+        "requests": {
+          "type": "list of evidence request records",
+          "required": true,
+          "nullable": false,
+          "description": "Awaiting/received/resolved status without substituting a request for an image."
+        }
+      },
+      "resultType": "zero or one evidence-workspace record",
+      "visibility": [
+        "Require phone access.",
+        "Return current evidence separately from retained replaced evidence."
+      ],
+      "orderBy": [
+        "Declared view order",
+        "Request time ascending"
+      ],
+      "pure": true,
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Require phone access.",
+          "Return current evidence separately from retained replaced evidence."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    },
+    "query.appearance.current": {
+      "name": "View appearance findings",
+      "summary": "Read current per-area proposals and unresolved dependencies.",
+      "contract": "Keep visible condition, criterion interpretation, support and uncertainty distinct. An authored sample candidate remains labeled as a sample.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.appearance-candidate",
+        "state.appearance-finding",
+        "state.evidence-gaps"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        }
+      },
+      "projection": {
+        "candidateId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "Current proposal."
+        },
+        "basis": {
+          "type": "basis record",
+          "required": true,
+          "nullable": false,
+          "description": "Exact supporting input identity."
+        },
+        "findings": {
+          "type": "list of appearance-finding records",
+          "required": true,
+          "nullable": false,
+          "description": "Per-area observation, criterion outcome, evidence/source references and unresolved reason."
+        },
+        "proposedOutcome": {
+          "type": "text or null",
+          "required": true,
+          "nullable": true,
+          "description": "Appearance-only proposal; never final approval."
+        }
+      },
+      "resultType": "zero or one current appearance candidate",
+      "visibility": [
+        "Require phone access.",
+        "Stale or unsupported findings must display their uncertainty and cannot appear as current supported conclusions."
+      ],
+      "orderBy": [
+        "Declared appearance area order"
+      ],
+      "pure": true,
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Require phone access.",
+          "Stale or unsupported findings must display their uncertainty and cannot appear as current supported conclusions."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    },
+    "query.review.current": {
+      "name": "View current review",
+      "summary": "Read saved area decisions and whether explicit approval is available.",
+      "contract": "Eligibility is derived from current evidence and trusted role policy. The S1 policy does not introduce later peer-opinion isolation.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.review-decision",
+        "state.appearance-candidate",
+        "state.evidence-gaps",
+        "state.final-approval"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        }
+      },
+      "projection": {
+        "reviewId": {
+          "type": "text or null",
+          "required": true,
+          "nullable": true,
+          "description": "Saved current review identity."
+        },
+        "decisions": {
+          "type": "list of per-area decisions",
+          "required": true,
+          "nullable": false,
+          "description": "Accepted/revised finding and rationale."
+        },
+        "note": {
+          "type": "text or null",
+          "required": true,
+          "nullable": true,
+          "description": "Saved reviewer note."
+        },
+        "appearanceOutcome": {
+          "type": "text or null",
+          "required": true,
+          "nullable": true,
+          "description": "Human appearance summary."
+        },
+        "approvalAvailable": {
+          "type": "bool",
+          "required": true,
+          "nullable": false,
+          "description": "Eligibility for the trusted actor; client rendering is advisory."
+        },
+        "unavailableReasons": {
+          "type": "list of text",
+          "required": true,
+          "nullable": false,
+          "description": "Missing review, incomplete evidence, stale basis or unauthorized role."
+        }
+      },
+      "resultType": "zero or one review workspace record",
+      "visibility": [
+        "Require phone access.",
+        "Final-approval control is available only to an eligible Senior reviewer."
+      ],
+      "orderBy": [
+        "Current review only"
+      ],
+      "pure": true,
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Require phone access.",
+          "Final-approval control is available only to an eligible Senior reviewer."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    },
+    "query.review.history": {
+      "name": "View prior review records",
+      "summary": "Read retained evidence/review/approval history for the phone.",
+      "contract": "Past records preserve their original basis and do not authorize approval of replacement evidence. This is an audit read, never an implicit restore operation.",
+      "sourceRefs": [
+        "source.design-contract",
+        "source.appearance-scope"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.audit-history",
+        "state.review-decision",
+        "state.final-approval",
+        "state.photo-evidence"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        }
+      },
+      "projection": {
+        "reviews": {
+          "type": "list of immutable review records",
+          "required": true,
+          "nullable": false,
+          "description": "Original actor, area decisions, note, time and basis."
+        },
+        "approvals": {
+          "type": "list of immutable approval records",
+          "required": true,
+          "nullable": false,
+          "description": "Current/historical applicability."
+        },
+        "evidenceVersions": {
+          "type": "list of evidence revision metadata",
+          "required": true,
+          "nullable": false,
+          "description": "Retained original sources and relevant changes."
+        }
+      },
+      "resultType": "ordered phone history records",
+      "visibility": [
+        "Require phone history access.",
+        "Preserve historical identities and label stale records."
+      ],
+      "orderBy": [
+        "Event time descending",
+        "Event ID ascending as tie-break"
+      ],
+      "pure": true,
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Require phone history access.",
+          "Preserve historical identities and label stale records."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    },
+    "query.appearance.report": {
+      "name": "View approved appearance result",
+      "summary": "Read the current approved result and separate upstream summary.",
+      "contract": "Return a current approved result only when its basis remains valid. Do not relabel a candidate, historical review or generic vendor pass as a finalized result.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "actors": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "reads": [
+        "state.appearance-report",
+        "state.final-approval",
+        "state.review-decision",
+        "state.upstream-context"
+      ],
+      "inputs": {
+        "deviceId": {
+          "type": "text",
+          "required": true,
+          "nullable": false,
+          "description": "The selected iPhone identity; never inferred from the selected table row alone."
+        }
+      },
+      "projection": {
+        "appearance": {
+          "type": "reviewed appearance section",
+          "required": true,
+          "nullable": false,
+          "description": "Supported findings and human summary."
+        },
+        "humanDecision": {
+          "type": "approval/reviewer/basis record",
+          "required": true,
+          "nullable": false,
+          "description": "Explicit final authority."
+        },
+        "upstreamSummary": {
+          "type": "separate read-only supplied section",
+          "required": true,
+          "nullable": false,
+          "description": "Original observation status, units and source attribution."
+        },
+        "fullRpgGrade": {
+          "type": "null",
+          "required": true,
+          "nullable": true,
+          "description": "Not produced by this appearance-only scope.",
+          "default": null
+        }
+      },
+      "resultType": "zero or one current approved appearance result",
+      "visibility": [
+        "Require phone access.",
+        "Exclude stale/unapproved results from the current approved projection while preserving history."
+      ],
+      "orderBy": [
+        "Current approved result only"
+      ],
+      "pure": true,
+      "previewGap": "S1 shows the approval summary and supplied context in the phone detail; it does not implement a separate report page or export.",
+      "authorization": {
+        "identity": "trusted authenticated actor",
+        "allowedActors": [
+          "role.phone-inspector",
+          "role.senior-reviewer"
+        ],
+        "visibility": [
+          "Require phone access.",
+          "Exclude stale/unapproved results from the current approved projection while preserving history."
+        ]
+      },
+      "readGuarantees": {
+        "pure": true,
+        "businessStateMutation": false,
+        "queryCreatesApproval": false,
+        "queryCreatesReport": false,
+        "queryCreatesDelivery": false
+      }
+    }
+  },
+  "invariants": {
+    "rule.appearance-boundary": {
+      "name": "Appearance-only responsibility",
+      "summary": "Do not repeat diagnostics or infer dynamic function from still photos.",
+      "contract": "Every appearance finding has appearance-only scope; supplied functional facts retain upstream origin and physical claims reference attributable physical evidence.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.ecoatm-power"
+      ],
+      "constrains": [
+        "command.inspect-appearance",
+        "command.review-candidate",
+        "command.final-approve"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every appearance finding has appearance-only scope; supplied functional facts retain upstream origin and physical claims reference attributable physical evidence.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.evidence-supported": {
+      "name": "Unknown until supported",
+      "summary": "Missing or unclear evidence keeps affected findings unknown.",
+      "contract": "Every supported required finding resolves to current attributable evidence and prerequisites; a finding with a missing required dependency has an unknown outcome.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.appearance-scope"
+      ],
+      "constrains": [
+        "command.inspect-appearance",
+        "command.review-candidate",
+        "command.final-approve"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every supported required finding resolves to current attributable evidence and prerequisites; a finding with a missing required dependency has an unknown outcome.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.current-basis": {
+      "name": "Use the current phone basis",
+      "summary": "Findings, review and approval share the exact current relevant input basis.",
+      "contract": "Every current finding, review and approval references its exact current relevant device, source, evidence and candidate basis; historical records are not current authorization.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "constrains": [
+        "command.receive-upstream",
+        "command.upload-photos",
+        "command.review-candidate",
+        "command.final-approve"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every current finding, review and approval references its exact current relevant device, source, evidence and candidate basis; historical records are not current authorization.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.trusted-authority": {
+      "name": "Server authority owns role checks",
+      "summary": "Preview controls cannot grant review or approval privileges.",
+      "contract": "Every stored human decision and approval contains an attributable actor and retained authority evidence for its declared decision role and device access at recording time.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "constrains": [
+        "command.upload-photos",
+        "command.inspect-appearance",
+        "command.request-photo",
+        "command.review-candidate",
+        "command.final-approve",
+        "query.device.board",
+        "query.review.current",
+        "query.appearance.report"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every stored human decision and approval contains an attributable actor and retained authority evidence for its declared decision role and device access at recording time.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.device-association": {
+      "name": "Keep one physical phone and session",
+      "summary": "Never mix records, photos or judgments from different phones.",
+      "contract": "Every source, evidence, finding and decision reference resolves to the same physical phone and acquisition session as its owning record.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "constrains": [
+        "command.receive-upstream",
+        "command.upload-photos",
+        "command.review-candidate",
+        "command.final-approve"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every source, evidence, finding and decision reference resolves to the same physical phone and acquisition session as its owning record.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.supplied-values": {
+      "name": "Preserve typed supplied meaning",
+      "summary": "Unknown, absence, false and units retain distinct meaning.",
+      "contract": "Each supplied observation retains original value state, source meaning, unit and provenance; missing, false and negative are distinct stored values.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "constrains": [
+        "command.receive-upstream",
+        "command.inspect-appearance",
+        "query.device.context",
+        "query.appearance.report"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Each supplied observation retains original value state, source meaning, unit and provenance; missing, false and negative are distinct stored values.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.source-scope": {
+      "name": "Use the applicable source clause",
+      "summary": "Preserve actual supplier prerequisites and exceptions.",
+      "contract": "Each supported criterion finding references an applicable pinned source interpretation and its satisfied prerequisites and exceptions; the appearance result has no unsupported full RPG grade.",
+      "sourceRefs": [
+        "source.ecoatm-lcd",
+        "source.ecoatm-mechanical"
+      ],
+      "constrains": [
+        "command.inspect-appearance",
+        "command.review-candidate",
+        "command.final-approve"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Each supported criterion finding references an applicable pinned source interpretation and its satisfied prerequisites and exceptions; the appearance result has no unsupported full RPG grade.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.request-is-not-evidence": {
+      "name": "A photo request is not a photo",
+      "summary": "Recording a request cannot fill an image slot or resolve support.",
+      "contract": "Evidence-request identities and uploaded-image identities are disjoint; every received photo reference resolves to attributable original bytes, never to a request alone.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "constrains": [
+        "command.request-photo",
+        "command.upload-photos",
+        "query.device.evidence"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Evidence-request identities and uploaded-image identities are disjoint; every received photo reference resolves to attributable original bytes, never to a request alone.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.review-complete": {
+      "name": "Review every required area",
+      "summary": "Required decisions, revision text, note and summary precede approval.",
+      "contract": "Every current final approval references complete current required-area decisions, non-empty revision text where revised, rationale and an appearance-only conclusion.",
+      "sourceRefs": [
+        "source.opening",
+        "source.design-contract"
+      ],
+      "constrains": [
+        "command.review-candidate",
+        "command.final-approve"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every current final approval references complete current required-area decisions, non-empty revision text where revised, rationale and an appearance-only conclusion.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.append-history": {
+      "name": "Preserve history and atomic effects",
+      "summary": "Denied operations preserve state; successful operations retain prior records.",
+      "contract": "Every retained audit reference resolves to its immutable original source or decision record and content digest; historical identities remain resolvable and unique.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "constrains": [
+        "command.receive-upstream",
+        "command.upload-photos",
+        "command.request-photo",
+        "command.review-candidate",
+        "command.final-approve",
+        "query.review.history"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every retained audit reference resolves to its immutable original source or decision record and content digest; historical identities remain resolvable and unique.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    },
+    "rule.report-separation": {
+      "name": "Keep appearance and supplied tests separate",
+      "summary": "A final appearance result carries explicit human authority and upstream attribution.",
+      "contract": "Every current approved appearance result references explicit current human approval; its supplied upstream section is separately attributed and its fullRpgGrade is null.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.appearance-scope"
+      ],
+      "constrains": [
+        "command.final-approve",
+        "query.device.context",
+        "query.appearance.report"
+      ],
+      "semantics": "valid-state-predicate",
+      "predicate": "Every current approved appearance result references explicit current human approval; its supplied upstream section is separately attributed and its fullRpgGrade is null.",
+      "operationPolicyLocation": "Command authorization/preconditions/transitionGuarantees and query visibility/readGuarantees are declared on C/Q, not inferred from this predicate."
+    }
+  },
+  "qualities": {
+    "quality.traceability": {
+      "name": "Final finding traceability",
+      "summary": "Every finalized required finding retains its evidence, criterion and decision basis.",
+      "contract": "An authored engineering target measured against persisted approved results; this source contains no observed measurements.",
+      "sourceRefs": [
+        "source.design-contract",
+        "source.appearance-scope"
+      ],
+      "origin": "authored AI proposal",
+      "observedResult": null,
+      "targets": [
+        "state.appearance-report",
+        "state.appearance-finding",
+        "state.final-approval"
+      ],
+      "metric": "Final required findings with resolvable current evidence, source and human-decision basis",
+      "target": 100,
+      "unit": "percent",
+      "method": "Inspect all finalized findings in the declared acceptance fixtures and resolve their evidence/source/review references.",
+      "verificationStage": "implementation validation",
+      "comparisonOperator": "==",
+      "measurementConditions": {
+        "fixtureBasis": "The acceptance fixtures and requirement version pinned by the implementation verification run.",
+        "workload": "Inspect all finalized findings in the declared acceptance fixtures and resolve their evidence/source/review references.",
+        "environment": "Declared local application with real persistent service boundaries; restart when required by the procedure.",
+        "configuration": "Record implementation revision, source pins, actor/role fixtures and actual test inputs with the observed receipt."
+      }
+    },
+    "quality.authorization": {
+      "name": "Unauthorized state changes",
+      "summary": "Role refusal must protect the actual service boundary.",
+      "contract": "An authored engineering target for trusted-server tests; disabled prototype buttons do not verify it.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "origin": "authored AI proposal",
+      "observedResult": null,
+      "targets": [
+        "command.review-candidate",
+        "command.final-approve",
+        "rule.trusted-authority"
+      ],
+      "metric": "Unauthorized review or approval attempts that mutate persistent state",
+      "target": 0,
+      "unit": "mutations",
+      "method": "Call protected operations as Inspector and unauthenticated/unauthorized identities; compare complete before/after persistent state and refusal codes.",
+      "verificationStage": "implementation validation",
+      "comparisonOperator": "==",
+      "measurementConditions": {
+        "fixtureBasis": "The acceptance fixtures and requirement version pinned by the implementation verification run.",
+        "workload": "Call protected operations as Inspector and unauthenticated/unauthorized identities; compare complete before/after persistent state and refusal codes.",
+        "environment": "Declared local application with real persistent service boundaries; restart when required by the procedure.",
+        "configuration": "Record implementation revision, source pins, actor/role fixtures and actual test inputs with the observed receipt."
+      }
+    },
+    "quality.history-retention": {
+      "name": "History retention and readback",
+      "summary": "Evidence changes and denied commands must not lose prior records.",
+      "contract": "An authored engineering target for saved record readback across replacement and restart; not a claim of implemented storage.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "origin": "authored AI proposal",
+      "observedResult": null,
+      "targets": [
+        "state.audit-history",
+        "state.review-decision",
+        "state.photo-evidence",
+        "rule.append-history"
+      ],
+      "metric": "Previously committed evidence/review/approval records lost after declared replacement and restart checks",
+      "target": 0,
+      "unit": "lost records",
+      "method": "Record identities/hashes before replacement, perform change and service restart, read back all prior records, and verify rejected operations preserve pre-state.",
+      "verificationStage": "implementation validation",
+      "comparisonOperator": "==",
+      "measurementConditions": {
+        "fixtureBasis": "The acceptance fixtures and requirement version pinned by the implementation verification run.",
+        "workload": "Record identities/hashes before replacement, perform change and service restart, read back all prior records, and verify rejected operations preserve pre-state.",
+        "environment": "Declared local application with real persistent service boundaries; restart when required by the procedure.",
+        "configuration": "Record implementation revision, source pins, actor/role fixtures and actual test inputs with the observed receipt."
+      }
+    },
+    "quality.keyboard-operation": {
+      "name": "Keyboard access to required controls",
+      "summary": "The declared phone evidence and review flow remains keyboard operable.",
+      "contract": "An authored interface target; actual accessibility results require an observed browser check.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "origin": "authored AI proposal",
+      "observedResult": null,
+      "targets": [
+        "presentation.device-list",
+        "presentation.evidence-workspace",
+        "presentation.review-workspace"
+      ],
+      "metric": "Required visible controls inaccessible by keyboard or without an accessible name",
+      "target": 0,
+      "unit": "blocking control failures",
+      "method": "Traverse phone list, evidence file dialog, request form, area decisions, revision fields, note, submit and explicit approval with keyboard and inspect names/focus/errors.",
+      "verificationStage": "UI implementation validation",
+      "comparisonOperator": "==",
+      "measurementConditions": {
+        "fixtureBasis": "The acceptance fixtures and requirement version pinned by the implementation verification run.",
+        "workload": "Traverse phone list, evidence file dialog, request form, area decisions, revision fields, note, submit and explicit approval with keyboard and inspect names/focus/errors.",
+        "environment": "Declared desktop browser, keyboard and accessible-name inspection.",
+        "configuration": "Record implementation revision, source pins, actor/role fixtures and actual test inputs with the observed receipt."
+      }
+    }
+  },
+  "acceptance": {
+    "acceptance.supported-approval": {
+      "name": "Complete supported review",
+      "summary": "A supported phone reaches approval through one separate human review.",
+      "contract": "The happy path must save a current per-area review before explicit final approval and preserve separated supplied context.",
+      "sourceRefs": [
+        "source.opening",
+        "source.clarification"
+      ],
+      "targets": [
+        "command.inspect-appearance",
+        "command.review-candidate",
+        "command.final-approve",
+        "query.appearance.report"
+      ],
+      "scenarioRefs": [
+        "scenario.supported-approval"
+      ],
+      "given": "An attributable upstream record and sufficient current phone evidence.",
+      "when": "The Inspector inspects and one Senior reviewer saves area decisions, note and summary, then explicitly approves.",
+      "then": [
+        "Current approved appearance result is available.",
+        "Upstream tests remain separate and unchanged.",
+        "No full RPG result is generated."
+      ],
+      "observedResult": null
+    },
+    "acceptance.no-photos": {
+      "name": "No photo evidence",
+      "summary": "A phone without actual photos cannot produce an appearance result.",
+      "contract": "Drawings and standard examples are labeled as examples and cannot establish a real-device appearance finding.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "targets": [
+        "command.inspect-appearance",
+        "command.final-approve"
+      ],
+      "scenarioRefs": [
+        "scenario.no-photos"
+      ],
+      "given": "A supplied phone exists but no actual photo is attached.",
+      "when": "Inspection or final approval is attempted.",
+      "then": [
+        "Inspection is denied with PHOTO_EVIDENCE_REQUIRED.",
+        "Approval is denied without a complete supported current review.",
+        "No candidate or final result is fabricated."
+      ],
+      "observedResult": null
+    },
+    "acceptance.request-not-upload": {
+      "name": "Request without received evidence",
+      "summary": "A saved request leaves the affected evidence missing.",
+      "contract": "Request creation and file reception are separate operations.",
+      "sourceRefs": [
+        "source.clarification"
+      ],
+      "targets": [
+        "command.request-photo",
+        "query.device.evidence",
+        "rule.request-is-not-evidence"
+      ],
+      "scenarioRefs": [
+        "scenario.request-not-upload"
+      ],
+      "given": "A required back view is missing or unclear.",
+      "when": "The Inspector saves a targeted photo request.",
+      "then": [
+        "The request is awaiting-evidence.",
+        "No image appears from saving the request.",
+        "The affected finding remains unknown and final approval unavailable."
+      ],
+      "observedResult": null
+    },
+    "acceptance.photo-replacement": {
+      "name": "Replace relevant photo evidence",
+      "summary": "Replacement invalidates dependent judgments and preserves history.",
+      "contract": "An unaffected supported area remains available; a replaced view does not silently inherit the prior approval.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "targets": [
+        "command.upload-photos",
+        "query.appearance.current",
+        "query.review.history"
+      ],
+      "scenarioRefs": [
+        "scenario.photo-replacement"
+      ],
+      "given": "A current review exists for evidence revision e1.",
+      "when": "The Inspector supplies a new attributable back image as e2 through an eligible evidence-change path.",
+      "then": [
+        "Back-dependent findings and current review/approval require reassessment.",
+        "Unrelated supported observations remain retained.",
+        "The e1 image and review remain history."
+      ],
+      "observedResult": null
+    },
+    "acceptance.unknown-prerequisite": {
+      "name": "Unknown supplied illumination",
+      "summary": "An unknown prerequisite stays unknown while independent housing inspection can proceed.",
+      "contract": "A dark still photograph or vendor pass cannot resolve an unknown functional observation.",
+      "sourceRefs": [
+        "source.ecoatm-power",
+        "source.appearance-scope"
+      ],
+      "targets": [
+        "command.inspect-appearance",
+        "query.device.context",
+        "rule.supplied-values"
+      ],
+      "scenarioRefs": [
+        "scenario.unknown-prerequisite",
+        "scenario.supplier-labels"
+      ],
+      "given": "Supplied displayIlluminates is unknown; housing photos are usable.",
+      "when": "Appearance inspection is requested.",
+      "then": [
+        "Independent supported housing findings can be proposed.",
+        "Dependent lit-screen conclusions remain unknown.",
+        "Supplied displayIlluminates is unchanged and no unsupported approval is allowed."
+      ],
+      "observedResult": null
+    },
+    "acceptance.inspector-refusal": {
+      "name": "Inspector cannot finalize",
+      "summary": "The service refuses review or approval outside the Senior reviewer role.",
+      "contract": "Test the trusted service authorization independently of the preview role selector.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "targets": [
+        "command.review-candidate",
+        "command.final-approve",
+        "rule.trusted-authority"
+      ],
+      "scenarioRefs": [
+        "scenario.inspector-refusal"
+      ],
+      "given": "A valid supported appearance candidate and an authenticated Inspector.",
+      "when": "That Inspector attempts review or final approval.",
+      "then": [
+        "Both operations are denied with ROLE_NOT_ALLOWED.",
+        "Persistent state is unchanged."
+      ],
+      "observedResult": null
+    },
+    "acceptance.review-completeness": {
+      "name": "Incomplete review is not saved",
+      "summary": "All areas, revision text, note and appearance summary are required.",
+      "contract": "A partially filled or unsupported human review cannot enable final approval.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "targets": [
+        "command.review-candidate",
+        "rule.review-complete"
+      ],
+      "scenarioRefs": [
+        "scenario.review-completeness"
+      ],
+      "given": "Supported current findings and a Senior reviewer.",
+      "when": "A review omits an area, revised text, note or appearance summary.",
+      "then": [
+        "Each incomplete submission is denied with REVIEW_INCOMPLETE.",
+        "No final approval or incomplete saved review is created."
+      ],
+      "observedResult": null
+    },
+    "acceptance.stale-review": {
+      "name": "Stale review cannot approve",
+      "summary": "Relevant input changes require review of the current basis.",
+      "contract": "An older decision remains visible only as history and cannot finalize replacement evidence.",
+      "sourceRefs": [
+        "source.appearance-scope"
+      ],
+      "targets": [
+        "command.final-approve",
+        "rule.current-basis",
+        "query.review.history"
+      ],
+      "scenarioRefs": [
+        "scenario.stale-review",
+        "scenario.standard-version"
+      ],
+      "given": "A saved review and a newer relevant evidence or standard basis.",
+      "when": "The Senior reviewer tries to approve the old review.",
+      "then": [
+        "Approval is denied with STALE_BASIS.",
+        "No current approved result appears.",
+        "The old review is still retrievable."
+      ],
+      "observedResult": null
+    },
+    "acceptance.upstream-correction": {
+      "name": "Attributable upstream correction",
+      "summary": "A new supplied revision preserves the prior input and invalidates relevant dependencies.",
+      "contract": "The appearance service never overwrites an upstream observation as if it performed the test.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "targets": [
+        "command.receive-upstream",
+        "query.device.context",
+        "rule.current-basis"
+      ],
+      "scenarioRefs": [
+        "scenario.upstream-correction"
+      ],
+      "given": "Current supplied revision u1 and findings that depend on illumination.",
+      "when": "The upstream agent supplies an attributable u2 correction for the same phone/session lineage.",
+      "then": [
+        "Current context points to u2 and retains u1.",
+        "Illumination-dependent judgments require current evidence/review.",
+        "Unrelated findings and original history remain retained."
+      ],
+      "observedResult": null
+    },
+    "acceptance.result-purity": {
+      "name": "Read the correct approved result",
+      "summary": "Result queries are pure, device-scoped and attribution-preserving.",
+      "contract": "Repeated reads cannot create reviews, change unknown values or upgrade appearance findings into a complete diagnostic grade.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "targets": [
+        "query.appearance.report",
+        "query.device.context",
+        "rule.report-separation"
+      ],
+      "scenarioRefs": [
+        "scenario.result-purity"
+      ],
+      "given": "One current human-approved phone result and a second unapproved phone.",
+      "when": "An authorized role reads each phone result repeatedly.",
+      "then": [
+        "Only the approved phone returns a current result.",
+        "Appearance and upstream sections remain separate.",
+        "Queries do not change any business state."
+      ],
+      "observedResult": null
+    },
+    "acceptance.identity-association": {
+      "name": "Reject wrong phone or session",
+      "summary": "Ambiguous device/session association cannot enter the current phone basis.",
+      "contract": "Validate attributable record identity and the explicit expected basis; this is not a claim that software can identify the physical phone from arbitrary uploaded pixels.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "targets": [
+        "command.receive-upstream",
+        "command.review-candidate",
+        "rule.device-association"
+      ],
+      "scenarioRefs": [
+        "scenario.wrong-device-session"
+      ],
+      "given": "A record or review carries a phone/session identity inconsistent with the selected current phone.",
+      "when": "The record is received or the review is submitted.",
+      "then": [
+        "Reject inconsistent upstream identity with UPSTREAM_IDENTITY_MISMATCH.",
+        "Reject a mismatched review basis with STALE_BASIS.",
+        "Preserve the previous complete state."
+      ],
+      "observedResult": null
+    }
+  },
+  "scenarios": {
+    "scenario.supported-approval": {
+      "name": "Supported single-review approval",
+      "summary": "Receive, inspect, review and explicitly approve one phone.",
+      "contract": "Authored verification trace; all inputs and expectations below are test conditions, not completed operations or observed results.",
+      "sourceRefs": [
+        "source.design-contract",
+        "source.upstream-fixture"
+      ],
+      "acceptanceRefs": [
+        "acceptance.supported-approval"
+      ],
+      "given": "Synthetic phone TEST-001; attributable u1; sufficient real-photo fixture references supplied by the future test harness.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.receive-upstream",
+          "actor": "external.upstream-agent",
+          "input": {
+            "upstreamRecord": "TEST-001 attributable u1 fixture",
+            "expectedRevision": null
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentUpstreamRevision": "u1"
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.upload-photos",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "view": "front",
+            "image": "Attributable front test-image fixture",
+            "expectedEvidenceRevision": 0
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentEvidenceRevision": 1
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.upload-photos",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "view": "back",
+            "image": "Attributable back test-image fixture",
+            "expectedEvidenceRevision": 1
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentEvidenceRevision": 2
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.upload-photos",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "view": "edges",
+            "image": "Attributable edges test-image fixture",
+            "expectedEvidenceRevision": 2
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentEvidenceRevision": 3
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.upload-photos",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "view": "lit-screen",
+            "image": "Attributable lit-screen test-image fixture",
+            "expectedEvidenceRevision": 3
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentEvidenceRevision": 4
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.inspect-appearance",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "expectedBasis": "TEST-001/u1/e4/pinned-standard"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "candidate": "supported proposal; no final approval"
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "candidateId": "TEST-001-C1",
+            "expectedBasis": "TEST-001/u1/e4/pinned-standard/TEST-001-C1",
+            "decisions": "One supported decision per required area",
+            "note": "Current source-backed evidence reviewed.",
+            "appearanceOutcome": "Supported appearance summary"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "review": "saved",
+              "finalApproval": null
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.final-approve",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "reviewId": "Saved current test review",
+            "expectedBasis": "TEST-001/u1/e4/pinned-standard/TEST-001-C1"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "status": "approved",
+              "fullRpgGrade": null
+            }
+          }
+        }
+      ]
+    },
+    "scenario.no-photos": {
+      "name": "No actual photos",
+      "summary": "A supplied record does not substitute for visual evidence.",
+      "contract": "Authored refusal expectations; no actual run is recorded.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.no-photos"
+      ],
+      "given": "TEST-001 has supplied u1 context, no photos, candidate or human review.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.inspect-appearance",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "PHOTO_EVIDENCE_REQUIRED"
+            ],
+            "state": {
+              "candidate": null
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.final-approve",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "REVIEW_REQUIRED"
+            ],
+            "state": {
+              "finalApproval": null
+            }
+          }
+        }
+      ]
+    },
+    "scenario.request-not-upload": {
+      "name": "Requested photo still missing",
+      "summary": "Save a request, then confirm no evidence was invented.",
+      "contract": "The request remains awaiting-evidence; the query expectation describes the intended contract.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.request-not-upload"
+      ],
+      "given": "TEST-001 lacks a required back photo.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.request-photo",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "requiredView": "back",
+            "affectedFindingIds": [
+              "Test back-cover finding"
+            ]
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "backPhoto": null,
+              "affectedFinding": "unknown",
+              "requestStatus": "awaiting-evidence"
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.device.evidence",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "view": "back",
+                "image": null,
+                "requestStatus": "awaiting-evidence"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "scenario.photo-replacement": {
+      "name": "Relevant replacement preserves independent findings",
+      "summary": "Replace a view after review and retain the prior basis.",
+      "contract": "Test conditions require an eligible evidence-change path; this preview currently prevents replacement after final approval.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.photo-replacement"
+      ],
+      "given": "TEST-001 has saved unapproved e1 review; back and independent front findings are supported.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.upload-photos",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "view": "back",
+            "image": "New attributable back-image fixture",
+            "expectedEvidenceRevision": 1
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentEvidenceRevision": 2,
+              "backFinding": "unknown",
+              "frontFinding": "retained supported",
+              "currentReview": null
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.review.history",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "evidenceRevision": 1,
+                "review": "retained historical review"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "scenario.unknown-prerequisite": {
+      "name": "Unknown illumination and independent housing",
+      "summary": "Retain unknown functional input and inspect only independent supported areas.",
+      "contract": "Authored expected behavior; the test harness must supply actual housing-image fixtures.",
+      "sourceRefs": [
+        "source.upstream-fixture",
+        "source.appearance-scope"
+      ],
+      "acceptanceRefs": [
+        "acceptance.unknown-prerequisite"
+      ],
+      "given": "TEST-001 has unknown supplied displayIlluminates and usable housing evidence.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.inspect-appearance",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "expectedBasis": "TEST-001/current-supported-housing-basis"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "suppliedDisplayIlluminates": "unknown",
+              "litScreenFinding": "unknown",
+              "housingFinding": "supported proposal"
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.final-approve",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "REVIEW_REQUIRED"
+            ],
+            "state": {
+              "finalApproval": null
+            }
+          }
+        }
+      ]
+    },
+    "scenario.inspector-refusal": {
+      "name": "Inspector review and approval refusal",
+      "summary": "Attempt protected human operations with the wrong trusted role.",
+      "contract": "The intended server must preserve complete pre-state for each denied operation.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.inspector-refusal"
+      ],
+      "given": "TEST-001 has complete supported evidence/candidate; actor is an authenticated Inspector.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "ROLE_NOT_ALLOWED"
+            ],
+            "state": {
+              "unchanged": true
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.final-approve",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "ROLE_NOT_ALLOWED"
+            ],
+            "state": {
+              "unchanged": true
+            }
+          }
+        }
+      ]
+    },
+    "scenario.review-completeness": {
+      "name": "Incomplete review fields",
+      "summary": "Reject missing area, revised text, note and summary independently.",
+      "contract": "Four authored validation probes use an otherwise supported current basis.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.review-completeness"
+      ],
+      "given": "TEST-001 has complete supported evidence and one authorized Senior reviewer.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "invalidField": "An area decision is missing"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "REVIEW_INCOMPLETE"
+            ],
+            "state": {
+              "review": null
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "invalidField": "A revise decision has empty revised text"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "REVIEW_INCOMPLETE"
+            ],
+            "state": {
+              "review": null
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "invalidField": "Reviewer note is blank"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "REVIEW_INCOMPLETE"
+            ],
+            "state": {
+              "review": null
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "invalidField": "Appearance summary is blank"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "REVIEW_INCOMPLETE"
+            ],
+            "state": {
+              "review": null
+            }
+          }
+        }
+      ]
+    },
+    "scenario.stale-review": {
+      "name": "Outdated review cannot finalize",
+      "summary": "Reject approval of an older evidence basis.",
+      "contract": "Preserve the old record without making it current.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.stale-review"
+      ],
+      "given": "TEST-001 has an e1 saved review, but its relevant evidence basis is now e2.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.final-approve",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "reviewId": "e1-review",
+            "expectedBasis": "e1"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "STALE_BASIS"
+            ],
+            "state": {
+              "finalApproval": null
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.review.history",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "reviewId": "e1-review",
+                "current": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "scenario.upstream-correction": {
+      "name": "New attributable upstream revision",
+      "summary": "Correct a supplied fact through its owning agent.",
+      "contract": "A new record version does not relabel the appearance service as the test performer.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.upstream-fixture"
+      ],
+      "acceptanceRefs": [
+        "acceptance.upstream-correction"
+      ],
+      "given": "TEST-001/u1 has an illumination-dependent review and unrelated supported housing findings.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.receive-upstream",
+          "actor": "external.upstream-agent",
+          "input": {
+            "upstreamRecord": "TEST-001 attributable u2 correction",
+            "expectedRevision": "u1"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "currentUpstreamRevision": "u2",
+              "dependentReview": "stale",
+              "independentHousing": "retained supported",
+              "priorU1": "retained"
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.device.context",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "deviceId": "TEST-001",
+                "upstreamRevision": "u2",
+                "origin": "attributable synthetic upstream fixture"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "scenario.result-purity": {
+      "name": "Separated result and pure reads",
+      "summary": "Read approved and unapproved phones without mutations.",
+      "contract": "Rows are authored shape expectations for the future test harness, not execution output.",
+      "sourceRefs": [
+        "source.clarification",
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.result-purity"
+      ],
+      "given": "TEST-001 has current explicit approval; TEST-002 is unapproved.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "query",
+          "ref": "query.appearance.report",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "deviceId": "TEST-001",
+                "appearance": "human-approved appearance section",
+                "upstreamSummary": "separate supplied context",
+                "fullRpgGrade": null
+              }
+            ],
+            "state": {
+              "unchanged": true
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.appearance.report",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-002"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [],
+            "state": {
+              "unchanged": true
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.device.context",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "unchanged": true,
+              "suppliedObservations": "unchanged"
+            }
+          }
+        }
+      ]
+    },
+    "scenario.wrong-device-session": {
+      "name": "Wrong phone or acquisition session",
+      "summary": "Reject cross-device record and review association.",
+      "contract": "Authored negative tests validate explicit identities, not physical image recognition.",
+      "sourceRefs": [
+        "source.appearance-scope",
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.identity-association"
+      ],
+      "given": "TEST-001 uses SESSION-001 and current candidate C1.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.receive-upstream",
+          "actor": "external.upstream-agent",
+          "input": {
+            "upstreamRecord": "TEST-001 record with inconsistent TEST-002/SESSION-002 identity"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "UPSTREAM_IDENTITY_MISMATCH"
+            ],
+            "state": {
+              "unchanged": true
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.review-candidate",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "expectedBasis": "TEST-002/SESSION-002/C2"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "STALE_BASIS"
+            ],
+            "state": {
+              "unchanged": true
+            }
+          }
+        }
+      ]
+    },
+    "scenario.supplier-labels": {
+      "name": "Vendor pass is not an ecoATM result",
+      "summary": "Retain source labels without inventing component equivalence.",
+      "contract": "An unverified label mapping cannot establish required illumination, power or LCD prerequisites.",
+      "sourceRefs": [
+        "source.ecoatm-power",
+        "source.appearance-scope"
+      ],
+      "acceptanceRefs": [
+        "acceptance.unknown-prerequisite"
+      ],
+      "given": "TEST-001 supplies a generic Working/LCD pass label without an attributable equivalent illumination observation.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "query",
+          "ref": "query.device.context",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "vendorLabel": "Working/LCD pass",
+                "displayIlluminates": "not-provided"
+              }
+            ],
+            "state": {
+              "unchanged": true
+            }
+          }
+        },
+        {
+          "kind": "command",
+          "ref": "command.inspect-appearance",
+          "actor": "role.phone-inspector",
+          "input": {
+            "deviceId": "TEST-001",
+            "expectedBasis": "TEST-001/current-supported-housing-basis"
+          },
+          "expect": {
+            "status": "allowed",
+            "state": {
+              "housingFinding": "supported proposal",
+              "dependentLitScreenFinding": "unknown",
+              "fullRpgGrade": null
+            }
+          }
+        }
+      ]
+    },
+    "scenario.standard-version": {
+      "name": "Changed applicable standard basis",
+      "summary": "An old review cannot silently authorize a newly pinned source interpretation.",
+      "contract": "This target condition assumes an externally governed relevant source change. The preview has no standard-maintenance or migration workflow; changing the attachment alone is not adoption.",
+      "sourceRefs": [
+        "source.ecoatm",
+        "source.design-contract"
+      ],
+      "acceptanceRefs": [
+        "acceptance.stale-review"
+      ],
+      "given": "A saved review cites standard hash A; an authorized relevant current standard basis is hash B.",
+      "observedResult": null,
+      "steps": [
+        {
+          "kind": "command",
+          "ref": "command.final-approve",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001",
+            "reviewId": "Review bound to hash A",
+            "expectedBasis": "Standard hash A"
+          },
+          "expect": {
+            "status": "denied",
+            "reasonCodes": [
+              "STALE_BASIS"
+            ],
+            "state": {
+              "finalApproval": null
+            }
+          }
+        },
+        {
+          "kind": "query",
+          "ref": "query.review.history",
+          "actor": "role.senior-reviewer",
+          "input": {
+            "deviceId": "TEST-001"
+          },
+          "expect": {
+            "status": "allowed",
+            "rows": [
+              {
+                "standardHash": "A",
+                "current": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "presentation": {
+    "presentation.device-list": {
+      "name": "Phone list bindings",
+      "summary": "Bind the existing Devices preview to the declared phone query.",
+      "contract": "These mappings describe the actual local S1 list. They do not establish a production query connection or authenticated row access.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "reads": [
+        "state.device",
+        "state.photo-evidence"
+      ],
+      "commands": [],
+      "queries": [
+        "query.device.board"
+      ],
+      "roles": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "regions": [
+        {
+          "elementId": "galaxy-devices",
+          "label": "Devices page",
+          "bindsTo": [
+            "query.device.board"
+          ]
+        },
+        {
+          "elementId": "device-GAL-001",
+          "label": "Illustrative GAL-001 record",
+          "bindsTo": [
+            "query.device.board"
+          ],
+          "dependencyRefs": [
+            "state.device"
+          ]
+        },
+        {
+          "elementId": "device-GAL-002",
+          "label": "Illustrative GAL-002 record",
+          "bindsTo": [
+            "query.device.board"
+          ],
+          "dependencyRefs": [
+            "state.device"
+          ]
+        }
+      ],
+      "implementationStatus": "Local sample behavior; no production binding",
+      "operationalBindings": [
+        {
+          "controlId": "device-list-device.board",
+          "event": "read",
+          "operation": "query.device.board",
+          "inputBindings": [
+            {
+              "controlId": "presentation.device-list-search",
+              "input": "search",
+              "valueFrom": "currentContext.search",
+              "declaredType": "text",
+              "default": ""
+            },
+            {
+              "controlId": "presentation.device-list-status",
+              "input": "status",
+              "valueFrom": "currentContext.status",
+              "declaredType": "text",
+              "default": "all"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        }
+      ],
+      "bindingBoundary": "Operational bindings target C/Q and their declared input variables X. State and rule references are explanatory dependencies, not dispatch targets."
+    },
+    "presentation.evidence-workspace": {
+      "name": "Supplied context and appearance bindings",
+      "summary": "Bind current phone sections to context, images, requests and findings.",
+      "contract": "Local upload/request interactions demonstrate the intended UI. The model inspection operation remains a declared semantic command without a live preview runner.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "reads": [
+        "state.upstream-context",
+        "state.supplied-observation",
+        "state.photo-evidence",
+        "state.evidence-gaps",
+        "state.appearance-candidate",
+        "state.appearance-finding"
+      ],
+      "commands": [
+        "command.upload-photos",
+        "command.request-photo"
+      ],
+      "queries": [
+        "query.device.context",
+        "query.device.evidence",
+        "query.appearance.current"
+      ],
+      "roles": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "regions": [
+        {
+          "elementId": "supplied-context",
+          "label": "Read-only hardware and functional context",
+          "bindsTo": [
+            "query.device.context"
+          ],
+          "dependencyRefs": [
+            "state.upstream-context"
+          ]
+        },
+        {
+          "elementId": "photo-evidence",
+          "label": "Images and targeted evidence requests",
+          "bindsTo": [
+            "query.device.evidence",
+            "command.upload-photos",
+            "command.request-photo"
+          ]
+        },
+        {
+          "elementId": "evidence-front",
+          "label": "Front view",
+          "bindsTo": [
+            "command.upload-photos"
+          ],
+          "dependencyRefs": [
+            "state.photo-evidence"
+          ]
+        },
+        {
+          "elementId": "evidence-back",
+          "label": "Back view",
+          "bindsTo": [
+            "command.upload-photos"
+          ],
+          "dependencyRefs": [
+            "state.photo-evidence"
+          ]
+        },
+        {
+          "elementId": "evidence-edges",
+          "label": "Edges view",
+          "bindsTo": [
+            "command.upload-photos"
+          ],
+          "dependencyRefs": [
+            "state.photo-evidence"
+          ]
+        },
+        {
+          "elementId": "evidence-litScreen",
+          "label": "Lit-screen view",
+          "bindsTo": [
+            "command.upload-photos"
+          ],
+          "dependencyRefs": [
+            "state.photo-evidence"
+          ]
+        },
+        {
+          "elementId": "appearance-candidate",
+          "label": "Per-area appearance proposal",
+          "bindsTo": [
+            "query.appearance.current"
+          ],
+          "dependencyRefs": [
+            "state.appearance-finding"
+          ]
+        }
+      ],
+      "implementationStatus": "Local image previews and sample findings; no model or immutable evidence service",
+      "previewGaps": [
+        "No Inspect appearance model operation is connected.",
+        "Initial illustrations and authored findings are sample states, not received phone evidence or run outputs.",
+        "Functional provenance is displayed as sample text, not validated against a live upstream feed."
+      ],
+      "operationalBindings": [
+        {
+          "controlId": "upload-photo",
+          "event": "submit",
+          "operation": "command.upload-photos",
+          "inputBindings": [
+            {
+              "controlId": "upload-photo-context",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "upload-photo-view",
+              "input": "view",
+              "valueFrom": "form.view",
+              "declaredType": "enum: front | back | edges | lit-screen | detail"
+            },
+            {
+              "controlId": "upload-photo-image",
+              "input": "image",
+              "valueFrom": "form.image",
+              "declaredType": "actual JPEG/PNG/WebP file"
+            },
+            {
+              "controlId": "upload-photo-context",
+              "input": "expectedEvidenceRevision",
+              "valueFrom": "currentContext.expectedEvidenceRevision",
+              "declaredType": "integer revision"
+            }
+          ],
+          "resultQuery": "query.device.evidence",
+          "status": "authored-target-binding; no native dispatch execution claimed"
+        },
+        {
+          "controlId": "request-photo",
+          "event": "submit",
+          "operation": "command.request-photo",
+          "inputBindings": [
+            {
+              "controlId": "request-photo-context",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "request-photo-requiredView",
+              "input": "requiredView",
+              "valueFrom": "form.requiredView",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "request-photo-affectedFindingIds",
+              "input": "affectedFindingIds",
+              "valueFrom": "form.affectedFindingIds",
+              "declaredType": "list of text"
+            },
+            {
+              "controlId": "request-photo-rejectExistingSupport",
+              "input": "rejectExistingSupport",
+              "valueFrom": "form.rejectExistingSupport",
+              "declaredType": "bool",
+              "default": false
+            },
+            {
+              "controlId": "request-photo-note",
+              "input": "note",
+              "valueFrom": "form.note",
+              "declaredType": "text",
+              "default": ""
+            }
+          ],
+          "resultQuery": "query.device.evidence",
+          "status": "authored-target-binding; no native dispatch execution claimed"
+        },
+        {
+          "controlId": "evidence-workspace-device.context",
+          "event": "read",
+          "operation": "query.device.context",
+          "inputBindings": [
+            {
+              "controlId": "presentation.evidence-workspace-deviceId",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        },
+        {
+          "controlId": "evidence-workspace-device.evidence",
+          "event": "read",
+          "operation": "query.device.evidence",
+          "inputBindings": [
+            {
+              "controlId": "presentation.evidence-workspace-deviceId",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        },
+        {
+          "controlId": "evidence-workspace-appearance.current",
+          "event": "read",
+          "operation": "query.appearance.current",
+          "inputBindings": [
+            {
+              "controlId": "presentation.evidence-workspace-deviceId",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        }
+      ],
+      "bindingBoundary": "Operational bindings target C/Q and their declared input variables X. State and rule references are explanatory dependencies, not dispatch targets."
+    },
+    "presentation.review-workspace": {
+      "name": "Human review and approval bindings",
+      "summary": "Bind area decisions, revised text, note, summary and separate approval.",
+      "contract": "The existing Review and Final approval sections demonstrate single-Senior-reviewer S1 behavior. Prior review display is historical; the role dropdown is simulation only.",
+      "sourceRefs": [
+        "source.design-contract"
+      ],
+      "reads": [
+        "state.review-decision",
+        "state.final-approval",
+        "state.appearance-report",
+        "state.audit-history"
+      ],
+      "commands": [
+        "command.review-candidate",
+        "command.request-photo",
+        "command.final-approve"
+      ],
+      "queries": [
+        "query.review.current",
+        "query.review.history",
+        "query.appearance.report"
+      ],
+      "roles": [
+        "role.phone-inspector",
+        "role.senior-reviewer"
+      ],
+      "regions": [
+        {
+          "elementId": "review",
+          "label": "Area decisions, revised finding text, reviewer note, outcome and previous reviews",
+          "bindsTo": [
+            "command.review-candidate",
+            "query.review.current",
+            "query.review.history"
+          ],
+          "dependencyRefs": [
+            "state.review-decision"
+          ]
+        },
+        {
+          "elementId": "final-review",
+          "label": "Separate human final approval summary",
+          "bindsTo": [
+            "command.final-approve",
+            "query.appearance.report"
+          ],
+          "dependencyRefs": [
+            "state.final-approval"
+          ]
+        },
+        {
+          "elementId": "approve-appearance",
+          "label": "Approve appearance control",
+          "bindsTo": [
+            "command.final-approve"
+          ],
+          "dependencyRefs": [
+            "rule.review-complete",
+            "rule.current-basis"
+          ]
+        },
+        {
+          "elementId": "return-for-evidence",
+          "label": "Request more evidence control",
+          "bindsTo": [
+            "command.request-photo"
+          ],
+          "dependencyRefs": [
+            "rule.request-is-not-evidence"
+          ]
+        }
+      ],
+      "implementationStatus": "Local sample review records and approval interaction; no trusted authentication or persistent service",
+      "previewGaps": [
+        "The local role selector is not authenticated authorization.",
+        "The preview keeps local review history but does not provide service restart readback.",
+        "The result summary and supplied context share the phone detail; no separate report/export/batch page is implemented."
+      ],
+      "operationalBindings": [
+        {
+          "controlId": "submit-review",
+          "event": "submit",
+          "operation": "command.review-candidate",
+          "inputBindings": [
+            {
+              "controlId": "submit-review-context",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "submit-review-context",
+              "input": "candidateId",
+              "valueFrom": "currentContext.candidateId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "submit-review-context",
+              "input": "expectedBasis",
+              "valueFrom": "currentContext.expectedBasis",
+              "declaredType": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId"
+            },
+            {
+              "controlId": "submit-review-decisions",
+              "input": "decisions",
+              "valueFrom": "form.decisions",
+              "declaredType": "list of record: finding ID, accept/revise, revised text, supporting evidence"
+            },
+            {
+              "controlId": "submit-review-note",
+              "input": "note",
+              "valueFrom": "form.note",
+              "declaredType": "non-empty text"
+            },
+            {
+              "controlId": "submit-review-appearanceOutcome",
+              "input": "appearanceOutcome",
+              "valueFrom": "form.appearanceOutcome",
+              "declaredType": "non-empty text"
+            }
+          ],
+          "resultQuery": "query.review.current",
+          "status": "authored-target-binding; no native dispatch execution claimed"
+        },
+        {
+          "controlId": "request-photo",
+          "event": "submit",
+          "operation": "command.request-photo",
+          "inputBindings": [
+            {
+              "controlId": "request-photo-context",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "request-photo-requiredView",
+              "input": "requiredView",
+              "valueFrom": "form.requiredView",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "request-photo-affectedFindingIds",
+              "input": "affectedFindingIds",
+              "valueFrom": "form.affectedFindingIds",
+              "declaredType": "list of text"
+            },
+            {
+              "controlId": "request-photo-rejectExistingSupport",
+              "input": "rejectExistingSupport",
+              "valueFrom": "form.rejectExistingSupport",
+              "declaredType": "bool",
+              "default": false
+            },
+            {
+              "controlId": "request-photo-note",
+              "input": "note",
+              "valueFrom": "form.note",
+              "declaredType": "text",
+              "default": ""
+            }
+          ],
+          "resultQuery": "query.device.evidence",
+          "status": "authored-target-binding; no native dispatch execution claimed"
+        },
+        {
+          "controlId": "approve-appearance",
+          "event": "submit",
+          "operation": "command.final-approve",
+          "inputBindings": [
+            {
+              "controlId": "approve-appearance-context",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "approve-appearance-context",
+              "input": "reviewId",
+              "valueFrom": "currentContext.reviewId",
+              "declaredType": "text"
+            },
+            {
+              "controlId": "approve-appearance-context",
+              "input": "expectedBasis",
+              "valueFrom": "currentContext.expectedBasis",
+              "declaredType": "record: deviceId, acquisitionSessionId, upstreamRecordId, upstreamRevision, evidenceRevision, standardId, standardHash, candidateId"
+            }
+          ],
+          "resultQuery": "query.appearance.report",
+          "status": "authored-target-binding; no native dispatch execution claimed"
+        },
+        {
+          "controlId": "review-workspace-review.current",
+          "event": "read",
+          "operation": "query.review.current",
+          "inputBindings": [
+            {
+              "controlId": "presentation.review-workspace-deviceId",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        },
+        {
+          "controlId": "review-workspace-review.history",
+          "event": "read",
+          "operation": "query.review.history",
+          "inputBindings": [
+            {
+              "controlId": "presentation.review-workspace-deviceId",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        },
+        {
+          "controlId": "review-workspace-appearance.report",
+          "event": "read",
+          "operation": "query.appearance.report",
+          "inputBindings": [
+            {
+              "controlId": "presentation.review-workspace-deviceId",
+              "input": "deviceId",
+              "valueFrom": "currentContext.deviceId",
+              "declaredType": "text"
+            }
+          ],
+          "result": "Declared query projection only; state/rule associations remain dependencyRefs."
+        }
+      ],
+      "bindingBoundary": "Operational bindings target C/Q and their declared input variables X. State and rule references are explanatory dependencies, not dispatch targets."
+    }
+  }
+}
